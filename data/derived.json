@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-11-28T17:52:27.757Z",
+ "generatedAt": "2026-11-29T00:00:17.977Z",
  "players": [
   {
    "id": 16221,
@@ -10955,7 +10955,7 @@
     "RD"
    ],
    "currentNumber": 79,
-   "currentPosition": "RD",
+   "currentPosition": "D",
    "seasons": [
     {
      "season": "2026-27",
@@ -10966,12 +10966,12 @@
       "RD"
      ],
      "number": 79,
-     "position": "RD",
-     "gp": 1,
+     "position": "D",
+     "gp": 2,
      "g": 0,
      "a": 0,
      "p": 0,
-     "pim": 0,
+     "pim": 3,
      "ppg": 0,
      "shg": 0,
      "gwg": 0,
@@ -11045,11 +11045,11 @@
     }
    ],
    "career": {
-    "gp": 9,
+    "gp": 10,
     "g": 25,
     "a": 11,
     "p": 36,
-    "pim": 6,
+    "pim": 9,
     "ppg": 2,
     "shg": 1,
     "gwg": 1,
@@ -11072,12 +11072,12 @@
        "RD"
       ],
       "number": 79,
-      "position": "RD",
-      "gp": 1,
+      "position": "D",
+      "gp": 2,
       "g": 0,
       "a": 0,
       "p": 0,
-      "pim": 0,
+      "pim": 3,
       "ppg": 0,
       "shg": 0,
       "gwg": 0,
@@ -11145,11 +11145,11 @@
      }
     ],
     "career": {
-     "gp": 9,
+     "gp": 10,
      "g": 25,
      "a": 11,
      "p": 36,
-     "pim": 6,
+     "pim": 9,
      "ppg": 2,
      "shg": 1,
      "gwg": 1,
@@ -11187,6 +11187,27 @@
     }
    },
    "games": [
+    {
+     "gameId": "7779daf7-804d-48d7-b296-eca8889fbaa9",
+     "season": "2026-27",
+     "date": "2026-11-28",
+     "opponent": {
+      "id": 35329,
+      "short": "UNO",
+      "name": "Vienna International Hockey Club",
+      "logo": "logos/35329.png"
+     },
+     "home": false,
+     "number": 79,
+     "playoff": false,
+     "result": "L",
+     "score": "1:6",
+     "position": "D",
+     "g": 0,
+     "a": 0,
+     "pim": 3,
+     "goalie": null
+    },
     {
      "gameId": "be0d2fbc-8d78-4c86-a6e4-268769d8c910",
      "season": "2026-27",
@@ -12005,7 +12026,7 @@
     "LF"
    ],
    "currentNumber": 41,
-   "currentPosition": "LF",
+   "currentPosition": "F",
    "seasons": [
     {
      "season": "2026-27",
@@ -12016,12 +12037,12 @@
       "LF"
      ],
      "number": 41,
-     "position": "LF",
-     "gp": 3,
+     "position": "F",
+     "gp": 4,
      "g": 1,
      "a": 2,
      "p": 3,
-     "pim": 3,
+     "pim": 6,
      "ppg": 0,
      "shg": 0,
      "gwg": 0,
@@ -12067,11 +12088,11 @@
     }
    ],
    "career": {
-    "gp": 12,
+    "gp": 13,
     "g": 3,
     "a": 3,
     "p": 6,
-    "pim": 12,
+    "pim": 15,
     "ppg": 0,
     "shg": 0,
     "gwg": 0,
@@ -12094,12 +12115,12 @@
        "LF"
       ],
       "number": 41,
-      "position": "LF",
-      "gp": 3,
+      "position": "F",
+      "gp": 4,
       "g": 1,
       "a": 2,
       "p": 3,
-      "pim": 3,
+      "pim": 6,
       "ppg": 0,
       "shg": 0,
       "gwg": 0,
@@ -12142,11 +12163,11 @@
      }
     ],
     "career": {
-     "gp": 8,
+     "gp": 9,
      "g": 3,
      "a": 2,
      "p": 5,
-     "pim": 12,
+     "pim": 15,
      "ppg": 0,
      "shg": 0,
      "gwg": 0,
@@ -12212,6 +12233,27 @@
     }
    },
    "games": [
+    {
+     "gameId": "7779daf7-804d-48d7-b296-eca8889fbaa9",
+     "season": "2026-27",
+     "date": "2026-11-28",
+     "opponent": {
+      "id": 35329,
+      "short": "UNO",
+      "name": "Vienna International Hockey Club",
+      "logo": "logos/35329.png"
+     },
+     "home": false,
+     "number": 41,
+     "playoff": false,
+     "result": "L",
+     "score": "1:6",
+     "position": "F",
+     "g": 0,
+     "a": 0,
+     "pim": 3,
+     "goalie": null
+    },
     {
      "gameId": "ee28cd83-f812-4418-b0da-433232e84b9c",
      "season": "2026-27",
@@ -14557,7 +14599,7 @@
     "LD"
    ],
    "currentNumber": 17,
-   "currentPosition": "LD",
+   "currentPosition": "F",
    "seasons": [
     {
      "season": "2026-27",
@@ -14565,11 +14607,12 @@
       17
      ],
      "positions": [
-      "LD"
+      "LD",
+      "F"
      ],
      "number": 17,
-     "position": "LD",
-     "gp": 3,
+     "position": "F",
+     "gp": 4,
      "g": 0,
      "a": 1,
      "p": 1,
@@ -14880,7 +14923,7 @@
     }
    ],
    "career": {
-    "gp": 109,
+    "gp": 110,
     "g": 42,
     "a": 39,
     "p": 81,
@@ -14904,11 +14947,12 @@
       "season": "2026-27",
       "numbers": [],
       "positions": [
-       "LD"
+       "LD",
+       "F"
       ],
       "number": 17,
-      "position": "LD",
-      "gp": 3,
+      "position": "F",
+      "gp": 4,
       "g": 0,
       "a": 1,
       "p": 1,
@@ -15198,7 +15242,7 @@
      }
     ],
     "career": {
-     "gp": 87,
+     "gp": 88,
      "g": 35,
      "a": 31,
      "p": 66,
@@ -15454,6 +15498,27 @@
     }
    },
    "games": [
+    {
+     "gameId": "7779daf7-804d-48d7-b296-eca8889fbaa9",
+     "season": "2026-27",
+     "date": "2026-11-28",
+     "opponent": {
+      "id": 35329,
+      "short": "UNO",
+      "name": "Vienna International Hockey Club",
+      "logo": "logos/35329.png"
+     },
+     "home": false,
+     "number": 17,
+     "playoff": false,
+     "result": "L",
+     "score": "1:6",
+     "position": "F",
+     "g": 0,
+     "a": 0,
+     "pim": 0,
+     "goalie": null
+    },
     {
      "gameId": "ee28cd83-f812-4418-b0da-433232e84b9c",
      "season": "2026-27",
@@ -21638,7 +21703,7 @@
     "LD"
    ],
    "currentNumber": 27,
-   "currentPosition": "RD",
+   "currentPosition": "F",
    "seasons": [
     {
      "season": "2026-27",
@@ -21646,11 +21711,12 @@
       27
      ],
      "positions": [
-      "RD"
+      "RD",
+      "F"
      ],
      "number": 27,
-     "position": "RD",
-     "gp": 3,
+     "position": "F",
+     "gp": 4,
      "g": 0,
      "a": 0,
      "p": 0,
@@ -21961,7 +22027,7 @@
     }
    ],
    "career": {
-    "gp": 107,
+    "gp": 108,
     "g": 21,
     "a": 40,
     "p": 61,
@@ -21985,11 +22051,12 @@
       "season": "2026-27",
       "numbers": [],
       "positions": [
-       "RD"
+       "RD",
+       "F"
       ],
       "number": 27,
-      "position": "RD",
-      "gp": 3,
+      "position": "F",
+      "gp": 4,
       "g": 0,
       "a": 0,
       "p": 0,
@@ -22277,7 +22344,7 @@
      }
     ],
     "career": {
-     "gp": 86,
+     "gp": 87,
      "g": 20,
      "a": 36,
      "p": 56,
@@ -22505,6 +22572,27 @@
     }
    },
    "games": [
+    {
+     "gameId": "7779daf7-804d-48d7-b296-eca8889fbaa9",
+     "season": "2026-27",
+     "date": "2026-11-28",
+     "opponent": {
+      "id": 35329,
+      "short": "UNO",
+      "name": "Vienna International Hockey Club",
+      "logo": "logos/35329.png"
+     },
+     "home": false,
+     "number": 27,
+     "playoff": false,
+     "result": "L",
+     "score": "1:6",
+     "position": "F",
+     "g": 0,
+     "a": 0,
+     "pim": 0,
+     "goalie": null
+    },
     {
      "gameId": "ee28cd83-f812-4418-b0da-433232e84b9c",
      "season": "2026-27",
@@ -30405,11 +30493,11 @@
      "gwg": 0,
      "plusMinus": 0,
      "sog": 0,
-     "goalieGp": 3,
-     "ga": 10,
-     "toi": 13500,
-     "gaa": 3.33,
-     "shotsAgainst": 10,
+     "goalieGp": 4,
+     "ga": 16,
+     "toi": 18000,
+     "gaa": 4,
+     "shotsAgainst": 16,
      "saves": 0,
      "dressed": 0
     },
@@ -30596,11 +30684,11 @@
     "gwg": 0,
     "plusMinus": 0,
     "sog": 0,
-    "goalieGp": 55,
-    "ga": 210,
-    "toi": 234835,
-    "gaa": 3.82,
-    "shotsAgainst": 210,
+    "goalieGp": 56,
+    "ga": 216,
+    "toi": 239335,
+    "gaa": 3.86,
+    "shotsAgainst": 216,
     "saves": 0,
     "dressed": 0
    },
@@ -30624,11 +30712,11 @@
       "gwg": 0,
       "plusMinus": 0,
       "sog": 0,
-      "goalieGp": 3,
-      "ga": 10,
-      "toi": 13500,
-      "gaa": 3.33,
-      "shotsAgainst": 10,
+      "goalieGp": 4,
+      "ga": 16,
+      "toi": 18000,
+      "gaa": 4,
+      "shotsAgainst": 16,
       "saves": 0,
       "dressed": 0
      },
@@ -30800,11 +30888,11 @@
      "gwg": 0,
      "plusMinus": 0,
      "sog": 0,
-     "goalieGp": 43,
-     "ga": 157,
-     "toi": 190749,
-     "gaa": 3.65,
-     "shotsAgainst": 157,
+     "goalieGp": 44,
+     "ga": 163,
+     "toi": 195249,
+     "gaa": 3.7,
+     "shotsAgainst": 163,
      "saves": 0,
      "dressed": 0
     }
@@ -30937,6 +31025,30 @@
     }
    },
    "games": [
+    {
+     "gameId": "7779daf7-804d-48d7-b296-eca8889fbaa9",
+     "season": "2026-27",
+     "date": "2026-11-28",
+     "opponent": {
+      "id": 35329,
+      "short": "UNO",
+      "name": "Vienna International Hockey Club",
+      "logo": "logos/35329.png"
+     },
+     "home": false,
+     "number": 3,
+     "playoff": false,
+     "result": "L",
+     "score": "1:6",
+     "position": "G",
+     "g": 0,
+     "a": 0,
+     "pim": 0,
+     "goalie": {
+      "ga": 6,
+      "toi": 4500
+     }
+    },
     {
      "gameId": "ee28cd83-f812-4418-b0da-433232e84b9c",
      "season": "2026-27",
@@ -46253,7 +46365,7 @@
     "RF"
    ],
    "currentNumber": 63,
-   "currentPosition": "C",
+   "currentPosition": "F",
    "seasons": [
     {
      "season": "2026-27",
@@ -46265,8 +46377,8 @@
       "C"
      ],
      "number": 63,
-     "position": "C",
-     "gp": 3,
+     "position": "F",
+     "gp": 4,
      "g": 0,
      "a": 3,
      "p": 3,
@@ -46345,7 +46457,7 @@
     }
    ],
    "career": {
-    "gp": 30,
+    "gp": 31,
     "g": 7,
     "a": 13,
     "p": 20,
@@ -46373,8 +46485,8 @@
        "C"
       ],
       "number": 63,
-      "position": "C",
-      "gp": 3,
+      "position": "F",
+      "gp": 4,
       "g": 0,
       "a": 3,
       "p": 3,
@@ -46448,7 +46560,7 @@
      }
     ],
     "career": {
-     "gp": 19,
+     "gp": 20,
      "g": 7,
      "a": 11,
      "p": 18,
@@ -46544,6 +46656,27 @@
     }
    },
    "games": [
+    {
+     "gameId": "7779daf7-804d-48d7-b296-eca8889fbaa9",
+     "season": "2026-27",
+     "date": "2026-11-28",
+     "opponent": {
+      "id": 35329,
+      "short": "UNO",
+      "name": "Vienna International Hockey Club",
+      "logo": "logos/35329.png"
+     },
+     "home": false,
+     "number": 63,
+     "playoff": false,
+     "result": "L",
+     "score": "1:6",
+     "position": "F",
+     "g": 0,
+     "a": 0,
+     "pim": 0,
+     "goalie": null
+    },
     {
      "gameId": "ee28cd83-f812-4418-b0da-433232e84b9c",
      "season": "2026-27",
@@ -48010,7 +48143,7 @@
     "LD"
    ],
    "currentNumber": 95,
-   "currentPosition": "RF",
+   "currentPosition": "F",
    "seasons": [
     {
      "season": "2026-27",
@@ -48021,14 +48154,14 @@
       "RF"
      ],
      "number": 95,
-     "position": "RF",
-     "gp": 3,
-     "g": 12,
+     "position": "F",
+     "gp": 4,
+     "g": 13,
      "a": 0,
-     "p": 12,
+     "p": 13,
      "pim": 6,
      "ppg": 1,
-     "shg": 1,
+     "shg": 2,
      "gwg": 2,
      "plusMinus": 0,
      "sog": 0,
@@ -48131,13 +48264,13 @@
     }
    ],
    "career": {
-    "gp": 48,
-    "g": 73,
+    "gp": 49,
+    "g": 74,
     "a": 31,
-    "p": 104,
+    "p": 105,
     "pim": 32,
     "ppg": 13,
-    "shg": 4,
+    "shg": 5,
     "gwg": 11,
     "plusMinus": 0,
     "sog": 0,
@@ -48158,14 +48291,14 @@
        "RF"
       ],
       "number": 95,
-      "position": "RF",
-      "gp": 3,
-      "g": 12,
+      "position": "F",
+      "gp": 4,
+      "g": 13,
       "a": 0,
-      "p": 12,
+      "p": 13,
       "pim": 6,
       "ppg": 1,
-      "shg": 1,
+      "shg": 2,
       "gwg": 2,
       "plusMinus": 0,
       "sog": 0,
@@ -48260,13 +48393,13 @@
      }
     ],
     "career": {
-     "gp": 35,
-     "g": 49,
+     "gp": 36,
+     "g": 50,
      "a": 20,
-     "p": 69,
+     "p": 70,
      "pim": 24,
      "ppg": 8,
-     "shg": 3,
+     "shg": 4,
      "gwg": 9,
      "plusMinus": 0,
      "sog": 0,
@@ -48382,6 +48515,27 @@
     }
    },
    "games": [
+    {
+     "gameId": "7779daf7-804d-48d7-b296-eca8889fbaa9",
+     "season": "2026-27",
+     "date": "2026-11-28",
+     "opponent": {
+      "id": 35329,
+      "short": "UNO",
+      "name": "Vienna International Hockey Club",
+      "logo": "logos/35329.png"
+     },
+     "home": false,
+     "number": 95,
+     "playoff": false,
+     "result": "L",
+     "score": "1:6",
+     "position": "F",
+     "g": 1,
+     "a": 0,
+     "pim": 0,
+     "goalie": null
+    },
     {
      "gameId": "ee28cd83-f812-4418-b0da-433232e84b9c",
      "season": "2026-27",
@@ -49392,6 +49546,23 @@
     }
    ],
    "goals": [
+    {
+     "gameId": "7779daf7-804d-48d7-b296-eca8889fbaa9",
+     "season": "2026-27",
+     "date": "2026-11-28",
+     "opponent": {
+      "id": 35329,
+      "short": "UNO",
+      "name": "Vienna International Hockey Club",
+      "logo": "logos/35329.png"
+     },
+     "period": "1",
+     "timeLabel": "13:25",
+     "situation": "SH1",
+     "assists": [],
+     "gwg": false,
+     "playoff": false
+    },
     {
      "gameId": "ee28cd83-f812-4418-b0da-433232e84b9c",
      "season": "2026-27",
@@ -51190,7 +51361,7 @@
     "LD"
    ],
    "currentNumber": 72,
-   "currentPosition": "LD",
+   "currentPosition": "F",
    "seasons": [
     {
      "season": "2026-27",
@@ -51199,15 +51370,16 @@
      ],
      "positions": [
       "RD",
-      "LD"
+      "LD",
+      "F"
      ],
      "number": 72,
-     "position": "LD",
-     "gp": 3,
+     "position": "F",
+     "gp": 4,
      "g": 0,
      "a": 3,
      "p": 3,
-     "pim": 6,
+     "pim": 9,
      "ppg": 0,
      "shg": 0,
      "gwg": 0,
@@ -51348,11 +51520,11 @@
     }
    ],
    "career": {
-    "gp": 57,
+    "gp": 58,
     "g": 7,
     "a": 17,
     "p": 24,
-    "pim": 36,
+    "pim": 39,
     "ppg": 3,
     "shg": 0,
     "gwg": 0,
@@ -51373,15 +51545,16 @@
       "numbers": [],
       "positions": [
        "RD",
-       "LD"
+       "LD",
+       "F"
       ],
       "number": 72,
-      "position": "LD",
-      "gp": 3,
+      "position": "F",
+      "gp": 4,
       "g": 0,
       "a": 3,
       "p": 3,
-      "pim": 6,
+      "pim": 9,
       "ppg": 0,
       "shg": 0,
       "gwg": 0,
@@ -51509,11 +51682,11 @@
      }
     ],
     "career": {
-     "gp": 41,
+     "gp": 42,
      "g": 4,
      "a": 15,
      "p": 19,
-     "pim": 30,
+     "pim": 33,
      "ppg": 2,
      "shg": 0,
      "gwg": 0,
@@ -51661,6 +51834,27 @@
     }
    },
    "games": [
+    {
+     "gameId": "7779daf7-804d-48d7-b296-eca8889fbaa9",
+     "season": "2026-27",
+     "date": "2026-11-28",
+     "opponent": {
+      "id": 35329,
+      "short": "UNO",
+      "name": "Vienna International Hockey Club",
+      "logo": "logos/35329.png"
+     },
+     "home": false,
+     "number": 72,
+     "playoff": false,
+     "result": "L",
+     "score": "1:6",
+     "position": "F",
+     "g": 0,
+     "a": 0,
+     "pim": 3,
+     "goalie": null
+    },
     {
      "gameId": "ee28cd83-f812-4418-b0da-433232e84b9c",
      "season": "2026-27",
@@ -54629,7 +54823,7 @@
     "RF"
    ],
    "currentNumber": 11,
-   "currentPosition": "LF",
+   "currentPosition": "F",
    "seasons": [
     {
      "season": "2026-27",
@@ -54640,8 +54834,8 @@
       "LF"
      ],
      "number": 11,
-     "position": "LF",
-     "gp": 3,
+     "position": "F",
+     "gp": 4,
      "g": 1,
      "a": 3,
      "p": 4,
@@ -54778,7 +54972,7 @@
     }
    ],
    "career": {
-    "gp": 57,
+    "gp": 58,
     "g": 16,
     "a": 22,
     "p": 38,
@@ -54805,8 +54999,8 @@
        "LF"
       ],
       "number": 11,
-      "position": "LF",
-      "gp": 3,
+      "position": "F",
+      "gp": 4,
       "g": 1,
       "a": 3,
       "p": 4,
@@ -54934,7 +55128,7 @@
      }
     ],
     "career": {
-     "gp": 41,
+     "gp": 42,
      "g": 15,
      "a": 18,
      "p": 33,
@@ -55083,6 +55277,27 @@
     }
    },
    "games": [
+    {
+     "gameId": "7779daf7-804d-48d7-b296-eca8889fbaa9",
+     "season": "2026-27",
+     "date": "2026-11-28",
+     "opponent": {
+      "id": 35329,
+      "short": "UNO",
+      "name": "Vienna International Hockey Club",
+      "logo": "logos/35329.png"
+     },
+     "home": false,
+     "number": 11,
+     "playoff": false,
+     "result": "L",
+     "score": "1:6",
+     "position": "F",
+     "g": 0,
+     "a": 0,
+     "pim": 0,
+     "goalie": null
+    },
     {
      "gameId": "ee28cd83-f812-4418-b0da-433232e84b9c",
      "season": "2026-27",
@@ -62867,7 +63082,7 @@
     "RF"
    ],
    "currentNumber": 19,
-   "currentPosition": "RD",
+   "currentPosition": "D",
    "seasons": [
     {
      "season": "2026-27",
@@ -62879,8 +63094,8 @@
       "RD"
      ],
      "number": 19,
-     "position": "RD",
-     "gp": 3,
+     "position": "D",
+     "gp": 4,
      "g": 1,
      "a": 0,
      "p": 1,
@@ -63191,7 +63406,7 @@
     }
    ],
    "career": {
-    "gp": 81,
+    "gp": 82,
     "g": 16,
     "a": 18,
     "p": 34,
@@ -63219,8 +63434,8 @@
        "RD"
       ],
       "number": 19,
-      "position": "RD",
-      "gp": 3,
+      "position": "D",
+      "gp": 4,
       "g": 1,
       "a": 0,
       "p": 1,
@@ -63511,7 +63726,7 @@
      }
     ],
     "career": {
-     "gp": 70,
+     "gp": 71,
      "g": 15,
      "a": 16,
      "p": 31,
@@ -63711,6 +63926,27 @@
     }
    },
    "games": [
+    {
+     "gameId": "7779daf7-804d-48d7-b296-eca8889fbaa9",
+     "season": "2026-27",
+     "date": "2026-11-28",
+     "opponent": {
+      "id": 35329,
+      "short": "UNO",
+      "name": "Vienna International Hockey Club",
+      "logo": "logos/35329.png"
+     },
+     "home": false,
+     "number": 19,
+     "playoff": false,
+     "result": "L",
+     "score": "1:6",
+     "position": "D",
+     "g": 0,
+     "a": 0,
+     "pim": 0,
+     "goalie": null
+    },
     {
      "gameId": "ee28cd83-f812-4418-b0da-433232e84b9c",
      "season": "2026-27",
@@ -68957,8 +69193,36 @@
     "RD"
    ],
    "currentNumber": 52,
-   "currentPosition": "LD",
+   "currentPosition": "D",
    "seasons": [
+    {
+     "season": "2026-27",
+     "numbers": [
+      52
+     ],
+     "positions": [
+      "D"
+     ],
+     "number": 52,
+     "position": "D",
+     "gp": 1,
+     "g": 0,
+     "a": 0,
+     "p": 0,
+     "pim": 0,
+     "ppg": 0,
+     "shg": 0,
+     "gwg": 0,
+     "plusMinus": 0,
+     "sog": 0,
+     "goalieGp": 0,
+     "ga": 0,
+     "toi": 0,
+     "gaa": null,
+     "shotsAgainst": 0,
+     "saves": 0,
+     "dressed": 0
+    },
     {
      "season": "2025-26",
      "numbers": [
@@ -69162,7 +69426,7 @@
     }
    ],
    "career": {
-    "gp": 62,
+    "gp": 63,
     "g": 10,
     "a": 41,
     "p": 51,
@@ -69182,6 +69446,32 @@
    },
    "regular": {
     "seasons": [
+     {
+      "season": "2026-27",
+      "numbers": [],
+      "positions": [
+       "D"
+      ],
+      "number": 52,
+      "position": "D",
+      "gp": 1,
+      "g": 0,
+      "a": 0,
+      "p": 0,
+      "pim": 0,
+      "ppg": 0,
+      "shg": 0,
+      "gwg": 0,
+      "plusMinus": 0,
+      "sog": 0,
+      "goalieGp": 0,
+      "ga": 0,
+      "toi": 0,
+      "gaa": null,
+      "shotsAgainst": 0,
+      "saves": 0,
+      "dressed": 0
+     },
      {
       "season": "2025-26",
       "numbers": [],
@@ -69370,7 +69660,7 @@
      }
     ],
     "career": {
-     "gp": 45,
+     "gp": 46,
      "g": 7,
      "a": 33,
      "p": 40,
@@ -69544,6 +69834,27 @@
     }
    },
    "games": [
+    {
+     "gameId": "7779daf7-804d-48d7-b296-eca8889fbaa9",
+     "season": "2026-27",
+     "date": "2026-11-28",
+     "opponent": {
+      "id": 35329,
+      "short": "UNO",
+      "name": "Vienna International Hockey Club",
+      "logo": "logos/35329.png"
+     },
+     "home": false,
+     "number": 52,
+     "playoff": false,
+     "result": "L",
+     "score": "1:6",
+     "position": "D",
+     "g": 0,
+     "a": 0,
+     "pim": 0,
+     "goalie": null
+    },
     {
      "gameId": "ce189cac-7c72-4ac0-a1bd-8db312b3a553",
      "season": "2025-26",
@@ -73622,7 +73933,7 @@
     "C"
    ],
    "currentNumber": 74,
-   "currentPosition": "RF",
+   "currentPosition": "F",
    "seasons": [
     {
      "season": "2026-27",
@@ -73633,12 +73944,12 @@
       "RF"
      ],
      "number": 74,
-     "position": "RF",
-     "gp": 2,
+     "position": "F",
+     "gp": 3,
      "g": 0,
      "a": 0,
      "p": 0,
-     "pim": 0,
+     "pim": 3,
      "ppg": 0,
      "shg": 0,
      "gwg": 0,
@@ -73912,11 +74223,11 @@
     }
    ],
    "career": {
-    "gp": 83,
+    "gp": 84,
     "g": 18,
     "a": 27,
     "p": 45,
-    "pim": 80,
+    "pim": 83,
     "ppg": 2,
     "shg": 0,
     "gwg": 3,
@@ -73939,12 +74250,12 @@
        "RF"
       ],
       "number": 74,
-      "position": "RF",
-      "gp": 2,
+      "position": "F",
+      "gp": 3,
       "g": 0,
       "a": 0,
       "p": 0,
-      "pim": 0,
+      "pim": 3,
       "ppg": 0,
       "shg": 0,
       "gwg": 0,
@@ -74197,11 +74508,11 @@
      }
     ],
     "career": {
-     "gp": 70,
+     "gp": 71,
      "g": 16,
      "a": 24,
      "p": 40,
-     "pim": 65,
+     "pim": 68,
      "ppg": 2,
      "shg": 0,
      "gwg": 2,
@@ -74372,6 +74683,27 @@
     }
    },
    "games": [
+    {
+     "gameId": "7779daf7-804d-48d7-b296-eca8889fbaa9",
+     "season": "2026-27",
+     "date": "2026-11-28",
+     "opponent": {
+      "id": 35329,
+      "short": "UNO",
+      "name": "Vienna International Hockey Club",
+      "logo": "logos/35329.png"
+     },
+     "home": false,
+     "number": 74,
+     "playoff": false,
+     "result": "L",
+     "score": "1:6",
+     "position": "F",
+     "g": 0,
+     "a": 0,
+     "pim": 3,
+     "goalie": null
+    },
     {
      "gameId": "ee28cd83-f812-4418-b0da-433232e84b9c",
      "season": "2026-27",
@@ -76583,7 +76915,7 @@
     "RF"
    ],
    "currentNumber": 28,
-   "currentPosition": "C",
+   "currentPosition": "F",
    "seasons": [
     {
      "season": "2026-27",
@@ -76594,8 +76926,8 @@
       "C"
      ],
      "number": 28,
-     "position": "C",
-     "gp": 3,
+     "position": "F",
+     "gp": 4,
      "g": 0,
      "a": 1,
      "p": 1,
@@ -76731,7 +77063,7 @@
     }
    ],
    "career": {
-    "gp": 39,
+    "gp": 40,
     "g": 10,
     "a": 13,
     "p": 23,
@@ -76758,8 +77090,8 @@
        "C"
       ],
       "number": 28,
-      "position": "C",
-      "gp": 3,
+      "position": "F",
+      "gp": 4,
       "g": 0,
       "a": 1,
       "p": 1,
@@ -76886,7 +77218,7 @@
      }
     ],
     "career": {
-     "gp": 26,
+     "gp": 27,
      "g": 8,
      "a": 7,
      "p": 15,
@@ -77009,6 +77341,27 @@
     }
    },
    "games": [
+    {
+     "gameId": "7779daf7-804d-48d7-b296-eca8889fbaa9",
+     "season": "2026-27",
+     "date": "2026-11-28",
+     "opponent": {
+      "id": 35329,
+      "short": "UNO",
+      "name": "Vienna International Hockey Club",
+      "logo": "logos/35329.png"
+     },
+     "home": false,
+     "number": 28,
+     "playoff": false,
+     "result": "L",
+     "score": "1:6",
+     "position": "F",
+     "g": 0,
+     "a": 0,
+     "pim": 0,
+     "goalie": null
+    },
     {
      "gameId": "ee28cd83-f812-4418-b0da-433232e84b9c",
      "season": "2026-27",
@@ -79747,14 +80100,14 @@
    "rank": 2
   },
   "allTime": {
-   "gp": 125,
+   "gp": 126,
    "w": 73,
-   "l": 40,
+   "l": 41,
    "otw": 0,
    "otl": 0,
    "ties": 12,
-   "gf": 586,
-   "ga": 441
+   "gf": 587,
+   "ga": 447
   }
  },
  "columnAvailability": {
