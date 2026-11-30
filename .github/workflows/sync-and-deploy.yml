@@ -4,17 +4,20 @@ on:
   schedule:
     # GitHub cron runs in UTC and Vienna switches between UTC+1 and UTC+2, so every slot is listed
     # twice and the gate below keeps only the one that matches Vienna time.
-    # 00:17 Vienna — full sync (wehv.at results are online right after the games).
-    - cron: '17 22 * * *'
-    - cron: '17 23 * * *'
+    # GitHub starts scheduled runs late and skips many of them (on 30 Nov only about 1 in 4 game-night slots
+    # ran, and the 00:17 run not at all), so every job has several chances and the gate dedupes.
+    # 00:17–03:17 Vienna — full sync, once per night: the first slot that runs does it, later ones skip.
+    - cron: '17 21-23,0-2 * * *'
     # 12:17 and 18:17 Vienna — highlights only (YouTube API, no wehv.at), so new videos show up within hours.
     - cron: '17 10 * * *'
     - cron: '17 11 * * *'
     - cron: '17 16 * * *'
     - cron: '17 17 * * *'
-    # Game nights: every 15 minutes from 11:00 to 01:59 Vienna. Each run quits within seconds unless one
-    # of our games is 90 min to 3 h past face-off and its final result isn't on the site yet
-    # (scripts/game-window.ts). Then it loads only the current season's schedule, table and our game report.
+    # Game nights: every 15 minutes from 11:00 to 01:59 Vienna. Each run quits within seconds unless one of our
+    # games is between 1 h before and 3 h after face-off with no final result on the site yet
+    # (scripts/game-window.ts). Then it starts a watcher: from 70 min after face-off it checks that one game's
+    # page every 2 minutes, and as soon as wehv.at marks it final it syncs schedule, table and game report
+    # and deploys. One slot running anywhere in that window is enough.
     - cron: '5,20,35,50 0,9-23 * * *'
   workflow_dispatch:
     inputs:
@@ -39,7 +42,8 @@ concurrency:
 jobs:
   sync:
     runs-on: ubuntu-latest
-    timeout-minutes: 90
+    # A game-night watcher can start an hour before face-off and run up to 3 h after it.
+    timeout-minutes: 300
     outputs:
       skipped: ${{ steps.gate.outputs.skip }}
       changed: ${{ steps.commit.outputs.changed }}
@@ -53,7 +57,7 @@ jobs:
         with:
           node-version: 24
 
-      - name: Game night? (is one of our games 90 min to 3 h past face-off, result not final yet)
+      - name: Game night? (one of our games 1 h before to 3 h after face-off, result not final yet)
         id: window
         if: github.event.schedule == '5,20,35,50 0,9-23 * * *'
         run: node scripts/game-window.ts
@@ -69,7 +73,13 @@ jobs:
             if [ "${{ steps.window.outputs.active }}" != "true" ]; then SKIP=true; fi
           elif [ "${{ github.event_name }}" = "schedule" ]; then
             case "$H" in
-              00) MODE=full ;;
+              00|01|02|03)
+                MODE=full
+                # Already done tonight? (lastFull is written by a successful full league sync.)
+                TODAY=$(TZ=Europe/Vienna date +%F)
+                LAST=$(node -e "const s=require('./data/sync-status.json');console.log(s.lastFull?new Date(s.lastFull).toLocaleDateString('en-CA',{timeZone:'Europe/Vienna'}):'')" 2>/dev/null || true)
+                if [ "$LAST" = "$TODAY" ]; then SKIP=true; echo "Full sync already done tonight ($LAST)."; fi
+                ;;
               12|18) MODE=highlights ;;
               *) SKIP=true ;;
             esac
@@ -103,7 +113,9 @@ jobs:
           ARGS=""
           if [ "${{ steps.gate.outputs.mode }}" = "highlights" ]; then ARGS="--highlights-only"; fi
           # Game night: current season only, schedule + table + our game report; no stats pages, no YouTube.
-          if [ "${{ steps.gate.outputs.mode }}" = "game" ]; then ARGS="--current --quick --no-highlights"; fi
+          if [ "${{ steps.gate.outputs.mode }}" = "game" ]; then
+            ARGS="--current --quick --no-highlights --watch-game ${{ steps.window.outputs.game }} --watch-start ${{ steps.window.outputs.start }}"
+          fi
           if [ "${{ inputs.full }}" = "true" ]; then ARGS="--full"; fi
           npx tsx scripts/sync-data.ts $ARGS 2>&1 | tee sync.log
 
@@ -115,7 +127,9 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add data src/config/divisions.json public/logos public/thumbs
           # A game-night run that only touched the sync timestamp has nothing new to show: no commit, no deploy.
-          if git diff --cached --quiet -- . ':(exclude)data/sync-status.json'; then
+          # Other runs always commit the status file (the nightly dedupe reads lastFull from it).
+          if [ "${{ steps.gate.outputs.mode }}" = "game" ]; then EXCL=':(exclude)data/sync-status.json'; else EXCL=''; fi
+          if git diff --cached --quiet -- . $EXCL; then
             echo "No data changes."
             echo "changed=false" >> "$GITHUB_OUTPUT"
           else

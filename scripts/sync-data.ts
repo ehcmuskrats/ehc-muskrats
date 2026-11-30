@@ -5,6 +5,8 @@
 //   npm run sync -- --season 2024-25   (re-)scrape one season even if frozen
 //   npm run sync:highlights    only YouTube highlights + derive
 //   npm run derive             only recompute derived data + validation from data/
+//   ... --watch-game <id> --watch-start <ms>   game night: from 70 min after face-off, check only that game's
+//                              page every 2 min until wehv.at marks it final (max 3 h after face-off), then sync
 //
 // Raw captures go to data/raw/ (gitignored) plus a scrubbed, gzipped backup in data/archive/ (committed).
 // Normalized JSON goes to data/ (committed).
@@ -248,6 +250,41 @@ async function scrapeGameReports(source: DataSource, teams: TeamRegistry) {
   log(`Fetched ${done} game report(s).`);
 }
 
+const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
+
+/**
+ * Game night: wait until 70 minutes after face-off (our games end about 85 min after the listed time), then
+ * load only this game's page every 2 minutes until wehv.at marks it final. Gives up 3 hours after face-off.
+ * The browser is only opened once the waiting is over, so an early start costs wehv.at nothing.
+ */
+async function watchGame(source: WehvBrowserSource, gameId: string, startTs: number): Promise<boolean> {
+  if (!Number.isFinite(startTs)) throw new SyncError('--watch-game needs --watch-start <face-off time in ms>');
+  const from = startTs + 70 * 60_000;
+  const until = startTs + 180 * 60_000;
+  const every = 2 * 60_000;
+  if (Date.now() < from) {
+    log(`Watching game ${gameId}: waiting ${Math.round((from - Date.now()) / 60_000)} min until 70 min after face-off...`);
+    await sleep(from - Date.now());
+  }
+  await source.open();
+  while (Date.now() < until) {
+    try {
+      const raw = await source.fetchGameReport(gameId);
+      if (Number(raw?.gameData?.gameStatus) >= 4) {
+        log(`Game is final on wehv.at (${new Date().toISOString()}).`);
+        return true;
+      }
+      log(`  not final yet (${new Date().toISOString()})`);
+    } catch (e) {
+      if (!(e instanceof SyncError)) throw e;
+      log(`  check failed, trying again: ${e.message.split('\n')[0]}`);
+    }
+    await sleep(every);
+  }
+  log('Watch window over without a final result; syncing what is there.');
+  return false;
+}
+
 async function main() {
   const started = Date.now();
   const teams = new TeamRegistry();
@@ -259,7 +296,9 @@ async function main() {
   if (!deriveOnly && !highlightsOnly) {
     const source = new WehvBrowserSource({ log });
     try {
-      await source.open();
+      const watchId = argValue('--watch-game');
+      if (watchId) await watchGame(source, watchId, Number(argValue('--watch-start')));
+      else await source.open();
       await scrapeLeague(source, teams);
       if (!flag('--no-reports')) await scrapeGameReports(source, teams);
     } catch (e) {
@@ -291,8 +330,12 @@ async function main() {
   const mismatches = validateAll(log);
   warnings.push(...mismatches);
 
+  // A full league sync without errors counts as "tonight's nightly sync" (the workflow skips later retries).
+  const fullRun = !deriveOnly && !highlightsOnly && !flag('--quick') && !flag('--current') && !flag('--season') && errors.length === 0;
+  const prevStatus = readJson<{ lastFull?: string }>(STATUS_FILE, {});
   if (!deriveOnly) writeJson(STATUS_FILE, {
     lastRun: new Date().toISOString(),
+    lastFull: fullRun ? new Date().toISOString() : prevStatus.lastFull ?? null,
     ok: errors.length === 0,
     errors,
     warningCount: warnings.length,
