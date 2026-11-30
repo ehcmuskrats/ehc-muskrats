@@ -71,6 +71,39 @@ const cards = [
     </div>
   </section>
 
+  <section class="origin panel" aria-labelledby="h-origin">
+    <p class="eyebrow">2011</p>
+    <h2 id="h-origin">{de ? 'Wie alles begann' : 'How it all started'}</h2>
+    {
+      de ? (
+        <>
+          <p>
+            Lange bevor es die Muskrats gab, spielte der Kern des Teams jahrelang gemeinsam Fußball, und natürlich auch Eishockey: auf den
+            Teichen in Bisamberg und Umgebung oder an der Wiener USI. Bis zum Sommer 2011.
+          </p>
+          <p>
+            Dann kam eine einfache Facebook-Umfrage: Sollen wir in einer Liga spielen? Gesagt, getan. Schon im September fuhr das neue Team
+            samt Trikot und Ausrüstung ins erste Trainingslager nach Prag. In der ersten Saison 2011/12 wurden die Muskrats in der Wiener
+            Freundschafts-Liga gleich Zweiter.
+          </p>
+        </>
+      ) : (
+        <>
+          <p>
+            Long before the Muskrats existed, the core of the team played soccer together for years, and hockey too: on the ponds around
+            Bisamberg and at the USI rink in Vienna. Until the summer of 2011.
+          </p>
+          <p>
+            Then came a simple Facebook poll: should we join a league? Said and done. That September the new team headed to Prague for its
+            first training camp, jerseys and gear included. In their very first season, 2011/12, the Muskrats finished second in the Wiener
+            Freundschafts-Liga.
+          </p>
+        </>
+      )
+    }
+    <p class="small dim">{de ? 'Aus der Chronik der alten Vereinswebsite.' : "From the history page of the club's old website."}</p>
+  </section>
+
   {
     cards.length > 0 && (
       <section aria-labelledby="h-ach">
@@ -175,6 +208,21 @@ const cards = [
       width: 120px;
       height: 120px;
     }
+  }
+  .origin {
+    margin: 1rem 0 0.5rem;
+    max-width: 68ch;
+    box-shadow: inset 3px 0 0 var(--orange);
+  }
+  .origin h2 {
+    margin: 0.2rem 0 0.6rem;
+  }
+  .origin p:not(.eyebrow) {
+    margin: 0 0 0.75rem;
+    line-height: 1.6;
+  }
+  .origin p.small {
+    margin: 0;
   }
   .ach {
     display: grid;
