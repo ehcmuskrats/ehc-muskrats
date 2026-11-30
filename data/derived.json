@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-11-30T17:14:28.263Z",
+ "generatedAt": "2026-11-30T22:27:51.755Z",
  "players": [
   {
    "id": 16221,
@@ -12038,7 +12038,7 @@
      ],
      "number": 41,
      "position": "F",
-     "gp": 4,
+     "gp": 5,
      "g": 1,
      "a": 2,
      "p": 3,
@@ -12088,7 +12088,7 @@
     }
    ],
    "career": {
-    "gp": 13,
+    "gp": 14,
     "g": 3,
     "a": 3,
     "p": 6,
@@ -12116,7 +12116,7 @@
       ],
       "number": 41,
       "position": "F",
-      "gp": 4,
+      "gp": 5,
       "g": 1,
       "a": 2,
       "p": 3,
@@ -12163,7 +12163,7 @@
      }
     ],
     "career": {
-     "gp": 9,
+     "gp": 10,
      "g": 3,
      "a": 2,
      "p": 5,
@@ -12233,6 +12233,27 @@
     }
    },
    "games": [
+    {
+     "gameId": "2acf4f5f-5f96-427e-b81d-966166f99865",
+     "season": "2026-27",
+     "date": "2026-11-30",
+     "opponent": {
+      "id": 35333,
+      "short": "RAN",
+      "name": "EHC Vienna Rangers",
+      "logo": "logos/35333.png"
+     },
+     "home": true,
+     "number": 41,
+     "playoff": false,
+     "result": "L",
+     "score": "3:4",
+     "position": "F",
+     "g": 0,
+     "a": 0,
+     "pim": 0,
+     "goalie": null
+    },
     {
      "gameId": "7779daf7-804d-48d7-b296-eca8889fbaa9",
      "season": "2026-27",
@@ -14612,10 +14633,10 @@
      ],
      "number": 17,
      "position": "F",
-     "gp": 4,
+     "gp": 5,
      "g": 0,
-     "a": 1,
-     "p": 1,
+     "a": 2,
+     "p": 2,
      "pim": 0,
      "ppg": 0,
      "shg": 0,
@@ -14923,10 +14944,10 @@
     }
    ],
    "career": {
-    "gp": 110,
+    "gp": 111,
     "g": 42,
-    "a": 39,
-    "p": 81,
+    "a": 40,
+    "p": 82,
     "pim": 45,
     "ppg": 7,
     "shg": 0,
@@ -14952,10 +14973,10 @@
       ],
       "number": 17,
       "position": "F",
-      "gp": 4,
+      "gp": 5,
       "g": 0,
-      "a": 1,
-      "p": 1,
+      "a": 2,
+      "p": 2,
       "pim": 0,
       "ppg": 0,
       "shg": 0,
@@ -15242,10 +15263,10 @@
      }
     ],
     "career": {
-     "gp": 88,
+     "gp": 89,
      "g": 35,
-     "a": 31,
-     "p": 66,
+     "a": 32,
+     "p": 67,
      "pim": 36,
      "ppg": 5,
      "shg": 0,
@@ -15498,6 +15519,27 @@
     }
    },
    "games": [
+    {
+     "gameId": "2acf4f5f-5f96-427e-b81d-966166f99865",
+     "season": "2026-27",
+     "date": "2026-11-30",
+     "opponent": {
+      "id": 35333,
+      "short": "RAN",
+      "name": "EHC Vienna Rangers",
+      "logo": "logos/35333.png"
+     },
+     "home": true,
+     "number": 17,
+     "playoff": false,
+     "result": "L",
+     "score": "3:4",
+     "position": "F",
+     "g": 0,
+     "a": 1,
+     "pim": 0,
+     "goalie": null
+    },
     {
      "gameId": "7779daf7-804d-48d7-b296-eca8889fbaa9",
      "season": "2026-27",
@@ -20146,11 +20188,11 @@
      "gwg": 0,
      "plusMinus": 0,
      "sog": 0,
-     "goalieGp": 0,
-     "ga": 0,
-     "toi": 0,
-     "gaa": null,
-     "shotsAgainst": 0,
+     "goalieGp": 1,
+     "ga": 4,
+     "toi": 4500,
+     "gaa": 4,
+     "shotsAgainst": 4,
      "saves": 0,
      "dressed": 1
     },
@@ -20197,11 +20239,11 @@
     "gwg": 0,
     "plusMinus": 0,
     "sog": 0,
-    "goalieGp": 6,
-    "ga": 6,
-    "toi": 16251,
-    "gaa": 1,
-    "shotsAgainst": 6,
+    "goalieGp": 7,
+    "ga": 10,
+    "toi": 20751,
+    "gaa": 1.43,
+    "shotsAgainst": 10,
     "saves": 0,
     "dressed": 0
    },
@@ -20213,7 +20255,7 @@
       "positions": [
        "G"
       ],
-      "number": null,
+      "number": 22,
       "position": "G",
       "gp": 0,
       "g": 0,
@@ -20225,11 +20267,11 @@
       "gwg": 0,
       "plusMinus": 0,
       "sog": 0,
-      "goalieGp": 0,
-      "ga": 0,
-      "toi": 0,
-      "gaa": null,
-      "shotsAgainst": 0,
+      "goalieGp": 1,
+      "ga": 4,
+      "toi": 4500,
+      "gaa": 4,
+      "shotsAgainst": 4,
       "saves": 0,
       "dressed": 1
      },
@@ -20271,11 +20313,11 @@
      "gwg": 0,
      "plusMinus": 0,
      "sog": 0,
-     "goalieGp": 6,
-     "ga": 6,
-     "toi": 16251,
-     "gaa": 1,
-     "shotsAgainst": 6,
+     "goalieGp": 7,
+     "ga": 10,
+     "toi": 20751,
+     "gaa": 1.43,
+     "shotsAgainst": 10,
      "saves": 0,
      "dressed": 0
     }
@@ -20303,6 +20345,30 @@
     }
    },
    "games": [
+    {
+     "gameId": "2acf4f5f-5f96-427e-b81d-966166f99865",
+     "season": "2026-27",
+     "date": "2026-11-30",
+     "opponent": {
+      "id": 35333,
+      "short": "RAN",
+      "name": "EHC Vienna Rangers",
+      "logo": "logos/35333.png"
+     },
+     "home": true,
+     "number": 22,
+     "playoff": false,
+     "result": "L",
+     "score": "3:4",
+     "position": "G",
+     "g": 0,
+     "a": 0,
+     "pim": 0,
+     "goalie": {
+      "ga": 4,
+      "toi": 4500
+     }
+    },
     {
      "gameId": "61764342-f5ad-43a3-a292-e7d227840593",
      "season": "2025-26",
@@ -21716,10 +21782,10 @@
      ],
      "number": 27,
      "position": "F",
-     "gp": 4,
-     "g": 0,
+     "gp": 5,
+     "g": 1,
      "a": 0,
-     "p": 0,
+     "p": 1,
      "pim": 0,
      "ppg": 0,
      "shg": 0,
@@ -22027,10 +22093,10 @@
     }
    ],
    "career": {
-    "gp": 108,
-    "g": 21,
+    "gp": 109,
+    "g": 22,
     "a": 40,
-    "p": 61,
+    "p": 62,
     "pim": 38,
     "ppg": 2,
     "shg": 1,
@@ -22056,10 +22122,10 @@
       ],
       "number": 27,
       "position": "F",
-      "gp": 4,
-      "g": 0,
+      "gp": 5,
+      "g": 1,
       "a": 0,
-      "p": 0,
+      "p": 1,
       "pim": 0,
       "ppg": 0,
       "shg": 0,
@@ -22344,10 +22410,10 @@
      }
     ],
     "career": {
-     "gp": 87,
-     "g": 20,
+     "gp": 88,
+     "g": 21,
      "a": 36,
-     "p": 56,
+     "p": 57,
      "pim": 18,
      "ppg": 1,
      "shg": 1,
@@ -22572,6 +22638,27 @@
     }
    },
    "games": [
+    {
+     "gameId": "2acf4f5f-5f96-427e-b81d-966166f99865",
+     "season": "2026-27",
+     "date": "2026-11-30",
+     "opponent": {
+      "id": 35333,
+      "short": "RAN",
+      "name": "EHC Vienna Rangers",
+      "logo": "logos/35333.png"
+     },
+     "home": true,
+     "number": 27,
+     "playoff": false,
+     "result": "L",
+     "score": "3:4",
+     "position": "F",
+     "g": 1,
+     "a": 0,
+     "pim": 0,
+     "goalie": null
+    },
     {
      "gameId": "7779daf7-804d-48d7-b296-eca8889fbaa9",
      "season": "2026-27",
@@ -24842,6 +24929,36 @@
     }
    ],
    "goals": [
+    {
+     "gameId": "2acf4f5f-5f96-427e-b81d-966166f99865",
+     "season": "2026-27",
+     "date": "2026-11-30",
+     "opponent": {
+      "id": 35333,
+      "short": "RAN",
+      "name": "EHC Vienna Rangers",
+      "logo": "logos/35333.png"
+     },
+     "period": "1",
+     "timeLabel": "24:14",
+     "situation": "EQ",
+     "assists": [
+      {
+       "id": 9295,
+       "first": "Edwin",
+       "last": "Frühwirth",
+       "number": 17
+      },
+      {
+       "id": 147829,
+       "first": "Andrei",
+       "last": "Moskalenko",
+       "number": 63
+      }
+     ],
+     "gwg": false,
+     "playoff": false
+    },
     {
      "gameId": "06d90f85-c82a-4ef6-8b9a-47413cf779b0",
      "season": "2025-26",
@@ -30499,7 +30616,7 @@
      "gaa": 4,
      "shotsAgainst": 16,
      "saves": 0,
-     "dressed": 0
+     "dressed": 1
     },
     {
      "season": "2025-26",
@@ -30718,7 +30835,7 @@
       "gaa": 4,
       "shotsAgainst": 16,
       "saves": 0,
-      "dressed": 0
+      "dressed": 1
      },
      {
       "season": "2025-26",
@@ -43996,7 +44113,7 @@
     "LD"
    ],
    "currentNumber": 65,
-   "currentPosition": "RD",
+   "currentPosition": "D",
    "seasons": [
     {
      "season": "2026-27",
@@ -44008,8 +44125,8 @@
       "RD"
      ],
      "number": 65,
-     "position": "RD",
-     "gp": 3,
+     "position": "D",
+     "gp": 4,
      "g": 0,
      "a": 1,
      "p": 1,
@@ -44232,7 +44349,7 @@
     }
    ],
    "career": {
-    "gp": 72,
+    "gp": 73,
     "g": 9,
     "a": 28,
     "p": 37,
@@ -44260,8 +44377,8 @@
        "RD"
       ],
       "number": 65,
-      "position": "RD",
-      "gp": 3,
+      "position": "D",
+      "gp": 4,
       "g": 0,
       "a": 1,
       "p": 1,
@@ -44465,7 +44582,7 @@
      }
     ],
     "career": {
-     "gp": 55,
+     "gp": 56,
      "g": 7,
      "a": 22,
      "p": 29,
@@ -44613,6 +44730,27 @@
     }
    },
    "games": [
+    {
+     "gameId": "2acf4f5f-5f96-427e-b81d-966166f99865",
+     "season": "2026-27",
+     "date": "2026-11-30",
+     "opponent": {
+      "id": 35333,
+      "short": "RAN",
+      "name": "EHC Vienna Rangers",
+      "logo": "logos/35333.png"
+     },
+     "home": true,
+     "number": 65,
+     "playoff": false,
+     "result": "L",
+     "score": "3:4",
+     "position": "D",
+     "g": 0,
+     "a": 0,
+     "pim": 0,
+     "goalie": null
+    },
     {
      "gameId": "ee28cd83-f812-4418-b0da-433232e84b9c",
      "season": "2026-27",
@@ -46378,10 +46516,10 @@
      ],
      "number": 63,
      "position": "F",
-     "gp": 4,
-     "g": 0,
-     "a": 3,
-     "p": 3,
+     "gp": 5,
+     "g": 1,
+     "a": 4,
+     "p": 5,
      "pim": 3,
      "ppg": 0,
      "shg": 0,
@@ -46457,10 +46595,10 @@
     }
    ],
    "career": {
-    "gp": 31,
-    "g": 7,
-    "a": 13,
-    "p": 20,
+    "gp": 32,
+    "g": 8,
+    "a": 14,
+    "p": 22,
     "pim": 21,
     "ppg": 0,
     "shg": 0,
@@ -46486,10 +46624,10 @@
       ],
       "number": 63,
       "position": "F",
-      "gp": 4,
-      "g": 0,
-      "a": 3,
-      "p": 3,
+      "gp": 5,
+      "g": 1,
+      "a": 4,
+      "p": 5,
       "pim": 3,
       "ppg": 0,
       "shg": 0,
@@ -46560,10 +46698,10 @@
      }
     ],
     "career": {
-     "gp": 20,
-     "g": 7,
-     "a": 11,
-     "p": 18,
+     "gp": 21,
+     "g": 8,
+     "a": 12,
+     "p": 20,
      "pim": 21,
      "ppg": 0,
      "shg": 0,
@@ -46656,6 +46794,27 @@
     }
    },
    "games": [
+    {
+     "gameId": "2acf4f5f-5f96-427e-b81d-966166f99865",
+     "season": "2026-27",
+     "date": "2026-11-30",
+     "opponent": {
+      "id": 35333,
+      "short": "RAN",
+      "name": "EHC Vienna Rangers",
+      "logo": "logos/35333.png"
+     },
+     "home": true,
+     "number": 63,
+     "playoff": false,
+     "result": "L",
+     "score": "3:4",
+     "position": "F",
+     "g": 1,
+     "a": 1,
+     "pim": 0,
+     "goalie": null
+    },
     {
      "gameId": "7779daf7-804d-48d7-b296-eca8889fbaa9",
      "season": "2026-27",
@@ -47309,6 +47468,36 @@
     }
    ],
    "goals": [
+    {
+     "gameId": "2acf4f5f-5f96-427e-b81d-966166f99865",
+     "season": "2026-27",
+     "date": "2026-11-30",
+     "opponent": {
+      "id": 35333,
+      "short": "RAN",
+      "name": "EHC Vienna Rangers",
+      "logo": "logos/35333.png"
+     },
+     "period": "3",
+     "timeLabel": "51:02",
+     "situation": "EQ",
+     "assists": [
+      {
+       "id": 95530,
+       "first": "Philipp",
+       "last": "Suppanz",
+       "number": 52
+      },
+      {
+       "id": 127949,
+       "first": "Pyry Verneri",
+       "last": "Naukkarinen",
+       "number": 95
+      }
+     ],
+     "gwg": false,
+     "playoff": false
+    },
     {
      "gameId": "e38f42a8-84e5-4c3a-90ea-d39cc6051729",
      "season": "2025-26",
@@ -48155,13 +48344,13 @@
      ],
      "number": 95,
      "position": "F",
-     "gp": 4,
-     "g": 13,
-     "a": 0,
-     "p": 13,
+     "gp": 5,
+     "g": 14,
+     "a": 1,
+     "p": 15,
      "pim": 6,
      "ppg": 1,
-     "shg": 2,
+     "shg": 3,
      "gwg": 2,
      "plusMinus": 0,
      "sog": 0,
@@ -48264,13 +48453,13 @@
     }
    ],
    "career": {
-    "gp": 49,
-    "g": 74,
-    "a": 31,
-    "p": 105,
+    "gp": 50,
+    "g": 75,
+    "a": 32,
+    "p": 107,
     "pim": 32,
     "ppg": 13,
-    "shg": 5,
+    "shg": 6,
     "gwg": 11,
     "plusMinus": 0,
     "sog": 0,
@@ -48292,13 +48481,13 @@
       ],
       "number": 95,
       "position": "F",
-      "gp": 4,
-      "g": 13,
-      "a": 0,
-      "p": 13,
+      "gp": 5,
+      "g": 14,
+      "a": 1,
+      "p": 15,
       "pim": 6,
       "ppg": 1,
-      "shg": 2,
+      "shg": 3,
       "gwg": 2,
       "plusMinus": 0,
       "sog": 0,
@@ -48393,13 +48582,13 @@
      }
     ],
     "career": {
-     "gp": 36,
-     "g": 50,
-     "a": 20,
-     "p": 70,
+     "gp": 37,
+     "g": 51,
+     "a": 21,
+     "p": 72,
      "pim": 24,
      "ppg": 8,
-     "shg": 4,
+     "shg": 5,
      "gwg": 9,
      "plusMinus": 0,
      "sog": 0,
@@ -48515,6 +48704,27 @@
     }
    },
    "games": [
+    {
+     "gameId": "2acf4f5f-5f96-427e-b81d-966166f99865",
+     "season": "2026-27",
+     "date": "2026-11-30",
+     "opponent": {
+      "id": 35333,
+      "short": "RAN",
+      "name": "EHC Vienna Rangers",
+      "logo": "logos/35333.png"
+     },
+     "home": true,
+     "number": 95,
+     "playoff": false,
+     "result": "L",
+     "score": "3:4",
+     "position": "F",
+     "g": 1,
+     "a": 1,
+     "pim": 0,
+     "goalie": null
+    },
     {
      "gameId": "7779daf7-804d-48d7-b296-eca8889fbaa9",
      "season": "2026-27",
@@ -49546,6 +49756,23 @@
     }
    ],
    "goals": [
+    {
+     "gameId": "2acf4f5f-5f96-427e-b81d-966166f99865",
+     "season": "2026-27",
+     "date": "2026-11-30",
+     "opponent": {
+      "id": 35333,
+      "short": "RAN",
+      "name": "EHC Vienna Rangers",
+      "logo": "logos/35333.png"
+     },
+     "period": "3",
+     "timeLabel": "59:39",
+     "situation": "SH1",
+     "assists": [],
+     "gwg": false,
+     "playoff": false
+    },
     {
      "gameId": "7779daf7-804d-48d7-b296-eca8889fbaa9",
      "season": "2026-27",
@@ -51375,7 +51602,7 @@
      ],
      "number": 72,
      "position": "F",
-     "gp": 4,
+     "gp": 5,
      "g": 0,
      "a": 3,
      "p": 3,
@@ -51520,7 +51747,7 @@
     }
    ],
    "career": {
-    "gp": 58,
+    "gp": 59,
     "g": 7,
     "a": 17,
     "p": 24,
@@ -51550,7 +51777,7 @@
       ],
       "number": 72,
       "position": "F",
-      "gp": 4,
+      "gp": 5,
       "g": 0,
       "a": 3,
       "p": 3,
@@ -51682,7 +51909,7 @@
      }
     ],
     "career": {
-     "gp": 42,
+     "gp": 43,
      "g": 4,
      "a": 15,
      "p": 19,
@@ -51834,6 +52061,27 @@
     }
    },
    "games": [
+    {
+     "gameId": "2acf4f5f-5f96-427e-b81d-966166f99865",
+     "season": "2026-27",
+     "date": "2026-11-30",
+     "opponent": {
+      "id": 35333,
+      "short": "RAN",
+      "name": "EHC Vienna Rangers",
+      "logo": "logos/35333.png"
+     },
+     "home": true,
+     "number": 72,
+     "playoff": false,
+     "result": "L",
+     "score": "3:4",
+     "position": "F",
+     "g": 0,
+     "a": 0,
+     "pim": 0,
+     "goalie": null
+    },
     {
      "gameId": "7779daf7-804d-48d7-b296-eca8889fbaa9",
      "season": "2026-27",
@@ -54835,7 +55083,7 @@
      ],
      "number": 11,
      "position": "F",
-     "gp": 4,
+     "gp": 5,
      "g": 1,
      "a": 3,
      "p": 4,
@@ -54972,7 +55220,7 @@
     }
    ],
    "career": {
-    "gp": 58,
+    "gp": 59,
     "g": 16,
     "a": 22,
     "p": 38,
@@ -55000,7 +55248,7 @@
       ],
       "number": 11,
       "position": "F",
-      "gp": 4,
+      "gp": 5,
       "g": 1,
       "a": 3,
       "p": 4,
@@ -55128,7 +55376,7 @@
      }
     ],
     "career": {
-     "gp": 42,
+     "gp": 43,
      "g": 15,
      "a": 18,
      "p": 33,
@@ -55277,6 +55525,27 @@
     }
    },
    "games": [
+    {
+     "gameId": "2acf4f5f-5f96-427e-b81d-966166f99865",
+     "season": "2026-27",
+     "date": "2026-11-30",
+     "opponent": {
+      "id": 35333,
+      "short": "RAN",
+      "name": "EHC Vienna Rangers",
+      "logo": "logos/35333.png"
+     },
+     "home": true,
+     "number": 11,
+     "playoff": false,
+     "result": "L",
+     "score": "3:4",
+     "position": "F",
+     "g": 0,
+     "a": 0,
+     "pim": 0,
+     "goalie": null
+    },
     {
      "gameId": "7779daf7-804d-48d7-b296-eca8889fbaa9",
      "season": "2026-27",
@@ -63095,7 +63364,7 @@
      ],
      "number": 19,
      "position": "D",
-     "gp": 4,
+     "gp": 5,
      "g": 1,
      "a": 0,
      "p": 1,
@@ -63406,7 +63675,7 @@
     }
    ],
    "career": {
-    "gp": 82,
+    "gp": 83,
     "g": 16,
     "a": 18,
     "p": 34,
@@ -63435,7 +63704,7 @@
       ],
       "number": 19,
       "position": "D",
-      "gp": 4,
+      "gp": 5,
       "g": 1,
       "a": 0,
       "p": 1,
@@ -63726,7 +63995,7 @@
      }
     ],
     "career": {
-     "gp": 71,
+     "gp": 72,
      "g": 15,
      "a": 16,
      "p": 31,
@@ -63926,6 +64195,27 @@
     }
    },
    "games": [
+    {
+     "gameId": "2acf4f5f-5f96-427e-b81d-966166f99865",
+     "season": "2026-27",
+     "date": "2026-11-30",
+     "opponent": {
+      "id": 35333,
+      "short": "RAN",
+      "name": "EHC Vienna Rangers",
+      "logo": "logos/35333.png"
+     },
+     "home": true,
+     "number": 19,
+     "playoff": false,
+     "result": "L",
+     "score": "3:4",
+     "position": "D",
+     "g": 0,
+     "a": 0,
+     "pim": 0,
+     "goalie": null
+    },
     {
      "gameId": "7779daf7-804d-48d7-b296-eca8889fbaa9",
      "season": "2026-27",
@@ -69205,10 +69495,10 @@
      ],
      "number": 52,
      "position": "D",
-     "gp": 1,
+     "gp": 2,
      "g": 0,
-     "a": 0,
-     "p": 0,
+     "a": 1,
+     "p": 1,
      "pim": 0,
      "ppg": 0,
      "shg": 0,
@@ -69426,10 +69716,10 @@
     }
    ],
    "career": {
-    "gp": 63,
+    "gp": 64,
     "g": 10,
-    "a": 41,
-    "p": 51,
+    "a": 42,
+    "p": 52,
     "pim": 75,
     "ppg": 2,
     "shg": 0,
@@ -69454,10 +69744,10 @@
       ],
       "number": 52,
       "position": "D",
-      "gp": 1,
+      "gp": 2,
       "g": 0,
-      "a": 0,
-      "p": 0,
+      "a": 1,
+      "p": 1,
       "pim": 0,
       "ppg": 0,
       "shg": 0,
@@ -69660,10 +69950,10 @@
      }
     ],
     "career": {
-     "gp": 46,
+     "gp": 47,
      "g": 7,
-     "a": 33,
-     "p": 40,
+     "a": 34,
+     "p": 41,
      "pim": 42,
      "ppg": 1,
      "shg": 0,
@@ -69834,6 +70124,27 @@
     }
    },
    "games": [
+    {
+     "gameId": "2acf4f5f-5f96-427e-b81d-966166f99865",
+     "season": "2026-27",
+     "date": "2026-11-30",
+     "opponent": {
+      "id": 35333,
+      "short": "RAN",
+      "name": "EHC Vienna Rangers",
+      "logo": "logos/35333.png"
+     },
+     "home": true,
+     "number": 52,
+     "playoff": false,
+     "result": "L",
+     "score": "3:4",
+     "position": "D",
+     "g": 0,
+     "a": 1,
+     "pim": 0,
+     "goalie": null
+    },
     {
      "gameId": "7779daf7-804d-48d7-b296-eca8889fbaa9",
      "season": "2026-27",
@@ -73945,7 +74256,7 @@
      ],
      "number": 74,
      "position": "F",
-     "gp": 3,
+     "gp": 4,
      "g": 0,
      "a": 0,
      "p": 0,
@@ -74223,7 +74534,7 @@
     }
    ],
    "career": {
-    "gp": 84,
+    "gp": 85,
     "g": 18,
     "a": 27,
     "p": 45,
@@ -74251,7 +74562,7 @@
       ],
       "number": 74,
       "position": "F",
-      "gp": 3,
+      "gp": 4,
       "g": 0,
       "a": 0,
       "p": 0,
@@ -74508,7 +74819,7 @@
      }
     ],
     "career": {
-     "gp": 71,
+     "gp": 72,
      "g": 16,
      "a": 24,
      "p": 40,
@@ -74683,6 +74994,27 @@
     }
    },
    "games": [
+    {
+     "gameId": "2acf4f5f-5f96-427e-b81d-966166f99865",
+     "season": "2026-27",
+     "date": "2026-11-30",
+     "opponent": {
+      "id": 35333,
+      "short": "RAN",
+      "name": "EHC Vienna Rangers",
+      "logo": "logos/35333.png"
+     },
+     "home": true,
+     "number": 74,
+     "playoff": false,
+     "result": "L",
+     "score": "3:4",
+     "position": "F",
+     "g": 0,
+     "a": 0,
+     "pim": 0,
+     "goalie": null
+    },
     {
      "gameId": "7779daf7-804d-48d7-b296-eca8889fbaa9",
      "season": "2026-27",
@@ -76927,11 +77259,11 @@
      ],
      "number": 28,
      "position": "F",
-     "gp": 4,
+     "gp": 5,
      "g": 0,
      "a": 1,
      "p": 1,
-     "pim": 3,
+     "pim": 9,
      "ppg": 0,
      "shg": 0,
      "gwg": 0,
@@ -77063,11 +77395,11 @@
     }
    ],
    "career": {
-    "gp": 40,
+    "gp": 41,
     "g": 10,
     "a": 13,
     "p": 23,
-    "pim": 51,
+    "pim": 57,
     "ppg": 0,
     "shg": 1,
     "gwg": 2,
@@ -77091,11 +77423,11 @@
       ],
       "number": 28,
       "position": "F",
-      "gp": 4,
+      "gp": 5,
       "g": 0,
       "a": 1,
       "p": 1,
-      "pim": 3,
+      "pim": 9,
       "ppg": 0,
       "shg": 0,
       "gwg": 0,
@@ -77218,11 +77550,11 @@
      }
     ],
     "career": {
-     "gp": 27,
+     "gp": 28,
      "g": 8,
      "a": 7,
      "p": 15,
-     "pim": 39,
+     "pim": 45,
      "ppg": 0,
      "shg": 1,
      "gwg": 2,
@@ -77341,6 +77673,27 @@
     }
    },
    "games": [
+    {
+     "gameId": "2acf4f5f-5f96-427e-b81d-966166f99865",
+     "season": "2026-27",
+     "date": "2026-11-30",
+     "opponent": {
+      "id": 35333,
+      "short": "RAN",
+      "name": "EHC Vienna Rangers",
+      "logo": "logos/35333.png"
+     },
+     "home": true,
+     "number": 28,
+     "playoff": false,
+     "result": "L",
+     "score": "3:4",
+     "position": "F",
+     "g": 0,
+     "a": 0,
+     "pim": 6,
+     "goalie": null
+    },
     {
      "gameId": "7779daf7-804d-48d7-b296-eca8889fbaa9",
      "season": "2026-27",
@@ -80100,14 +80453,14 @@
    "rank": 2
   },
   "allTime": {
-   "gp": 126,
+   "gp": 127,
    "w": 73,
-   "l": 41,
+   "l": 42,
    "otw": 0,
    "otl": 0,
    "ties": 12,
-   "gf": 587,
-   "ga": 447
+   "gf": 590,
+   "ga": 451
   }
  },
  "columnAvailability": {
