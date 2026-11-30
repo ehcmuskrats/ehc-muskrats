@@ -54,7 +54,7 @@ export const VENUES: Venue[] = [
         match: /haupt|halle\s*1\b/i,
         label: 'Haupthalle',
         de: 'Die große Halle (Halle 1). Eingang „Halle 1“ an der Vorderseite, Richtung Parkplatz und U1.',
-        en: 'The big arena (Halle 1). Entrance "Halle 1" at the front, facing the car park and the U1.',
+        en: 'The big arena (Halle 1). Entrance "Halle 1" at the front, facing the parking lot and the U1.',
       },
       {
         key: 'halle-2',

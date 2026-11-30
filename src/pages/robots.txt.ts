@@ -1,6 +1,6 @@
 // robots.txt: everything may be crawled; points search engines to the sitemap.
 // Note: search engines only read robots.txt at the root of a domain, so this takes effect
-// once the site runs on its own domain (e.g. ehc-muskrats.at). The sitemap works either way.
+// once the site runs on its own domain (ehcmuskrats.at). The sitemap works either way.
 import type { APIRoute } from 'astro';
 
 export const GET: APIRoute = ({ site }) => {

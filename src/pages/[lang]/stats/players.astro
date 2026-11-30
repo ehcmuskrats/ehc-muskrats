@@ -122,7 +122,7 @@ const cols = [
   if (table) {
     const tbody = table.tBodies[0];
     const min = Number(table.dataset.ppgMin ?? 3);
-    const nf = new Intl.NumberFormat(table.dataset.lang === 'de' ? 'de-AT' : 'en-GB', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    const nf = new Intl.NumberFormat(table.dataset.lang === 'de' ? 'de-AT' : 'en-CA', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
     const rows = Array.from(tbody.querySelectorAll<HTMLTableRowElement>('tr[data-row]')).map((tr) => ({
       tr,
       name: tr.dataset.name!,

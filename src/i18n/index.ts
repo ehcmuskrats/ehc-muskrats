@@ -62,7 +62,7 @@ export function mmss(sec: number): string {
 
 export function formatNumber(lang: Lang, n: number | null | undefined, digits = 0): string {
   if (n == null || Number.isNaN(n)) return '–';
-  return n.toLocaleString(lang === 'de' ? 'de-AT' : 'en-GB', { minimumFractionDigits: digits, maximumFractionDigits: digits });
+  return n.toLocaleString(lang === 'de' ? 'de-AT' : 'en-CA', { minimumFractionDigits: digits, maximumFractionDigits: digits });
 }
 
 export function otherLang(lang: Lang): Lang {

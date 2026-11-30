@@ -77,10 +77,10 @@ export function recapStory(game: Game, lang: Lang): string[] {
         diff > 0
           ? de
             ? `${heldBefore ? 'auch diese Führung' : 'die Führung'} hielt ${mins(lang, len)}, dann glich ${scorer} für ${opp} bei ${clock(g)} zum ${g.score} aus.`
-            : `${heldBefore ? 'that lead also' : 'the lead'} lasted ${mins(lang, len)} until ${scorer} equalised for ${opp} at ${clock(g)} (${g.score.replace(':', '–')}).`
+            : `${heldBefore ? 'that lead also' : 'the lead'} lasted ${mins(lang, len)} until ${scorer} tied it for ${opp} at ${clock(g)} (${g.score.replace(':', '–')}).`
           : de
             ? `nach ${mins(lang, len)} Rückstand glich ${scorer} bei ${clock(g)} zum ${g.score} aus.`
-            : `after ${mins(lang, len)} behind, ${scorer} levelled it at ${clock(g)} (${g.score.replace(':', '–')}).`,
+            : `after ${mins(lang, len)} behind, ${scorer} tied it at ${clock(g)} (${g.score.replace(':', '–')}).`,
       );
       if (diff > 0) heldBefore = true;
     } else if (diff === 0 && from > 0 && len >= 10 * 60) {

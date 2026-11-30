@@ -86,7 +86,7 @@ export function buildRecap(game: Game, lang: Lang): Recap | null {
     : won
       ? `EHC Muskrats beat ${opp} ${scoreEn}${extra}`
       : us === them
-        ? `EHC Muskrats and ${opp} draw ${scoreEn}`
+        ? `EHC Muskrats and ${opp} tie ${scoreEn}`
         : `EHC Muskrats lose ${scoreEn} to ${opp}${extra}`;
 
   // Intro: when, where, what, and the table afterwards.
@@ -101,7 +101,7 @@ export function buildRecap(game: Game, lang: Lang): Recap | null {
       : '';
   const intro = de
     ? `Am ${formatDate('de', game.date, { weekday: true })} ${won ? 'gewannen' : us === them ? 'trennten sich' : 'verloren'} die EHC Muskrats ${us === them ? 'und ' + opp : 'gegen ' + opp} in der ${venue} mit ${score}${extra} (${round}).${table}`
-    : `On ${formatDate('en', game.date, { weekday: true })} EHC Muskrats ${won ? 'beat' : us === them ? 'drew with' : 'lost to'} ${opp} ${scoreEn}${extra} at ${venue} (${round}).${table}`;
+    : `On ${formatDate('en', game.date, { weekday: true })} EHC Muskrats ${won ? 'beat' : us === them ? 'tied' : 'lost to'} ${opp} ${scoreEn}${extra} at ${venue} (${round}).${table}`;
 
   // Period by period.
   const periods: Recap['periods'] = [];
