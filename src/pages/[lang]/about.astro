@@ -7,8 +7,11 @@ import DataCredit from '../../components/DataCredit.astro';
 import { type Lang, langPaths, useT, href, url } from '../../i18n/index.ts';
 import { SITE } from '../../config/site.ts';
 import { TEAM } from '../../config/team.ts';
-import { derived } from '../../lib/data.ts';
-const nations = new Set(derived.players.map((p) => p.nation).filter(Boolean)).size;
+import { derived, currentSeasonId } from '../../lib/data.ts';
+// Countries on this season's roster (WEHV only has players from 2015/16 on, so no all-time count).
+const nations = new Set(
+  derived.players.filter((p) => p.seasons.some((s) => s.season === currentSeasonId)).map((p) => p.nation).filter(Boolean),
+).size;
 import { seasonHistory, achievements, type SeasonHistory } from '../../lib/history.ts';
 
 export const getStaticPaths = langPaths;
@@ -63,8 +66,8 @@ const cards = [
         ) : (
           <p>
             {de
-              ? `Der EHC Muskrats ist ein Amateur-Eishockeyteam aus Wien mit Spielern aus ${nations} Ländern. Angefangen hat alles mit Freunden, die gemeinsam Fußball spielten und Eishockey auf den Teichen rund um Bisamberg, bis im Sommer 2011 eine Facebook-Umfrage fragte: Sollen wir in einer Liga spielen? Gesagt, getan: Im September ging es ins erste Trainingslager nach Prag, und in der allerersten Saison wurden die Muskrats gleich Zweiter. Allein seit ${ach.firstSeason}: ${at.gp} Spiele und ${at.gf} Tore.`
-              : `EHC Muskrats is an amateur ice hockey team from Vienna with players from ${nations} countries. It started with friends who played soccer together and hockey on the ponds around Bisamberg, until a Facebook poll in the summer of 2011 asked: should we join a league? Said and done: that September came the first training camp in Prague, and in their very first season the Muskrats finished second. Since ${ach.firstSeason} alone: ${at.gp} games and ${at.gf} goals.`}
+              ? `Der EHC Muskrats ist ein Amateur-Eishockeyteam aus Wien, im aktuellen Kader mit Spielern aus ${nations} Ländern. Angefangen hat alles mit Freunden, die gemeinsam Fußball spielten und Eishockey auf den Teichen rund um Bisamberg, bis im Sommer 2011 eine Facebook-Umfrage fragte: Sollen wir in einer Liga spielen? Gesagt, getan: Im September ging es ins erste Trainingslager nach Prag, und in der allerersten Saison wurden die Muskrats gleich Zweiter. Allein seit ${ach.firstSeason}: ${at.gp} Spiele und ${at.gf} Tore.`
+              : `EHC Muskrats is an amateur ice hockey team from Vienna, with players from ${nations} countries on this season's roster. It started with friends who played soccer together and hockey on the ponds around Bisamberg, until a Facebook poll in the summer of 2011 asked: should we join a league? Said and done: that September came the first training camp in Prague, and in their very first season the Muskrats finished second. Since ${ach.firstSeason} alone: ${at.gp} games and ${at.gf} goals.`}
           </p>
         )
       }
