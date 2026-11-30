@@ -1,28 +1,116 @@
 ---
+// "Mitspielen / Join us": who can play, what it costs, how to start, and an FAQ (also as FAQPage JSON-LD).
+// Every fact here was confirmed by the team; don't add claims that aren't. Fee and season live in src/config/site.ts.
 import Base from '../../layouts/Base.astro';
-import { type Lang, langPaths, useT, url } from '../../i18n/index.ts';
+import { type Lang, langPaths, useT, url, href } from '../../i18n/index.ts';
 import { SITE } from '../../config/site.ts';
 import { TEAM } from '../../config/team.ts';
+import { faqLd } from '../../lib/seo.ts';
 
 export const getStaticPaths = langPaths;
 const lang = Astro.params.lang as Lang;
+const de = lang === 'de';
 const t = useT(lang);
 const email = SITE.contactEmail.trim();
-const fee = SITE.membership.feeEur.toLocaleString(lang === 'de' ? 'de-AT' : 'en-GB');
+const fee = SITE.membership.feeEur.toLocaleString(de ? 'de-AT' : 'en-GB');
+const season = SITE.membership.season;
+const rink = `${SITE.homeRink}, ${SITE.homeRinkAddress}`;
+
+// At a glance: short, scannable.
+const glance = de
+  ? [
+      ['Ab 16 Jahren', 'Jugendliche ab 16 und Erwachsene'],
+      ['Alle Geschlechter', 'Jede und jeder ist willkommen'],
+      ['Eislaufen können', 'Nicht dein erstes Mal auf dem Eis'],
+      ['Eigene Ausrüstung', 'Komplette Eishockey-Ausrüstung'],
+      ['Probetraining gratis', 'Erst ausprobieren, dann entscheiden'],
+      ['Deutsch & Englisch', 'Im Team wird beides gesprochen'],
+    ]
+  : [
+      ['16 and over', 'Teens from 16 and adults'],
+      ['Any gender', 'Everyone is welcome'],
+      ['Able to skate', 'Not your first time on the ice'],
+      ['Own equipment', 'Full ice hockey gear'],
+      ['Free trial practice', 'Try it first, then decide'],
+      ['German & English', 'The team speaks both'],
+    ];
+
 const facts = [
-  ['join.level', t('join.levelText')],
-  ['join.rink', `${SITE.homeRink}, ${SITE.homeRinkAddress}`],
-  ['join.practice', t('join.practiceText')],
-  ['join.cost', t('join.costText', { fee, season: SITE.membership.season })],
+  [t('join.level'), t('join.levelText')],
+  [t('join.rink'), rink],
+  [t('join.practice'), t('join.practiceText')],
+  [
+    t('join.cost'),
+    de
+      ? `EUR ${fee} für die Saison ${season}. Damit ist die Eiszeit für Training und Ligaspiele bezahlt. Das Teamtrikot kaufst du extra beim Verein.`
+      : `EUR ${fee} for the ${season} season. That pays for the ice time for practice and league games. The team jersey is bought separately from the club.`,
+  ],
 ] as const;
+
+const steps = de
+  ? [
+      ['Schreib uns', 'Eine kurze Nachricht auf Facebook genügt: wer du bist und wie lange du schon Eishockey spielst oder eisläufst.'],
+      ['Komm zum Probetraining', 'Montagabend in der neuro.io arena, kostenlos. Wir sagen dir Uhrzeit und Halle.'],
+      ['Du bist dabei', 'Die Anmeldung beim WEHV erledigt der Verein. Saisonbeitrag und Trikot zahlst du an den Verein.'],
+    ]
+  : [
+      ['Message us', 'A short message on Facebook is enough: who you are and how long you have been playing or skating.'],
+      ['Come to a trial practice', 'Monday evening at the neuro.io arena, free of charge. We tell you the time and the rink.'],
+      ["You're in", 'The club registers you with the WEHV. You pay the season fee and the jersey to the club.'],
+    ];
+
+// FAQ: plain answers (also used for the FAQPage structured data).
+const faq = de
+  ? [
+      ['Wer kann bei den EHC Muskrats mitspielen?', 'Alle ab 16 Jahren, egal welches Geschlecht, die eislaufen können und schon auf dem Eis waren. Wir sind ein Amateur-Eishockeyteam in der Wiener Landesliga 4.'],
+      ['Muss ich schon Eishockey spielen können?', 'Du musst eislaufen können, und es sollte nicht dein erstes Mal auf dem Eis sein. Wir spielen in einer Liga und brauchen ein gewisses Grundniveau. Für komplette Anfängerinnen und Anfänger ist das Team nicht das Richtige.'],
+      ['Kann ich zuerst ein Probetraining machen?', 'Ja. Das Probetraining ist kostenlos. Schreib uns auf Facebook und wir sagen dir, wann und in welcher Halle trainiert wird.'],
+      ['Welche Ausrüstung brauche ich?', 'Deine eigene, komplette Eishockey-Ausrüstung: Schlittschuhe, Helm, Schützer, Handschuhe und Schläger. Das Teamtrikot kaufst du beim Verein.'],
+      ['Was kostet es?', `Der Saisonbeitrag ${season} beträgt EUR ${fee}. Damit ist die Eiszeit für Training und Ligaspiele bezahlt. Das Trikot kommt extra dazu.`],
+      ['Wann und wo ist Training?', `Montagabend in der neuro.io arena (Attemsgasse 1, 1220 Wien, U1 Kagran). Uhrzeit und Halle ändern sich von Woche zu Woche, frag uns nach dem aktuellen Termin.`],
+      ['Können Frauen mitspielen?', 'Ja. Bei uns sind alle Geschlechter willkommen.'],
+      ['Ich spreche kein Deutsch. Ist das ein Problem?', 'Nein. Im Team wird Deutsch und Englisch gesprochen.'],
+      ['Kann ich während der Saison einsteigen?', 'Ja, jederzeit. Schreib uns einfach.'],
+      ['Muss ich mich selbst beim Verband anmelden?', 'Nein. Die Anmeldung beim Wiener Eishockeyverband (WEHV) übernimmt der Verein für dich.'],
+      ['In welcher Liga spielt ihr?', 'In der Wiener Landesliga 4 des Wiener Eishockeyverbands (WEHV). Spielplan und Tabelle findest du hier auf der Website.'],
+      ['Kann ich auch einfach zuschauen?', 'Ja, Zuschauer sind bei jedem Spiel willkommen und der Eintritt ist frei.'],
+    ]
+  : [
+      ['Who can play for EHC Muskrats?', 'Anyone aged 16 or over, of any gender, who can skate and has been on the ice before. We are an amateur ice hockey team in the Wiener Landesliga 4 in Vienna.'],
+      ['Do I need to know how to play ice hockey?', "You need to be able to skate, and it shouldn't be your first time on the ice. We play in a league and need a certain basic level. The team isn't the right fit for complete beginners."],
+      ['Can I try a practice first?', "Yes. The trial practice is free. Message us on Facebook and we'll tell you when and on which rink we practise."],
+      ['What equipment do I need?', 'Your own full ice hockey gear: skates, helmet, pads, gloves and a stick. The team jersey is bought from the club.'],
+      ['How much does it cost?', `The ${season} season fee is EUR ${fee}. It pays for the ice time for practice and league games. The jersey is extra.`],
+      ['When and where is practice?', "Monday evenings at the neuro.io arena (Attemsgasse 1, 1220 Vienna, U1 Kagran). Times and rinks change from week to week, so ask us for this week's time."],
+      ['Can women play?', 'Yes. Every gender is welcome.'],
+      ["I don't speak German. Is that a problem?", 'No. The team speaks German and English.'],
+      ['Can I join during the season?', 'Yes, any time. Just message us.'],
+      ['Do I have to register with the league myself?', 'No. The club registers you with the Vienna ice hockey association (WEHV).'],
+      ['Which league do you play in?', 'The Wiener Landesliga 4 of the Vienna ice hockey association (WEHV). The schedule and standings are on this website.'],
+      ['Can I just come and watch?', 'Yes, spectators are welcome at every game and entry is free.'],
+    ];
+const ld = [faqLd(faq.map(([q, a]) => ({ q, a })))];
 ---
 
-<Base lang={lang} title={t('join.title')} path="join/" active="nav.join">
+<Base
+  lang={lang}
+  title={de ? 'Mitspielen: Eishockey spielen in Wien' : 'Join us: play ice hockey in Vienna'}
+  description={de
+    ? 'Eishockey spielen in Wien: Die EHC Muskrats (Wiener Landesliga 4) suchen Spielerinnen und Spieler ab 16. Probetraining gratis, Training montags in der neuro.io arena.'
+    : 'Play ice hockey in Vienna: EHC Muskrats (Wiener Landesliga 4) welcome new players aged 16+, any gender. Free trial practice, Monday evenings at the neuro.io arena.'}
+  path="join/"
+  active="nav.join"
+  jsonLd={ld}
+>
   <section class="hero">
     <img class="logo" src={url('logo.svg')} width="140" height="140" alt="" />
-    <span class="tag">{TEAM.leagueName}</span>
-    <h1>{t('join.title')}</h1>
-    <p class="lead">{t('join.intro')}</p>
+    <span class="tag">{t('join.title')} · {TEAM.leagueName}</span>
+    <h1>{de ? 'Eishockey spielen in Wien' : 'Play ice hockey in Vienna'}</h1>
+    <p class="lead">
+      {de
+        ? 'Die EHC Muskrats sind ein Amateur-Eishockeyteam aus Wien in der Wiener Landesliga 4. Neue Spielerinnen und Spieler ab 16 sind jederzeit willkommen, das Probetraining ist gratis.'
+        : 'EHC Muskrats is an amateur ice hockey team from Vienna in the Wiener Landesliga 4. New players aged 16 and over are welcome any time, and the trial practice is free.'}
+    </p>
     <div class="cta">
       <a class="btn btn-accent btn-block" href={TEAM.facebookUrl} rel="noopener">
         <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"
@@ -31,7 +119,7 @@ const facts = [
             d="M24 12.07C24 5.41 18.63 0 12 0S0 5.4 0 12.07C0 18.1 4.39 23.1 10.13 24v-8.44H7.08v-3.49h3.04V9.41c0-3.02 1.8-4.7 4.54-4.7 1.31 0 2.68.24 2.68.24v2.97h-1.5c-1.5 0-1.96.93-1.96 1.89v2.26h3.32l-.53 3.5h-2.8V24C19.62 23.1 24 18.1 24 12.07"
           ></path></svg
         >
-        {t('join.facebook')}
+        {de ? 'Probetraining anfragen' : 'Ask for a trial practice'}
       </a>
       {
         email && (
@@ -44,16 +132,79 @@ const facts = [
     <div class="band" aria-hidden="true"></div>
   </section>
 
+  <section aria-labelledby="h-glance">
+    <div class="sec-head">
+      <h2 id="h-glance">{de ? 'Auf einen Blick' : 'At a glance'}</h2>
+    </div>
+    <ul class="glance">
+      {
+        glance.map(([k, v]) => (
+          <li>
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M5 12.5l4.5 4.5L19 7.5" />
+            </svg>
+            <span>
+              <strong>{k}</strong>
+              <span class="small dim">{v}</span>
+            </span>
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+
   <ul class="rows facts">
     {
       facts.map(([key, text]) => (
         <li>
-          <p class="eyebrow">{t(key)}</p>
+          <p class="eyebrow">{key}</p>
           <p class="txt">{text}</p>
         </li>
       ))
     }
   </ul>
+
+  <section aria-labelledby="h-steps">
+    <div class="sec-head">
+      <h2 id="h-steps">{de ? 'So kommst du ins Team' : 'How to join'}</h2>
+    </div>
+    <ol class="steps">
+      {
+        steps.map(([k, v], i) => (
+          <li>
+            <span class="num" aria-hidden="true">
+              {i + 1}
+            </span>
+            <span>
+              <strong>{k}</strong>
+              <span class="muted">{v}</span>
+            </span>
+          </li>
+        ))
+      }
+    </ol>
+  </section>
+
+  <section aria-labelledby="h-faq">
+    <div class="sec-head">
+      <h2 id="h-faq">{de ? 'Häufige Fragen' : 'FAQ'}</h2>
+    </div>
+    <div class="faq">
+      {
+        faq.map(([q, a]) => (
+          <details>
+            <summary>{q}</summary>
+            <p>{a}</p>
+          </details>
+        ))
+      }
+    </div>
+    <p class="small dim more">
+      <a href={href(lang, 'schedule/')}>{de ? 'Spielplan' : 'Schedule'}</a> ·
+      <a href={href(lang, 'standings/')}>{de ? 'Tabelle' : 'Standings'}</a> ·
+      <a href={href(lang, 'matchday/')}>{de ? 'Spieltag-Infos & Anreise' : 'Game day info & directions'}</a>
+    </p>
+  </section>
 
   <section class="contact panel">
     <h2>{t('join.contact')}</h2>
@@ -96,7 +247,7 @@ const facts = [
     margin: 0.7rem 0 0.5rem;
   }
   .lead {
-    max-width: 44ch;
+    max-width: 46ch;
     margin: 0 auto 1.4rem;
     color: var(--muted);
     font-size: 1.05rem;
@@ -115,21 +266,48 @@ const facts = [
     height: 5px;
     background: var(--stripes-h);
   }
-  .fee {
-    margin-top: 1.25rem;
-    text-align: center;
-  }
-  .fee .eyebrow {
-    justify-content: center;
-  }
-  .amount {
-    font: 800 4rem/1 var(--display);
-    color: var(--accent-text);
-    margin: 0.2rem 0 0.3rem;
-    text-shadow: 0 0 40px rgba(var(--accent-rgb), 0.35);
-  }
-  .fee .muted {
+  .glance {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
     margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  @media (min-width: 720px) {
+    .glance {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+  .glance li {
+    display: flex;
+    gap: 0.55rem;
+    align-items: flex-start;
+    padding: 0.85rem 0.9rem;
+    border-radius: var(--radius);
+    background: var(--panel);
+  }
+  .glance svg {
+    flex: none;
+    width: 20px;
+    height: 20px;
+    margin-top: 1px;
+    fill: none;
+    stroke: var(--accent-text);
+    stroke-width: 2.4;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  .glance strong {
+    display: block;
+    font: 800 1.02rem/1.15 var(--display);
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
+  }
+  .glance .small {
+    display: block;
+    margin-top: 0.15rem;
+    line-height: 1.35;
   }
   .facts {
     margin-top: 1.25rem;
@@ -144,8 +322,93 @@ const facts = [
     margin: 0;
     font-size: 1.02rem;
   }
+  .steps {
+    display: grid;
+    gap: 10px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .steps li {
+    display: flex;
+    gap: 0.9rem;
+    align-items: flex-start;
+    padding: 0.95rem 1.05rem;
+    border-radius: var(--radius);
+    background: var(--panel);
+  }
+  .num {
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: 2rem;
+    height: 2rem;
+    border-radius: 50%;
+    background: var(--orange);
+    color: var(--on-accent);
+    font: 800 1.1rem/1 var(--display);
+  }
+  .steps strong {
+    display: block;
+    font: 800 1.1rem/1.2 var(--display);
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
+  }
+  .steps .muted {
+    display: block;
+    margin-top: 0.15rem;
+    font-size: 0.95rem;
+    line-height: 1.45;
+  }
+  .faq {
+    border-radius: var(--radius);
+    background: var(--panel);
+    overflow: hidden;
+  }
+  .faq details {
+    border-top: 1px solid var(--line);
+  }
+  .faq details:first-child {
+    border-top: 0;
+  }
+  .faq summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.8rem;
+    min-height: 52px;
+    padding: 0.7rem 1.05rem;
+    font-weight: 700;
+    cursor: pointer;
+    list-style: none;
+  }
+  .faq summary::-webkit-details-marker {
+    display: none;
+  }
+  .faq summary::after {
+    content: '+';
+    flex: none;
+    font: 700 1.4rem/1 var(--display);
+    color: var(--accent-ink);
+  }
+  .faq details[open] summary::after {
+    content: '–';
+  }
+  .faq summary:focus-visible {
+    outline: 2px solid var(--orange);
+    outline-offset: -2px;
+  }
+  .faq details p {
+    margin: 0;
+    padding: 0 1.05rem 1rem;
+    color: var(--muted);
+    line-height: 1.55;
+  }
+  .more {
+    margin-top: 0.7rem;
+  }
   .contact {
-    margin-top: 1.25rem;
+    margin-top: 1.5rem;
   }
   .contact h2 {
     margin-bottom: 0.3rem;

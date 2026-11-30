@@ -24,7 +24,9 @@ const worst = [...rows].filter((x) => x.t.gp >= 4 && x.pct < 0.5).sort((a, b) =>
 const most = [...rows].sort((a, b) => b.t.gp - a.t.gp)[0];
 ---
 
-<Base lang={lang} title={de ? 'Liga-Teams' : 'League teams'} path="teams/" active="nav.teams" leagueData>
+<Base lang={lang} title={de ? 'Liga-Teams' : 'League teams'} path="teams/" active="nav.teams" leagueData description={de
+    ? 'Alle Teams der Wiener Landesliga 4 (4. Liga, WEHV): Tabellenplatz, Form und Bilanz gegen die EHC Muskrats.'
+    : 'Every team in the Wiener Landesliga 4 (WEHV): table position, form and record against EHC Muskrats.'}>
   <header class="page-head">
     <span class="tag">{de ? 'Alle Duelle seit 2015/16' : 'Every meeting since 2015/16'}</span>
     <h1>{de ? 'Liga-Teams' : 'League teams'}</h1>

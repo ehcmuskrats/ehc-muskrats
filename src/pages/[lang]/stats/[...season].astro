@@ -119,6 +119,9 @@ const tabs = [
   path={Astro.params.season ? `stats/${Astro.params.season}/` : 'stats/'}
   active="nav.stats"
   leagueData
+  description={lang === 'de'
+    ? `${allTime ? 'Ewige Bestenliste' : `Statistiken ${seasonId.replace('-', '/')}`} der EHC Muskrats in der Wiener Landesliga 4: Scorer, Torschützen, Goalies und Strafminuten.`
+    : `EHC Muskrats ${allTime ? 'all-time leaders' : `stats ${seasonId.replace('-', '/')}`} in the Wiener Landesliga 4: points, goals, goalies and penalty minutes.`}
 >
   <header class="page-head">
     <span class="tag">

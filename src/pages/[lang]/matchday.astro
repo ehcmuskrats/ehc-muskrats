@@ -26,7 +26,9 @@ const hallRank = (h: string) => (/haupt/i.test(h) ? 1 : Number(h.match(/\d+/)?.[
 const halls = [...new Set(season.map((g) => hallOf(g.venue)).filter((h): h is string => !!h))].sort((a, b) => hallRank(a) - hallRank(b));
 ---
 
-<Base lang={lang} title={de ? 'Spieltag-Infos' : 'Game Day info'} path="matchday/" active="nav.matchday">
+<Base lang={lang} title={de ? 'Spieltag-Infos' : 'Game Day info'} path="matchday/" active="nav.matchday" description={de
+    ? 'Eishockey live in Wien bei freiem Eintritt: Spieltag-Infos zu den EHC Muskrats in der neuro.io arena – Hallen, Hallenplan, Anreise und Parken.'
+    : 'Watch ice hockey in Vienna for free: game day info for EHC Muskrats at the neuro.io arena – halls, site plan, transport and parking.'}>
   <header class="page-head">
     <span class="tag">{de ? 'Zuschauen' : 'Watch a game'}</span>
     <h1>{de ? 'Spieltag-Infos' : 'Game Day info'}</h1>

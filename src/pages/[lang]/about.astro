@@ -46,7 +46,9 @@ const cards = [
 ].filter(Boolean) as { n: number; label: string; sub: string; gold?: boolean }[];
 ---
 
-<Base lang={lang} title={t('nav.about')} path="about/" active="nav.about" leagueData>
+<Base lang={lang} title={t('nav.about')} path="about/" active="nav.about" leagueData description={lang === 'de'
+    ? 'Über die EHC Muskrats: Amateur-Eishockeyteam aus Wien in der Wiener Landesliga 4 – Saisonen, Erfolge und Geschichte.'
+    : 'About EHC Muskrats: an amateur ice hockey team from Vienna in the Wiener Landesliga 4 – seasons, achievements and history.'}>
   <header class="page-head">
     <span class="tag">{TEAM.leagueName}</span>
     <h1>{t('nav.about')}</h1>

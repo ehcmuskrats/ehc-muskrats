@@ -1,4 +1,4 @@
-name: Nightly sync & deploy
+name: Sync & deploy (nightly + game nights)
 
 on:
   schedule:
@@ -12,6 +12,10 @@ on:
     - cron: '17 11 * * *'
     - cron: '17 16 * * *'
     - cron: '17 17 * * *'
+    # Game nights: every 15 minutes from 11:00 to 01:59 Vienna. Each run quits within seconds unless one
+    # of our games is 90 min to 3 h past face-off and its final result isn't on the site yet
+    # (scripts/game-window.ts). Then it loads only the current season's schedule, table and our game report.
+    - cron: '5,20,35,50 0,9-23 * * *'
   workflow_dispatch:
     inputs:
       full:
@@ -38,14 +42,32 @@ jobs:
     timeout-minutes: 90
     outputs:
       skipped: ${{ steps.gate.outputs.skip }}
+      changed: ${{ steps.commit.outputs.changed }}
+      mode: ${{ steps.gate.outputs.mode }}
     steps:
+      - uses: actions/checkout@v4
+        if: github.event_name != 'push'
+
+      - uses: actions/setup-node@v4
+        if: github.event.schedule == '5,20,35,50 0,9-23 * * *'
+        with:
+          node-version: 24
+
+      - name: Game night? (is one of our games 90 min to 3 h past face-off, result not final yet)
+        id: window
+        if: github.event.schedule == '5,20,35,50 0,9-23 * * *'
+        run: node scripts/game-window.ts
+
       - id: gate
         name: Decide what to run (by Vienna time for scheduled runs)
         run: |
           H=$(TZ=Europe/Vienna date +%H)
           MODE=full
           SKIP=false
-          if [ "${{ github.event_name }}" = "schedule" ]; then
+          if [ "${{ github.event.schedule }}" = "5,20,35,50 0,9-23 * * *" ]; then
+            MODE=game
+            if [ "${{ steps.window.outputs.active }}" != "true" ]; then SKIP=true; fi
+          elif [ "${{ github.event_name }}" = "schedule" ]; then
             case "$H" in
               00) MODE=full ;;
               12|18) MODE=highlights ;;
@@ -55,9 +77,6 @@ jobs:
           echo "Vienna hour $H -> mode=$MODE skip=$SKIP"
           echo "skip=$SKIP" >> "$GITHUB_OUTPUT"
           echo "mode=$MODE" >> "$GITHUB_OUTPUT"
-
-      - uses: actions/checkout@v4
-        if: steps.gate.outputs.skip != 'true' && github.event_name != 'push'
 
       - uses: actions/setup-node@v4
         if: steps.gate.outputs.skip != 'true' && github.event_name != 'push'
@@ -70,7 +89,7 @@ jobs:
         run: npm ci
 
       - name: Install Playwright Chromium
-        if: steps.gate.outputs.skip != 'true' && github.event_name != 'push' && steps.gate.outputs.mode == 'full'
+        if: steps.gate.outputs.skip != 'true' && github.event_name != 'push' && steps.gate.outputs.mode != 'highlights'
         run: npx playwright install --with-deps chromium
 
       - name: Sync data from wehv.at and YouTube
@@ -83,20 +102,31 @@ jobs:
           set -o pipefail
           ARGS=""
           if [ "${{ steps.gate.outputs.mode }}" = "highlights" ]; then ARGS="--highlights-only"; fi
+          # Game night: current season only, schedule + table + our game report; no stats pages, no YouTube.
+          if [ "${{ steps.gate.outputs.mode }}" = "game" ]; then ARGS="--current --quick --no-highlights"; fi
           if [ "${{ inputs.full }}" = "true" ]; then ARGS="--full"; fi
           npx tsx scripts/sync-data.ts $ARGS 2>&1 | tee sync.log
 
       - name: Commit changed data (only good data is ever written)
+        id: commit
         if: steps.gate.outputs.skip != 'true' && github.event_name != 'push'
         run: |
           git config user.name "muskrats-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add data src/config/divisions.json public/logos public/thumbs
-          if git diff --cached --quiet; then
+          # A game-night run that only touched the sync timestamp has nothing new to show: no commit, no deploy.
+          if git diff --cached --quiet -- . ':(exclude)data/sync-status.json'; then
             echo "No data changes."
+            echo "changed=false" >> "$GITHUB_OUTPUT"
           else
-            git commit -m "Nightly data sync $(TZ=Europe/Vienna date +%Y-%m-%d)"
+            if [ "${{ steps.gate.outputs.mode }}" = "game" ]; then
+              git commit -m "Game night data sync $(TZ=Europe/Vienna date '+%Y-%m-%d %H:%M')"
+            else
+              git commit -m "Nightly data sync $(TZ=Europe/Vienna date +%Y-%m-%d)"
+            fi
+            git pull --rebase
             git push
+            echo "changed=true" >> "$GITHUB_OUTPUT"
           fi
 
       - name: Open an issue if the sync failed
@@ -125,7 +155,7 @@ jobs:
 
   build:
     needs: sync
-    if: needs.sync.outputs.skipped != 'true'
+    if: needs.sync.outputs.skipped != 'true' && (needs.sync.outputs.mode != 'game' || needs.sync.outputs.changed == 'true')
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4

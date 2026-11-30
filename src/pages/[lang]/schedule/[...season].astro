@@ -70,7 +70,9 @@ const inSeries = new Set(series.flatMap((x) => x.games.map((g) => g.id)));
 const looseRound = dated.filter((g) => g.playoff && !inSeries.has(g.id));
 ---
 
-<Base lang={lang} title={`${t('schedule.title')} ${seasonId.replace('-', '/')}`} path={Astro.params.season ? `schedule/${seasonId}/` : 'schedule/'} active="nav.schedule" leagueData>
+<Base lang={lang} title={`${t('schedule.title')} ${seasonId.replace('-', '/')}`} path={Astro.params.season ? `schedule/${seasonId}/` : 'schedule/'} description={lang === 'de'
+    ? `Spielplan ${seasonId.replace('-', '/')} der EHC Muskrats in der Wiener Landesliga 4: alle Spiele mit Datum, Uhrzeit, Halle und Ergebnis. Eintritt frei.`
+    : `EHC Muskrats schedule ${seasonId.replace('-', '/')} in the Wiener Landesliga 4: every game with date, time, rink and result. Free entry.`} active="nav.schedule" leagueData>
   <header class="page-head">
     <span class="tag">{t('common.season')} {seasonId.replace('-', '/')}</span>
     <h1>{t('nav.schedule')}</h1>

@@ -12,7 +12,7 @@ const owner = SITE.impressum.name.trim();
 if (!owner) console.warn('[imprint] SITE.impressum.name is empty — fill it in src/config/site.ts before going live.');
 ---
 
-<Base lang={lang} title={de ? 'Impressum' : 'Imprint'} path="imprint/">
+<Base lang={lang} title={de ? 'Impressum' : 'Imprint'} path="imprint/" description={de ? 'Impressum der Website der EHC Muskrats.' : 'Imprint of the EHC Muskrats website.'}>
   <article class="prose legal">
     <header class="page-head">
       <h1>{de ? 'Impressum' : 'Imprint'}</h1>

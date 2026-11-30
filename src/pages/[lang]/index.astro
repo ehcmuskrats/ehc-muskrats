@@ -56,8 +56,16 @@ import CalendarButton from '../../components/CalendarButton.astro';
 import { rowHref } from '../../lib/teams.ts';
 ---
 
-<Base lang={lang} path="" active="nav.home" leagueData>
-  <h1 class="visually-hidden">EHC Muskrats · {TEAM.leagueName}</h1>
+<Base
+  lang={lang}
+  path=""
+  active="nav.home"
+  leagueData
+  description={lang === 'de'
+    ? 'EHC Muskrats: Amateur-Eishockey aus Wien in der Wiener Landesliga 4 (WEHV). Ergebnisse, Spielplan, Tabelle, Statistiken, Highlights und Mitspielen ab 16.'
+    : 'EHC Muskrats: amateur ice hockey in Vienna in the Wiener Landesliga 4 (WEHV). Results, schedule, standings, stats, highlights and how to join (16+).'}
+>
+  <h1 class="visually-hidden">EHC Muskrats · {lang === 'de' ? 'Eishockey in Wien' : 'Ice hockey in Vienna'} · {TEAM.leagueName}</h1>
   <!-- HERO: next game scoreboard -->
   <section class="hero" aria-labelledby="h-next">
     <svg class="rink" viewBox="0 0 1400 560" preserveAspectRatio="xMidYMid slice" aria-hidden="true">

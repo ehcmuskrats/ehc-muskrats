@@ -9,6 +9,7 @@ import { games, ourGames, currentSeasonId, teamName, highlightFor } from './data
 import { standing } from './teams.ts';
 import { isOurTeam } from '../config/team.ts';
 import { slug as slugify } from './teams.ts';
+import { recapStory } from './recap-story.ts';
 
 const quoteFiles = import.meta.glob<Record<string, { de?: string; en?: string; by?: string }>>('/data/recap-quotes.json', {
   eager: true,
@@ -24,6 +25,8 @@ export interface Recap {
   title: string;
   summary: string;
   intro: string;
+  /** "How it unfolded": factual story paragraphs from goal times and team stats. */
+  story: string[];
   periods: { label: string; text: string }[];
   keyPlayers: string[];
   turningPoints: string[];
@@ -144,35 +147,15 @@ export function buildRecap(game: Game, lang: Lang): Recap | null {
   const gwg = ordered.find((g) => g.gwg);
   if (gwg && gwg.team === usSide)
     turningPoints.push(de ? `Das Siegtor erzielte ${nm(gwg.scorer)} zum ${gwg.score} (${gwg.timeLabel}).` : `${nm(gwg.scorer)} scored the winner at ${gwg.timeLabel} (${gwg.score}).`);
+  // Scoring runs, lead changes and the like are told in the story (recap-story.ts).
   let diff = 0;
   let worst = 0;
-  let run = 0;
-  let bestRun = { n: 0, side: usSide as string, from: '', to: '' };
-  let runStart = '';
-  let prevTeam = '';
   for (const g of ordered) {
     diff += g.team === usSide ? 1 : -1;
     worst = Math.min(worst, diff);
-    if (g.team === prevTeam) run++;
-    else {
-      run = 1;
-      runStart = g.timeLabel;
-    }
-    prevTeam = g.team;
-    if (run > bestRun.n) bestRun = { n: run, side: g.team, from: runStart, to: g.timeLabel };
   }
   if (won && worst < 0)
     turningPoints.push(de ? `Die Muskrats drehten einen Rückstand von ${-worst} ${worst === -1 ? 'Tor' : 'Toren'}.` : `The Muskrats came back from ${-worst} ${worst === -1 ? 'goal' : 'goals'} down.`);
-  if (bestRun.n >= 3)
-    turningPoints.push(
-      bestRun.side === usSide
-        ? de
-          ? `${bestRun.n} Muskrats-Tore in Folge zwischen ${bestRun.from} und ${bestRun.to}.`
-          : `${bestRun.n} unanswered Muskrats goals between ${bestRun.from} and ${bestRun.to}.`
-        : de
-          ? `${opp} traf ${bestRun.n}-mal in Folge (${bestRun.from}–${bestRun.to}).`
-          : `${opp} scored ${bestRun.n} in a row (${bestRun.from}–${bestRun.to}).`,
-    );
   const pp = game.teamStats?.[usSide];
   if (pp && pp.ppChances > 0)
     turningPoints.push(de ? `Power Play: ${pp.ppGoals} ${pp.ppGoals === 1 ? 'Tor' : 'Tore'} aus ${pp.ppChances} ${pp.ppChances === 1 ? 'Überzahlsituation' : 'Überzahlsituationen'}.` : `Power play: ${pp.ppGoals} for ${pp.ppChances}.`);
@@ -192,6 +175,7 @@ export function buildRecap(game: Game, lang: Lang): Recap | null {
     title,
     summary,
     intro,
+    story: recapStory(game, lang),
     periods,
     keyPlayers,
     turningPoints,

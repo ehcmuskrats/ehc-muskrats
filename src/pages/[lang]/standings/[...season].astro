@@ -33,7 +33,9 @@ import StandingsChart from '../../../components/StandingsChart.astro';
 const regularDiv = s?.standings.find((x) => s.info.divisions.find((d) => d.id === x.divisionId)?.kind === 'regular')?.divisionId ?? null;
 ---
 
-<Base lang={lang} title={`${t('standings.title')} ${seasonId.replace('-', '/')}`} path={Astro.params.season ? `standings/${seasonId}/` : 'standings/'} active="nav.standings" leagueData>
+<Base lang={lang} title={`${t('standings.title')} Wiener Landesliga 4 ${seasonId.replace('-', '/')}`} description={lang === 'de'
+    ? `Tabelle der Wiener Landesliga 4 (4. Liga, WEHV) ${seasonId.replace('-', '/')}: Punkte, Tore, Form und Tabellenverlauf aller Teams.`
+    : `Wiener Landesliga 4 (Vienna's 4th tier, WEHV) standings ${seasonId.replace('-', '/')}: points, goals, form and the table race for every team.`} path={Astro.params.season ? `standings/${seasonId}/` : 'standings/'} active="nav.standings" leagueData>
   <header class="page-head">
     <span class="tag">{t('common.season')} {seasonId.replace('-', '/')}</span>
     <h1>{t('standings.title')}</h1>

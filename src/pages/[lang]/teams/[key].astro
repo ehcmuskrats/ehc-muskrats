@@ -34,7 +34,16 @@ const next = ourGames(currentSeasonId)
 
 ---
 
-<Base lang={lang} title={o.name} path={`teams/${o.key}/`} active="nav.teams" leagueData>
+<Base
+  lang={lang}
+  title={o.name}
+  path={`teams/${o.key}/`}
+  active="nav.teams"
+  leagueData
+  description={de
+    ? `${o.name} in der Wiener Landesliga 4: Bilanz gegen die EHC Muskrats, alle Duelle, Tabellenplatz und Form.`
+    : `${o.name} in the Wiener Landesliga 4: record against EHC Muskrats, every meeting, table position and form.`}
+>
   <a class="back small" href={href(lang, 'teams/')}>← {de ? 'Alle Liga-Teams' : 'All league teams'}</a>
   <header class="t-head">
     <span class="tag">{st ? `${roundName(st.division, lang)} ${label(sid)}` : label(sid)}</span>

@@ -15,6 +15,7 @@ import { recapLink } from '../../../lib/news.ts';
 import { penaltyLabel } from '../../../config/penalties.ts';
 import { isOurTeam } from '../../../config/team.ts';
 import { rowHref } from '../../../lib/teams.ts';
+import { gameLd } from '../../../lib/seo.ts';
 import type { Game, GameSummary, PersonName, Goal, Penalty } from '../../../types/models.ts';
 
 export function getStaticPaths() {
@@ -73,6 +74,18 @@ const compare: [string, number, number, string, string][] = ts
       ...(cols.sog ? [[abbr(lang, 'sog').full, ts.home.sog, ts.away.sog, String(ts.home.sog), String(ts.away.sog)] as [string, number, number, string, string]] : []),
     ]
   : [];
+// Search snippet: the result (or when and where for an upcoming game) in one sentence.
+const venueName = g.venue?.replace(/^Wien - /, '') ?? '';
+const roundLabel = g.playoff ? 'Playoffs' : roundName(g.divisionName, lang);
+const hasScore = g.status === 'final' && g.homeScore != null && g.awayScore != null;
+const metaDesc = hasScore
+  ? lang === 'de'
+    ? `${teamName(g.home)} – ${teamName(g.away)} ${g.homeScore}:${g.awayScore} am ${formatDate(lang, g.date)} (${roundLabel}, ${venueName}): Tore, Strafen, Aufstellungen und Statistiken.`
+    : `${teamName(g.home)} vs ${teamName(g.away)} ${g.homeScore}–${g.awayScore} on ${formatDate(lang, g.date)} (${roundLabel}, ${venueName}): goals, penalties, line-ups and stats.`
+  : lang === 'de'
+    ? `${teamName(g.home)} – ${teamName(g.away)} am ${formatDate(lang, g.date, { weekday: true })}${g.time ? `, ${g.time}` : ''} (${venueName}): Vorschau, Anfahrt und Kalender. Eintritt frei.`
+    : `${teamName(g.home)} vs ${teamName(g.away)} on ${formatDate(lang, g.date, { weekday: true })}${g.time ? `, ${g.time}` : ''} (${venueName}): preview, directions and calendar. Free entry.`;
+const ld = [gameLd(g, Astro.site, href(lang, `games/${g.id}/`), href(lang), lang)];
 const sections = game
   ? [
       ['goals', t('game.goals')],
@@ -84,7 +97,7 @@ const sections = game
   : [];
 ---
 
-<Base lang={lang} title={title} description={`${formatDate(lang, g.date)} · ${g.venue ?? ''}`} path={`games/${g.id}/`} active="nav.schedule" leagueData>
+<Base lang={lang} title={title} description={metaDesc} jsonLd={ld} path={`games/${g.id}/`} active="nav.schedule" leagueData>
   <!-- SCORE BUG -->
   <h1 class="visually-hidden">{title}</h1>
   <section class="bug-hero" aria-label={t('game.title')}>

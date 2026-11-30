@@ -51,7 +51,16 @@ const first = p.seasons.at(-1)?.season.replace('-', '/');
 const lastS = p.seasons[0]?.season.replace('-', '/');
 ---
 
-<Base lang={lang} title={`${p.first} ${p.last}`} path={`players/${p.slug}/`} active="nav.roster" leagueData>
+<Base
+  lang={lang}
+  title={`${p.first} ${p.last}`}
+  path={`players/${p.slug}/`}
+  active="nav.roster"
+  leagueData
+  description={lang === 'de'
+    ? `${p.first} ${p.last} bei den EHC Muskrats (Wiener Landesliga 4)${first ? `, ${first === lastS ? first : `${first} bis ${lastS}`}` : ''}: Spiele, Tore, Assists, Punkte und Strafminuten.`
+    : `${p.first} ${p.last} for EHC Muskrats (Wiener Landesliga 4)${first ? `, ${first === lastS ? first : `${first} to ${lastS}`}` : ''}: games, goals, assists, points and penalty minutes.`}
+>
   <section class="hero">
     <span class="bignum tnum" aria-hidden="true">{numbers[0] ?? ''}</span>
     <div class="hero-in">

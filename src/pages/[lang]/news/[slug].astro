@@ -1,4 +1,5 @@
 ---
+import { articleLd } from '../../../lib/seo.ts';
 import { render } from 'astro:content';
 import Base from '../../../layouts/Base.astro';
 import Team from '../../../components/Team.astro';
@@ -36,7 +37,16 @@ if (post?.data.translationKey) {
 }
 ---
 
-<Base lang={lang} title={item.title} description={item.summary} path={switchPath} active="nav.news" leagueData={!!game}>
+<Base
+  lang={lang}
+  title={item.title}
+  description={item.summary}
+  path={switchPath}
+  active="nav.news"
+  leagueData={!!game}
+  ogType="article"
+  jsonLd={[articleLd({ title: item.title, summary: item.summary ?? '', date: item.date, pageUrl: href(lang, `news/${item.slug}/`) }, Astro.site, href(lang), lang)]}
+>
   <article>
     <header class="page-head">
       <a class="back" href={href(lang, 'news/')}>← {t('news.title')}</a>
@@ -76,6 +86,14 @@ if (post?.data.translationKey) {
       recap && (
         <div class="prose">
           <p class="lead">{recap.intro}</p>
+          {recap.story.length > 0 && (
+            <>
+              <h2>{de ? 'Spielverlauf' : 'How it unfolded'}</h2>
+              {recap.story.map((p) => (
+                <p>{p}</p>
+              ))}
+            </>
+          )}
           <h2>{de ? 'Drittel für Drittel' : 'Period by period'}</h2>
           {recap.periods.map((p) => (
             <p>

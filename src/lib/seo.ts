@@ -1,0 +1,101 @@
+// Structured data (schema.org JSON-LD) for search engines and AI answer engines.
+// Only facts that are on the page anyway: team, venue, games, articles, FAQ.
+import type { Lang } from '../i18n/index.ts';
+import { url } from '../i18n/index.ts';
+import { TEAM } from '../config/team.ts';
+import { SITE } from '../config/site.ts';
+import { venueFor } from '../config/venues.ts';
+import { teamName } from './data.ts';
+import type { GameSummary, TeamRef } from '../types/models.ts';
+
+type Ld = Record<string, unknown>;
+const abs = (site: URL | undefined, path: string) => new URL(path, site).toString();
+
+const homePlace = (): Ld => ({
+  '@type': 'Place',
+  name: SITE.homeRink,
+  address: { '@type': 'PostalAddress', streetAddress: 'Attemsgasse 1', postalCode: '1220', addressLocality: 'Wien', addressCountry: 'AT' },
+});
+
+/** The club: one node, referenced by @id from games and articles. */
+export function teamLd(site: URL | undefined, lang: Lang, homeUrl: string): Ld {
+  return {
+    '@type': 'SportsTeam',
+    '@id': `${abs(site, homeUrl)}#team`,
+    name: TEAM.displayName,
+    alternateName: 'Muskrats',
+    sport: lang === 'de' ? 'Eishockey' : 'Ice hockey',
+    url: abs(site, homeUrl),
+    logo: abs(site, url('logo.png')),
+    location: homePlace(),
+    memberOf: { '@type': 'SportsOrganization', name: `${TEAM.leagueName} (Wiener Eishockeyverband, WEHV)`, url: 'https://www.wehv.at/' },
+    sameAs: [TEAM.facebookUrl, TEAM.youtube.channelUrl],
+  };
+}
+
+export function websiteLd(site: URL | undefined, lang: Lang, homeUrl: string): Ld {
+  return {
+    '@type': 'WebSite',
+    '@id': `${abs(site, homeUrl)}#website`,
+    name: TEAM.displayName,
+    url: abs(site, homeUrl),
+    inLanguage: lang === 'de' ? 'de-AT' : 'en',
+    publisher: { '@id': `${abs(site, homeUrl)}#team` },
+  };
+}
+
+const teamNode = (t: TeamRef, site: URL | undefined, homeUrl: string): Ld =>
+  t.name && TEAM.leagueNames.some((n) => n.toLowerCase() === t.name!.toLowerCase())
+    ? { '@id': `${abs(site, homeUrl)}#team` }
+    : { '@type': 'SportsTeam', name: teamName(t) };
+
+/** A game as a SportsEvent (scheduled or played). */
+export function gameLd(g: GameSummary, site: URL | undefined, pageUrl: string, homeUrl: string, lang: Lang): Ld {
+  const v = venueFor(g.venue);
+  const start = g.timestamp != null ? new Date(g.timestamp).toISOString() : g.date ?? undefined;
+  return {
+    '@type': 'SportsEvent',
+    name: `${teamName(g.home)} – ${teamName(g.away)}`,
+    sport: lang === 'de' ? 'Eishockey' : 'Ice hockey',
+    url: abs(site, pageUrl),
+    startDate: start,
+    eventStatus: 'https://schema.org/EventScheduled',
+    eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode',
+    isAccessibleForFree: true,
+    location: v
+      ? { '@type': 'Place', name: g.venue?.replace(/^Wien - /, '') ?? v.name, address: v.address }
+      : g.venue
+        ? { '@type': 'Place', name: g.venue }
+        : undefined,
+    homeTeam: teamNode(g.home, site, homeUrl),
+    awayTeam: teamNode(g.away, site, homeUrl),
+    competitor: [teamNode(g.home, site, homeUrl), teamNode(g.away, site, homeUrl)],
+    organizer: { '@type': 'SportsOrganization', name: 'Wiener Eishockeyverband (WEHV)', url: 'https://www.wehv.at/' },
+  };
+}
+
+export function articleLd(a: { title: string; summary: string; date: Date; pageUrl: string }, site: URL | undefined, homeUrl: string, lang: Lang): Ld {
+  return {
+    '@type': 'NewsArticle',
+    headline: a.title,
+    description: a.summary,
+    datePublished: a.date.toISOString(),
+    inLanguage: lang === 'de' ? 'de-AT' : 'en',
+    url: abs(site, a.pageUrl),
+    image: abs(site, url('og-image.png')),
+    author: { '@id': `${abs(site, homeUrl)}#team` },
+    publisher: { '@id': `${abs(site, homeUrl)}#team` },
+  };
+}
+
+export function faqLd(items: { q: string; a: string }[]): Ld {
+  return {
+    '@type': 'FAQPage',
+    mainEntity: items.map((i) => ({ '@type': 'Question', name: i.q, acceptedAnswer: { '@type': 'Answer', text: i.a } })),
+  };
+}
+
+/** Wrap nodes in one @graph document. */
+export function graph(nodes: (Ld | null | undefined)[]): string {
+  return JSON.stringify({ '@context': 'https://schema.org', '@graph': nodes.filter(Boolean) }).replace(/</g, '\\u003c');
+}

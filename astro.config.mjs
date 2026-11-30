@@ -22,7 +22,8 @@ export default defineConfig({
     sitemap({
       i18n: { defaultLocale: 'de', locales: { de: 'de-AT', en: 'en' } },
       // Leave out the language-redirect root page and the 404 page.
-      filter: (page) => !/\/404\/?$/.test(page) && new URL(page).pathname.replace(base, '/') !== '/',
+      // The search page is noindex, so it stays out too.
+      filter: (page) => !/\/(404|search)\/?$/.test(page) && new URL(page).pathname.replace(base, '/') !== '/',
     }),
   ],
   build: { format: 'directory' },

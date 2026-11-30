@@ -11,7 +11,7 @@ const de = lang === 'de';
 const bundle = url('pagefind/');
 ---
 
-<Base lang={lang} title={de ? 'Suche' : 'Search'} path="search/" description={de ? 'Spieler, Teams, Ergebnisse und News durchsuchen' : 'Search players, teams, results and news'}>
+<Base lang={lang} title={de ? 'Suche' : 'Search'} path="search/" noindex description={de ? 'Spieler, Teams, Ergebnisse und News durchsuchen' : 'Search players, teams, results and news'}>
   <div data-pagefind-ignore="all">
     <header class="page-head">
       <h1>{de ? 'Suche' : 'Search'}</h1>

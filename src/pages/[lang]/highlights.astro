@@ -25,7 +25,9 @@ const creditSlug = playerSlug(TEAM.youtube.creditPlayerId) ?? '';
 const [introBefore, introAfter = ''] = t('highlights.intro').split('{name}');
 ---
 
-<Base lang={lang} title={t('highlights.title')} path="highlights/" active="nav.highlights">
+<Base lang={lang} title={t('highlights.title')} path="highlights/" active="nav.highlights" description={lang === 'de'
+    ? 'Video-Highlights der EHC Muskrats aus der Wiener Landesliga 4: Tore und Spielszenen aus jedem Spiel.'
+    : 'EHC Muskrats video highlights from the Wiener Landesliga 4: goals and game action from every game.'}>
   <header class="page-head">
     <span class="tag">{visible.length} Videos</span>
     <h1>{t('highlights.title')}</h1>

@@ -74,3 +74,23 @@ Check:
 - **YouTube API key**: in Google Cloud Console, restrict the key to "YouTube Data API v3" only.
 - **Uptime alert (optional)**: a free monitor (e.g. UptimeRobot) emails you if the site is ever down. The
   nightly workflow already opens a GitHub issue if the WEHV sync fails.
+
+## Ranking for "Eishockey spielen Wien", "Wiener Landesliga 4" and the like
+
+What the site already does: a keyword title and description on every page, a "Eishockey spielen in Wien"
+Join page with an FAQ, schema.org data (SportsTeam, SportsEvent for every game, NewsArticle for recaps,
+FAQPage), German/English alternates, a sitemap, and fresh content after every game.
+
+What only you can do (this is what decides most rankings for a small club):
+
+- **Google Business Profile** (<https://business.google.com>): create one for "EHC Muskrats" as a sports
+  club at the neuro.io arena, with the website link. This is the biggest single step for local searches
+  like "Eishockey spielen Wien" or "ice hockey Vienna" (it puts you on the map results).
+- **Links from other sites**: ask WEHV to link the team page to the site; list the club on Austrian sports and
+  expat directories and in Reddit/Facebook groups (r/vienna, Vienna expat groups), where people actually ask
+  "where can I play hockey in Vienna?". Every honest link helps.
+- **Search Console after a few weeks**: under *Performance* see which searches show the site and which pages
+  rank; tell Claude and the wording can be tuned for the terms people really use.
+- **Expectations**: the standings page can rank for team and league searches, but WEHV is the official source
+  and has years of authority, so "Wiener Landesliga 4 Tabelle" may stay close rather than clearly ahead for a
+  while. "Eishockey spielen Wien" and the English searches are where a club site can realistically be first.
