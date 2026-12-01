@@ -7,12 +7,16 @@ export const SITE = {
     feeEur: 700,
   },
   /**
-   * Impressum / Offenlegung (§ 25 MedienG): the person responsible for the site.
-   * REQUIRED before going live: name and town/city (no street address needed for a private site).
+   * Impressum / Offenlegung (§ 25 MedienG): the Verein is the owner (Medieninhaber) of the site.
+   * From the Vereinsregisterauszug of 01.12.2026. Update the representative after each election (term ends 31.08.2027).
+   * No street address on purpose: the register's delivery address is a private flat.
    */
   impressum: {
-    name: 'Christopher Bright',
+    name: 'Eishockeyverein EHC Muskrats',
+    zvr: '811452313',
     city: 'Wien',
+    authority: 'Landespolizeidirektion Wien',
+    representative: { de: 'Obmann', en: 'Chairman (Obmann)', name: 'Thomas Preisinger' },
   },
   /**
    * "Über uns / About us" page: the club's story in your own words. One paragraph per array entry.

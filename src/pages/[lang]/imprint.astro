@@ -1,5 +1,5 @@
 ---
-// Impressum / Offenlegung gemäß § 25 MedienG. Name and city come from src/config/site.ts (SITE.impressum).
+// Impressum / Offenlegung gemäß § 25 MedienG. The Verein's details come from src/config/site.ts (SITE.impressum).
 import Base from '../../layouts/Base.astro';
 import { type Lang, langPaths, href } from '../../i18n/index.ts';
 import { TEAM } from '../../config/team.ts';
@@ -8,8 +8,7 @@ import { SITE } from '../../config/site.ts';
 export const getStaticPaths = langPaths;
 const lang = Astro.params.lang as Lang;
 const de = lang === 'de';
-const owner = SITE.impressum.name.trim();
-if (!owner) console.warn('[imprint] SITE.impressum.name is empty — fill it in src/config/site.ts before going live.');
+const imp = SITE.impressum;
 ---
 
 <Base lang={lang} title={de ? 'Impressum' : 'Imprint'} path="imprint/" description={de ? 'Impressum der Website der EHC Muskrats.' : 'Imprint of the EHC Muskrats website.'}>
@@ -23,9 +22,17 @@ if (!owner) console.warn('[imprint] SITE.impressum.name is empty — fill it in 
       <div>
         <dt>{de ? 'Medieninhaber und Betreiber' : 'Owner and operator'}</dt>
         <dd>
-          {owner || <span class="missing">{de ? '[Name eintragen]' : '[name missing]'}</span>}
+          {imp.name}
           <br />
-          {SITE.impressum.city}, {de ? 'Österreich' : 'Austria'}
+          {de ? 'Sitz' : 'Registered seat'}: {imp.city}, {de ? 'Österreich' : 'Austria'}
+          <br />
+          ZVR-Zahl: {imp.zvr}
+        </dd>
+      </div>
+      <div>
+        <dt>{de ? 'Vertretungsbefugt' : 'Authorised representative'}</dt>
+        <dd>
+          {de ? imp.representative.de : imp.representative.en}: {imp.representative.name}
         </dd>
       </div>
       <div>
@@ -45,10 +52,14 @@ if (!owner) console.warn('[imprint] SITE.impressum.name is empty — fill it in 
         <dd>
           {
             de
-              ? `Informationen über das Amateur-Eishockeyteam ${TEAM.displayName} in der ${TEAM.leagueName}: Spiele, Ergebnisse, Statistiken, Videos und Neuigkeiten.`
-              : `Information about the amateur ice hockey team ${TEAM.displayName} in the ${TEAM.leagueName}: games, results, statistics, videos and news.`
+              ? `Website des Vereins: Informationen über das Amateur-Eishockeyteam ${TEAM.displayName} in der ${TEAM.leagueName}: Spiele, Ergebnisse, Statistiken, Videos und Neuigkeiten.`
+              : `The club's website: information about the amateur ice hockey team ${TEAM.displayName} in the ${TEAM.leagueName}: games, results, statistics, videos and news.`
           }
         </dd>
+      </div>
+      <div>
+        <dt>{de ? 'Vereinsbehörde' : 'Registering authority'}</dt>
+        <dd>{imp.authority}</dd>
       </div>
     </dl>
 

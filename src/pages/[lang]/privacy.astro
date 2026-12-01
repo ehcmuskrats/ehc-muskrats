@@ -30,14 +30,12 @@ const updated = '20.11.2026';
 
           <h2>Verantwortlich</h2>
           <p>
-            Verantwortlich für diese Website ist die im <a href={href(lang, 'imprint/')}>Impressum</a> genannte Person. Kontakt am einfachsten über
-            unsere <a href={TEAM.facebookUrl} rel="noopener">Facebook-Seite</a>
-            {SITE.contactEmail && (
+            Verantwortlich für diese Website ist der {SITE.impressum.name} (ZVR {SITE.impressum.zvr}, Sitz {SITE.impressum.city}), siehe <a href={href(lang, 'imprint/')}>Impressum</a>. Kontakt am einfachsten über
+            unsere <a href={TEAM.facebookUrl} rel="noopener">Facebook-Seite</a>{SITE.contactEmail && (
               <>
                 {' '}oder per E-Mail an <a href={`mailto:${SITE.contactEmail}`}>{SITE.contactEmail}</a>
               </>
-            )}
-            .
+            )}.
           </p>
 
           <h2>Hosting (GitHub Pages)</h2>
@@ -98,16 +96,12 @@ const updated = '20.11.2026';
 
           <h2>Who is responsible</h2>
           <p>
-            The person named in the <a href={href(lang, 'imprint/')}>imprint</a> is responsible for this website. The easiest way to reach us is our{' '}
-            <a href={TEAM.facebookUrl} rel="noopener">
-              Facebook page
-            </a>
-            {SITE.contactEmail && (
+            The club {SITE.impressum.name} (ZVR {SITE.impressum.zvr}, registered in {SITE.impressum.city}) is responsible for this website, see the <a href={href(lang, 'imprint/')}>imprint</a>. The easiest way to reach us is our{' '}
+            <a href={TEAM.facebookUrl} rel="noopener">Facebook page</a>{SITE.contactEmail && (
               <>
                 {' '}or email <a href={`mailto:${SITE.contactEmail}`}>{SITE.contactEmail}</a>
               </>
-            )}
-            .
+            )}.
           </p>
 
           <h2>Hosting (GitHub Pages)</h2>
