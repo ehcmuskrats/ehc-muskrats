@@ -23,6 +23,12 @@ const en = href('en');
       a {
         color: #ffffff;
       }
+      main {
+        max-width: 40rem;
+        margin: 3rem auto;
+        padding: 0 16px;
+        line-height: 1.5;
+      }
     </style>
     <link rel="canonical" href={new URL(de, Astro.site).toString()} />
     <link rel="alternate" hreflang="de" href={new URL(de, Astro.site).toString()} />
@@ -35,6 +41,11 @@ const en = href('en');
     </script>
   </head>
   <body>
-    <p><a href={de}>Deutsch</a> · <a href={en}>English</a></p>
+    <main>
+      <h1>EHC Muskrats</h1>
+      <p lang="de">Amateur-Eishockey aus Wien in der Wiener Landesliga 4: Ergebnisse, Spielplan, Tabelle und Mitspielen ab 15. Eintritt zu allen Spielen frei.</p>
+      <p lang="en">Amateur ice hockey from Vienna in the Wiener Landesliga 4: results, schedule, standings and how to join (15+). Free entry to every game.</p>
+      <p><a href={de} lang="de">Deutsch</a> · <a href={en} lang="en">English</a></p>
+    </main>
   </body>
 </html>

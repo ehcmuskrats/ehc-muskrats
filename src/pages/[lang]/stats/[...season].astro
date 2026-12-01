@@ -9,7 +9,8 @@ import RecordCards from '../../../components/RecordCards.astro';
 import AllTimeBoards from '../../../components/AllTimeBoards.astro';
 import { type Lang, LANGS, useT, href, formatNumber, formatDate, mmss } from '../../../i18n/index.ts';
 import { abbr, posCode } from '../../../i18n/abbr.ts';
-import { ourSeasons, currentSeasonId, derived, season as getSeason, columns } from '../../../lib/data.ts';
+import { ourSeasons, currentSeasonId, derived, season as getSeason, columns, ourGames, games } from '../../../lib/data.ts';
+import { form, standing, tally } from '../../../lib/teams.ts';
 import { TEAM, isOurTeam } from '../../../config/team.ts';
 import type { LeaderPenalty, TeamSeasonStats } from '../../../types/models.ts';
 
@@ -105,6 +106,26 @@ const goalieBoard = derived.players
   .slice(0, 10);
 const rec = derived.records;
 const at = rec.allTime;
+
+// Season at a glance (whole season, all phases): record, table position, goals per game, special teams.
+const seasonResults = form('ehc-muskrats', seasonId, 999);
+const glance = tally(seasonResults);
+const glanceStanding = standing('ehc-muskrats', seasonId);
+const reports = ourGames(seasonId)
+  .map((g) => games.get(g.id))
+  .filter((g): g is NonNullable<typeof g> => !!g && g.status === 'final' && !!g.teamStats);
+const special = reports.reduce(
+  (acc, g) => {
+    const side = isOurTeam(g.home) ? g.teamStats.home : g.teamStats.away;
+    acc.ppg += side.ppGoals;
+    acc.ppc += side.ppChances;
+    acc.pkk += side.pkKilled;
+    acc.pks += side.pkSituations;
+    return acc;
+  },
+  { ppg: 0, ppc: 0, pkk: 0, pks: 0 },
+);
+const pctOf = (a: number, b: number) => (b > 0 ? pct((a / b) * 100) : "–");
 const tabs = [
   ['scorers', t('stats.scorers')],
   ['goalies', t('stats.goalies')],
@@ -155,6 +176,45 @@ const tabs = [
   {
     !allTime && (
       <>
+        {glance.gp > 0 && (
+          <section class="glance" aria-labelledby="h-glance">
+            <h2 id="h-glance" class="eyebrow">{lang === 'de' ? 'Saison auf einen Blick' : 'Season at a glance'}</h2>
+            <div class="glance-grid">
+              <div class="gl">
+                <span class="v tnum">
+                  {glance.w}–{glance.l}
+                  {glance.t > 0 ? `–${glance.t}` : ''}
+                </span>
+                <span class="k">{lang === 'de' ? `Bilanz (W–L${glance.t ? '–T' : ''})` : `Record (W–L${glance.t ? '–T' : ''})`}</span>
+              </div>
+              {glanceStanding && (
+                <div class="gl">
+                  <span class="v tnum">{lang === 'de' ? `${glanceStanding.row.rank}.` : `#${glanceStanding.row.rank}`}</span>
+                  <span class="k">{lang === 'de' ? `Tabelle (${glanceStanding.teams} Teams)` : `Table (${glanceStanding.teams} teams)`}</span>
+                </div>
+              )}
+              <div class="gl">
+                <span class="v tnum">
+                  {formatNumber(lang, glance.gf / glance.gp, 1)} : {formatNumber(lang, glance.ga / glance.gp, 1)}
+                </span>
+                <span class="k">{lang === 'de' ? 'Tore pro Spiel (für : gegen)' : 'Goals per game (for : against)'}</span>
+              </div>
+              {special.ppc > 0 && (
+                <div class="gl">
+                  <span class="v tnum">{pctOf(special.ppg, special.ppc)}</span>
+                  <span class="k">Power Play ({special.ppg}/{special.ppc})</span>
+                </div>
+              )}
+              {special.pks > 0 && (
+                <div class="gl">
+                  <span class="v tnum">{pctOf(special.pkk, special.pks)}</span>
+                  <span class="k">Penalty Kill ({special.pkk}/{special.pks})</span>
+                </div>
+              )}
+            </div>
+          </section>
+        )}
+
         {leader && (
           <div class="lockups season-lockups">
             <div class="lockup accent">
@@ -569,5 +629,43 @@ const tabs = [
     .sn {
       display: none;
     }
+  }
+  .glance {
+    margin-top: 1rem;
+  }
+  .glance h2 {
+    margin: 0 0 0.5rem;
+    font-size: inherit;
+  }
+  .glance-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+  }
+  @media (min-width: 900px) {
+    .glance-grid {
+      grid-template-columns: repeat(5, 1fr);
+    }
+  }
+  @media (max-width: 899px) {
+    .gl:last-child:nth-child(odd) {
+      grid-column: span 2;
+    }
+  }
+  .gl {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    padding: 0.8rem 0.9rem;
+    border-radius: var(--radius);
+    background: var(--panel);
+  }
+  .gl .v {
+    font: 800 1.7rem/1 var(--display);
+  }
+  .gl .k {
+    color: var(--muted);
+    font-size: 0.82rem;
+    line-height: 1.3;
   }
 </style>

@@ -65,22 +65,26 @@ export function recapStory(game: Game, lang: Lang): string[] {
   let maxLead = 0;
   let lastLeader = 0;
   let heldBefore = false;
+  // When the current state (ahead / level / behind) began: a lead or deficit can span several goals
+  // (1:0, 2:0, 2:1 …), so its length is measured from the goal that broke the tie, not the last goal.
+  let since = 0;
   for (const g of goals) {
     const len = g.time - from;
+    const stateLen = g.time - since;
     const next = diff + (g.team === usSide ? 1 : -1);
     const scorer = nm(g.scorer);
     const before = events.length;
-    if (diff !== 0 && next === 0 && len >= 5 * 60) {
+    if (diff !== 0 && next === 0 && stateLen >= 5 * 60) {
       // A lead held for a while, then the equaliser.
       add(
         g.time,
         diff > 0
           ? de
-            ? `${heldBefore ? 'auch diese Führung' : 'die Führung'} hielt ${mins(lang, len)}, dann glich ${scorer} für ${opp} bei ${clock(g)} zum ${g.score} aus.`
-            : `${heldBefore ? 'that lead also' : 'the lead'} lasted ${mins(lang, len)} until ${scorer} tied it for ${opp} at ${clock(g)} (${g.score.replace(':', '–')}).`
+            ? `${heldBefore ? 'auch diese Führung' : 'die Führung'} hielt ${mins(lang, stateLen)}, dann glich ${scorer} für ${opp} bei ${clock(g)} zum ${g.score} aus.`
+            : `${heldBefore ? 'that lead also' : 'the lead'} lasted ${mins(lang, stateLen)} until ${scorer} tied it for ${opp} at ${clock(g)} (${g.score.replace(':', '–')}).`
           : de
-            ? `nach ${mins(lang, len)} Rückstand glich ${scorer} bei ${clock(g)} zum ${g.score} aus.`
-            : `after ${mins(lang, len)} behind, ${scorer} tied it at ${clock(g)} (${g.score.replace(':', '–')}).`,
+            ? `nach ${mins(lang, stateLen)} Rückstand glich ${scorer} bei ${clock(g)} zum ${g.score} aus.`
+            : `after ${mins(lang, stateLen)} behind, ${scorer} tied it at ${clock(g)} (${g.score.replace(':', '–')}).`,
       );
       if (diff > 0) heldBefore = true;
     } else if (diff === 0 && from > 0 && len >= 10 * 60) {
@@ -107,6 +111,7 @@ export function recapStory(game: Game, lang: Lang): string[] {
     }
     if (leader !== 0 && lastLeader !== 0 && leader !== lastLeader) leadChanges++;
     if (leader !== 0) lastLeader = leader;
+    if (Math.sign(next) !== Math.sign(diff)) since = g.time;
     diff = next;
     maxLead = Math.max(maxLead, diff);
     from = g.time;

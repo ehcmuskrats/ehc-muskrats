@@ -32,7 +32,37 @@ const fullTitle = title
 const desc = description ?? t('site.tagline');
 const other = otherLang(lang);
 const canonical = new URL(href(lang, path), Astro.site).toString();
-const ld = graph([teamLd(Astro.site, lang, href(lang)), websiteLd(Astro.site, lang, href(lang)), ...jsonLd]);
+// Breadcrumbs for search results: Home › section › this page (game and player pages sit under Schedule / Roster).
+const SECTIONS: Record<string, [string, string]> = {
+  schedule: ['schedule/', 'nav.schedule'],
+  games: ['schedule/', 'nav.schedule'],
+  standings: ['standings/', 'nav.standings'],
+  stats: ['stats/', 'nav.stats'],
+  roster: ['roster/', 'nav.roster'],
+  players: ['roster/', 'nav.roster'],
+  highlights: ['highlights/', 'nav.highlights'],
+  news: ['news/', 'nav.news'],
+  teams: ['teams/', 'nav.teams'],
+  matchday: ['matchday/', 'nav.matchday'],
+  about: ['about/', 'nav.about'],
+  join: ['join/', 'nav.join'],
+};
+const abs = (p: string) => new URL(href(lang, p), Astro.site).toString();
+const seg = path.split('/').filter(Boolean)[0];
+const crumbs: [string, string][] = [[t('nav.home'), abs('')]];
+if (seg && SECTIONS[seg]) {
+  const [p, key] = SECTIONS[seg];
+  crumbs.push([t(key), abs(p)]);
+  if (abs(path) !== abs(p) && title) crumbs.push([title, canonical]);
+} else if (seg && title) crumbs.push([title, canonical]);
+const breadcrumbLd =
+  crumbs.length > 1
+    ? {
+        '@type': 'BreadcrumbList',
+        itemListElement: crumbs.map(([name, item], i) => ({ '@type': 'ListItem', position: i + 1, name, item })),
+      }
+    : null;
+const ld = graph([teamLd(Astro.site, lang, href(lang)), websiteLd(Astro.site, lang, href(lang)), breadcrumbLd, ...jsonLd]);
 const lastUpdate = syncStatus?.lastRun ? syncStatus.lastRun.slice(0, 10) : null;
 
 // Icons (24×24, stroke)

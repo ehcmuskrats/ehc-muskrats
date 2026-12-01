@@ -62,8 +62,8 @@ import { rowHref } from '../../lib/teams.ts';
   active="nav.home"
   leagueData
   description={lang === 'de'
-    ? 'EHC Muskrats: Amateur-Eishockey aus Wien in der Wiener Landesliga 4 (WEHV). Ergebnisse, Spielplan, Tabelle, Statistiken, Highlights und Mitspielen ab 16.'
-    : 'EHC Muskrats: amateur ice hockey in Vienna in the Wiener Landesliga 4 (WEHV). Results, schedule, standings, stats, highlights and how to join (16+).'}
+    ? 'EHC Muskrats: Amateur-Eishockey aus Wien in der Wiener Landesliga 4 (WEHV). Ergebnisse, Spielplan, Tabelle, Statistiken, Highlights und Mitspielen ab 15.'
+    : 'EHC Muskrats: amateur ice hockey in Vienna in the Wiener Landesliga 4 (WEHV). Results, schedule, standings, stats, highlights and how to join (15+).'}
 >
   <h1 class="visually-hidden">EHC Muskrats · {lang === 'de' ? 'Eishockey in Wien' : 'Ice hockey in Vienna'} · {TEAM.leagueName}</h1>
   <!-- HERO: next game scoreboard -->
@@ -145,8 +145,9 @@ import { rowHref } from '../../lib/teams.ts';
         ))
       }
 
-      <div class="no-next" hidden={upcoming.length > 0}>
-        <p class="muted">{t('home.noNextGame')}</p>
+      {/* Only in the page text when there really is no next game; otherwise the script adds it once the listed games are over. */}
+      <div class="no-next" hidden={upcoming.length > 0} data-msg={t('home.noNextGame')}>
+        {upcoming.length === 0 && <p class="muted">{t('home.noNextGame')}</p>}
       </div>
 
       <div class="hero-cta">
@@ -159,6 +160,22 @@ import { rowHref } from '../../lib/teams.ts';
       </div>
     </div>
     <div class="hero-band" aria-hidden="true"></div>
+  </section>
+
+  <!-- WELCOME: free entry + join (below the hero, which stays as it is) -->
+  <section class="welcome" aria-labelledby="h-welcome">
+    <div class="wl-text">
+      <h2 id="h-welcome">{lang === 'de' ? 'Eishockey live in Wien' : 'Live ice hockey in Vienna'}</h2>
+      <p>
+        {lang === 'de'
+          ? 'Eintritt frei, ohne Ticket: Schau bei einem Muskrats-Spiel in der neuro.io arena vorbei. Oder spiel mit, das erste Training ist gratis.'
+          : 'Free entry, no ticket needed: come and watch the Muskrats at the neuro.io arena. Or join the team, your first practice is free.'}
+      </p>
+    </div>
+    <div class="wl-btns">
+      <a class="btn btn-accent" href={href(lang, 'matchday/')}>{lang === 'de' ? 'Spiel besuchen' : 'Watch a game'}</a>
+      <a class="btn btn-ghost" href={href(lang, 'join/')}>{lang === 'de' ? 'Mitspielen' : 'Join the team'}</a>
+    </div>
   </section>
 
   <!-- TICKER: latest results -->
@@ -377,7 +394,15 @@ import { rowHref } from '../../lib/teams.ts';
       if (show) shown = c;
     }
     const none = document.querySelector<HTMLElement>('.no-next');
-    if (none) none.hidden = !!shown;
+    if (none) {
+      none.hidden = !!shown;
+      if (!shown && !none.firstElementChild) {
+        const p = document.createElement('p');
+        p.className = 'muted';
+        p.textContent = none.dataset.msg ?? '';
+        none.append(p);
+      }
+    }
     if (!shown) return;
     const diff = Math.max(0, Number(shown.dataset.ts) - now);
     const vals: Record<string, number> = {
@@ -395,6 +420,44 @@ import { rowHref } from '../../lib/teams.ts';
 </script>
 
 <style>
+  /* ---------- Welcome strip ---------- */
+  .welcome {
+    display: grid;
+    gap: 0.9rem;
+    align-items: center;
+    margin-top: 1.25rem;
+    padding: 1.1rem 1.15rem;
+    border-radius: var(--radius);
+    background: var(--panel);
+    box-shadow: inset 3px 0 0 var(--orange);
+  }
+  .welcome h2 {
+    margin: 0 0 0.3rem;
+  }
+  .welcome p {
+    margin: 0;
+    color: var(--muted);
+    line-height: 1.5;
+  }
+  .wl-btns {
+    display: grid;
+    gap: 10px;
+  }
+  @media (min-width: 480px) {
+    .wl-btns {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+  @media (min-width: 900px) {
+    .welcome {
+      grid-template-columns: 1fr auto;
+      gap: 1.5rem;
+    }
+    .wl-btns {
+      display: flex;
+    }
+  }
+
   /* ---------- Hero ---------- */
   .hero {
     position: relative;

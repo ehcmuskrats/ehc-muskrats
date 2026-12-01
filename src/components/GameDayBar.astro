@@ -2,6 +2,7 @@
 // Game-day strip: only on the day of a Muskrats game (Vienna date), from midnight until ~3 h after face-off.
 // The site is built nightly, so the page carries the season's upcoming games and a tiny script decides in the
 // visitor's browser whether today is game day. Also switches on the stripe sweep (html.gameday).
+// "Game in progress" is estimated from the schedule (face-off time), not a live feed.
 // Motion is decorative only and turned off for "reduce motion".
 import Team from './Team.astro';
 import { type Lang, href } from '../i18n/index.ts';
@@ -28,7 +29,8 @@ const soon = ourGames(currentSeasonId)
         const hall = hallOf(g.venue);
         const link = hasGamePage(g) ? href(lang, `games/${g.id}/`) : href(lang, 'schedule/');
         return (
-          <a class="gd" href={link} data-date={g.date} data-ts={g.timestamp} hidden>
+          <template data-date={g.date} data-ts={g.timestamp}>
+          <a class="gd" href={link}>
             <span class="gd-tag">Game Day</span>
             <span class="gd-main">
               <span class="gd-vs">vs</span>
@@ -39,8 +41,11 @@ const soon = ourGames(currentSeasonId)
                 {hall && ` · ${hall}`}
               </span>
               <span class="gd-live" data-gd-live hidden>
-                {de ? 'Läuft gerade' : 'Playing now'}
-                <span class="gd-more">{de ? ' – Ergebnis morgen früh' : ' – result tomorrow morning'}</span>
+                {de ? 'Spiel läuft' : 'Game in progress'}
+                <span class="gd-more">{de ? ' – Ergebnis kurz nach Spielende' : ' – result shortly after the final buzzer'}</span>
+              </span>
+              <span class="gd-live" data-gd-after hidden>
+                {de ? 'Ergebnis folgt in Kürze' : 'Waiting for the official result'}
               </span>
             </span>
             <span class="gd-go" aria-hidden="true">→</span>
@@ -48,6 +53,7 @@ const soon = ourGames(currentSeasonId)
               <span class="gd-puck" />
             </span>
           </a>
+          </template>
         );
       })}
     </div>
@@ -60,16 +66,22 @@ const soon = ourGames(currentSeasonId)
   if (root) {
     const today = new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Vienna' }).format(new Date());
     const now = Date.now();
-    const bar = Array.from(root.querySelectorAll<HTMLElement>('.gd')).find(
+    // The strips are <template>s, so their text isn't part of the page until today's one is shown.
+    const tpl = Array.from(root.querySelectorAll<HTMLTemplateElement>('template')).find(
       (el) => el.dataset.date === today && now < Number(el.dataset.ts) + 3 * 3600_000,
     );
-    if (bar) {
-      bar.hidden = false;
+    const bar = tpl ? (tpl.content.firstElementChild!.cloneNode(true) as HTMLElement) : null;
+    if (tpl && bar) {
+      bar.dataset.ts = tpl.dataset.ts;
+      root.append(bar);
       document.documentElement.classList.add('gameday');
-      if (now >= Number(bar.dataset.ts)) {
+      // Estimated from the schedule: games end about 85 min after the listed time (median of our games).
+      const ts = Number(bar.dataset.ts);
+      if (now >= ts) {
+        const over = now >= ts + 95 * 60_000;
         bar.querySelector<HTMLElement>('[data-gd-when]')!.hidden = true;
-        bar.querySelector<HTMLElement>('[data-gd-live]')!.hidden = false;
-        bar.classList.add('is-live');
+        bar.querySelector<HTMLElement>(over ? '[data-gd-after]' : '[data-gd-live]')!.hidden = false;
+        if (!over) bar.classList.add('is-live');
       }
     }
   }

@@ -41,12 +41,58 @@ const stake = (() => {
     : `${teamName(ahead)} lead by ${diff} ${diff === 1 ? 'point' : 'points'}.`;
 })();
 const chip = (r: TeamResult) => r.result;
+
+// One-paragraph summary at the top, from facts already on this page: table positions, our recent run,
+// the all-time head-to-head and the points gap. No opinions or predictions.
+const ord = (n: number) => (de ? `${n}.` : n % 10 === 1 && n !== 11 ? `${n}st` : n % 10 === 2 && n !== 12 ? `${n}nd` : n % 10 === 3 && n !== 13 ? `${n}rd` : `${n}th`);
+const usSideX = teamsSides.find((x) => isOurTeam(x.team));
+const oppSideX = teamsSides.find((x) => !isOurTeam(x.team));
+const oppName = teamName(opp);
+const summary: string[] = [];
+if (usSideX?.st && oppSideX?.st)
+  summary.push(
+    de
+      ? `Die EHC Muskrats (${ord(usSideX.st.row.rank)} Platz) treffen auf ${oppName} (${ord(oppSideX.st.row.rank)} Platz).`
+      : `EHC Muskrats (${ord(usSideX.st.row.rank)}) face ${oppName} (${ord(oppSideX.st.row.rank)}).`,
+  );
+const recent = usSideX?.form ?? [];
+if (recent.length) {
+  const won = (r: TeamResult) => r.result === 'W' || r.result === 'OTW';
+  const lost = (r: TeamResult) => r.result === 'L' || r.result === 'OTL';
+  const same = (r: TeamResult) => (won(recent[0]) ? won(r) : lost(recent[0]) ? lost(r) : r.result === 'T');
+  let streak = 0;
+  while (streak < recent.length && same(recent[streak])) streak++;
+  const last = recent[0];
+  const lastTxt = `${last.gf}:${last.ga} ${de ? 'gegen' : 'against'} ${teamName(last.opponent)}`;
+  if (streak >= 2 && !(!won(last) && !lost(last)))
+    summary.push(
+      de
+        ? `Die Muskrats haben die letzten ${streak} Spiele ${won(last) ? 'gewonnen' : 'verloren'}, zuletzt ${lastTxt}.`
+        : `The Muskrats have ${won(last) ? 'won' : 'lost'} their last ${streak} games, most recently ${lastTxt.replace(':', '–')}.`,
+    );
+  else
+    summary.push(
+      de
+        ? `Das letzte Spiel der Muskrats: ${won(last) ? 'Sieg' : lost(last) ? 'Niederlage' : 'Unentschieden'}, ${lastTxt}.`
+        : `The Muskrats' last game: a ${won(last) ? 'win' : lost(last) ? 'loss' : 'tie'}, ${lastTxt.replace(':', '–')}.`,
+    );
+}
+if (h2hT.gp > 0)
+  summary.push(
+    de
+      ? `Bisher ${h2hT.gp} ${h2hT.gp === 1 ? 'Duell' : 'Duelle'} mit ${oppName}: ${h2hT.w} ${h2hT.w === 1 ? 'Sieg' : 'Siege'}, ${h2hT.l} ${h2hT.l === 1 ? 'Niederlage' : 'Niederlagen'}${h2hT.t ? `, ${h2hT.t} Unentschieden` : ''}.`
+      : `All-time against ${oppName}: ${h2hT.gp} ${h2hT.gp === 1 ? 'game' : 'games'}, ${h2hT.w} ${h2hT.w === 1 ? 'win' : 'wins'}, ${h2hT.l} ${h2hT.l === 1 ? 'loss' : 'losses'}${h2hT.t ? `, ${h2hT.t} ${h2hT.t === 1 ? 'tie' : 'ties'}` : ''}.`,
+  );
+else summary.push(de ? `Es ist das erste Duell mit ${oppName}.` : `It is the first meeting with ${oppName}.`);
+if (stake) summary.push(stake);
 ---
 
 <section class="preview" aria-labelledby="h-prev">
   <div class="sec-head">
     <h2 id="h-prev">{de ? 'Vorschau' : 'Preview'}</h2>
   </div>
+
+  {summary.length > 0 && <p class="summary">{summary.join(' ')}</p>}
 
   <div class="panel where">
     <div class="where-main">
@@ -133,7 +179,6 @@ const chip = (r: TeamResult) => r.result;
       ))
     }
   </div>
-  {stake && <p class="stake small">{stake}</p>}
 
   <div class="panel h2h">
     <p class="eyebrow">{de ? 'Direkte Duelle' : 'Head to head'}</p>
@@ -174,6 +219,12 @@ const chip = (r: TeamResult) => r.result;
 <style>
   .preview {
     margin-top: 1.5rem;
+  }
+  .summary {
+    margin: 0 0 0.9rem;
+    font-size: 1.02rem;
+    line-height: 1.6;
+    color: var(--text);
   }
   .where {
     display: grid;

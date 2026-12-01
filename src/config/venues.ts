@@ -15,7 +15,8 @@ export interface Venue {
   /** Official site/hall plan. `local` is our copy with red markings (scripts/annotate-hall-plan.cjs), shown with a source credit; `page` is the source. */
   hallPlan?: { page: string; image: string; local?: { src: string; width: number; height: number } };
   /** How to find each hall. Matched against the hall part of the WEHV venue ("Haupthalle", "Halle 2"). */
-  halls?: { key: string; match: RegExp; label: string; de: string; en: string }[];
+  /** `watch`: what spectators should know (seating, temperature). Confirmed by the team. */
+  halls?: { key: string; match: RegExp; label: string; de: string; en: string; watch?: { de: string; en: string } }[];
 }
 
 export const VENUES: Venue[] = [
@@ -55,6 +56,7 @@ export const VENUES: Venue[] = [
         label: 'Haupthalle',
         de: 'Die große Halle (Halle 1). Eingang „Halle 1“ an der Vorderseite, Richtung Parkplatz und U1.',
         en: 'The big arena (Halle 1). Entrance "Halle 1" at the front, facing the parking lot and the U1.',
+        watch: { de: 'Mit Sitzplätzen.', en: 'Has seating.' },
       },
       {
         key: 'halle-2',
@@ -62,6 +64,7 @@ export const VENUES: Venue[] = [
         label: 'Halle 2',
         de: 'Nicht der Haupteingang: links am Gebäude vorbei zum Seiteneingang „Halle 2 & 3“ beim Overtime. Halle 2 liegt rechts.',
         en: 'Not the main entrance: walk round the left side of the building to the side entrance "Halle 2 & 3" by the Overtime bar. Halle 2 is on the right.',
+        watch: { de: 'Keine Sitzplätze, und es ist eine klassische kalte Eishalle: warm anziehen.', en: 'No seating, and it is a classic cold rink: dress warmly.' },
       },
       {
         key: 'halle-3',
@@ -69,6 +72,7 @@ export const VENUES: Venue[] = [
         label: 'Halle 3',
         de: 'Nicht der Haupteingang: links am Gebäude vorbei zum Seiteneingang „Halle 2 & 3“ beim Overtime. Halle 3 liegt links.',
         en: 'Not the main entrance: walk round the left side of the building to the side entrance "Halle 2 & 3" by the Overtime bar. Halle 3 is on the left.',
+        watch: { de: 'Mit Sitzplätzen.', en: 'Has seating.' },
       },
     ],
   },

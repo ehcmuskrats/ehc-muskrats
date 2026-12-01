@@ -5,7 +5,7 @@ import Base from '../../layouts/Base.astro';
 import CalendarButton from '../../components/CalendarButton.astro';
 import Team from '../../components/Team.astro';
 import { type Lang, langPaths, useT, href, url, formatDate } from '../../i18n/index.ts';
-import { ourGames, currentSeasonId, teamName, hasGamePage } from '../../lib/data.ts';
+import { ourGames, currentSeasonId, teamName, hasGamePage, games } from '../../lib/data.ts';
 import { VENUES, venueFor, directionsUrl, hallOf } from '../../config/venues.ts';
 import { isOurTeam } from '../../config/team.ts';
 
@@ -23,6 +23,17 @@ const venues = VENUES.filter((v) => usedKeys.has(v.key));
 const show = venues.length ? venues : VENUES;
 // Main hall first, then Halle 2, Halle 3 … (the Haupthalle is Halle 1).
 const hallRank = (h: string) => (/haupt/i.test(h) ? 1 : Number(h.match(/\d+/)?.[0] ?? 99));
+// Typical game length: listed start time to the official end time in our game reports (median, rounded to 5 min).
+const toMin = (t: string) => {
+  const [h, m] = t.split(':').map(Number);
+  return h * 60 + m;
+};
+const lengths = [...games.values()]
+  .filter((g) => g.time && g.endTime)
+  .map((g) => (toMin(g.endTime!) - toMin(g.time!) + 1440) % 1440)
+  .filter((m) => m > 40 && m < 240)
+  .sort((a, b) => a - b);
+const gameMinutes = lengths.length ? Math.round(lengths[Math.floor(lengths.length / 2)] / 5) * 5 : null;
 const halls = [...new Set(season.map((g) => hallOf(g.venue)).filter((h): h is string => !!h))].sort((a, b) => hallRank(a) - hallRank(b));
 ---
 
@@ -51,6 +62,24 @@ const halls = [...new Set(season.map((g) => hallOf(g.venue)).filter((h): h is st
       <div>
         <p class="ft">{de ? 'Eintritt frei' : 'Free entry'}</p>
         <p class="fx">{de ? 'Kein Ticket nötig. Einfach vorbeikommen.' : 'No ticket needed. Just turn up.'}</p>
+      </div>
+    </div>
+    <div class="fact">
+      <span class="fi" aria-hidden="true">
+        <svg viewBox="0 0 24 24"><path d="M12 21a8 8 0 1 0 0-16 8 8 0 0 0 0 16zM12 9v4.2l2.6 1.6M9.5 2.8h5" /></svg>
+      </span>
+      <div>
+        <p class="ft">{gameMinutes ? (de ? `Rund ${gameMinutes} Minuten` : `About ${gameMinutes} minutes`) : de ? 'Zum Spielbeginn da sein' : 'Arrive at puck drop'}</p>
+        <p class="fx">{de ? 'So lange dauert ein Spiel ungefähr. Zum Spielbeginn da sein reicht.' : 'That is roughly how long a game lasts. Arriving at puck drop is fine.'}</p>
+      </div>
+    </div>
+    <div class="fact">
+      <span class="fi" aria-hidden="true">
+        <svg viewBox="0 0 24 24"><path d="M7 3v8M5 3v4a2 2 0 0 0 4 0V3M7 11v10M16 3c-2 1.5-2.5 4-2.5 7H17V3zM16.5 10v11" /></svg>
+      </span>
+      <div>
+        <p class="ft">{de ? 'Essen & Trinken mitbringen' : 'Bring food & drinks'}</p>
+        <p class="fx">{de ? 'Für Snacks und Getränke selbst sorgen.' : 'Bring your own snacks and drinks.'}</p>
       </div>
     </div>
   </section>
@@ -103,7 +132,10 @@ const halls = [...new Set(season.map((g) => hallOf(g.venue)).filter((h): h is st
                   {v.halls.map((h) => (
                     <li>
                       <span class="hb">{h.label}</span>
-                      <span>{de ? h.de : h.en}</span>
+                      <span>
+                        {de ? h.de : h.en}
+                        {h.watch && <strong class="watch">{de ? h.watch.de : h.watch.en}</strong>}
+                      </span>
                     </li>
                   ))}
                 </ul>
@@ -284,6 +316,12 @@ const halls = [...new Set(season.map((g) => hallOf(g.venue)).filter((h): h is st
     letter-spacing: 0.05em;
     text-transform: uppercase;
     color: var(--text);
+  }
+  .halls .watch {
+    display: block;
+    margin-top: 0.2rem;
+    color: var(--text);
+    font-weight: 600;
   }
   .plan-fig {
     margin: 0.9rem 0 0.2rem;

@@ -25,7 +25,7 @@ export const ABBR = {
   gwg: { short: 'GWG', de: 'Game Winning Goals', en: 'Game-winning goals' },
   pm: { short: '+/-', de: 'Plus/Minus', en: 'Plus/minus' },
   sog: { short: 'SOG', de: 'Schüsse aufs Tor', en: 'Shots on goal' },
-  gaa: { short: 'GAA', de: 'Goals Against Average (Gegentore pro Spiel)', en: 'Goals against per game' },
+  gaa: { short: 'GAA', de: 'Goals Against Average: Gegentore pro Spiel im Tor (ein Spiel dauert 3 × 25 Minuten)', en: 'Goals against average: goals against per game in goal (a game is 3 × 25 minutes)' },
   sa: { short: 'SA', de: 'Schüsse gegen', en: 'Shots against' },
   sv: { short: 'SV', de: 'Paraden', en: 'Saves' },
   svpct: { short: 'SV%', de: 'Save Percentage', en: 'Save percentage' },
