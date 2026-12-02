@@ -33,7 +33,7 @@ export const SITE = {
    * Web3Forms access key for the contact form (Join page). Public by design: it can only send to the address it was
    * created for (the club email). Empty = no form, the email button is shown instead.
    */
-  formAccessKey: '',
+  formAccessKey: '14a58627-699d-4faf-908a-c2b35c689916',
   homeRink: 'neuro.io arena',
   homeRinkAddress: 'Attemsgasse 1, 1220 Wien',
   /** Credits shown on pages with league data / videos. */
