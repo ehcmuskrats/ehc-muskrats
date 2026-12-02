@@ -64,11 +64,24 @@ const updated = '20.11.2026';
 
           <h2>Spieldaten</h2>
           <p>
-            Ergebnisse, Tabellen, Spielberichte und Spielerstatistiken stammen aus den öffentlichen Ligadaten des Wiener Eishockeyverbands (WEHV) und
-            werden mit dessen Zustimmung angezeigt. Dazu gehören Namen, Rückennummern, Nationalitäten (als kleine Flagge im Spielerprofil) und Statistiken von Spielerinnen und Spielern, so wie sie die Liga
+            Ergebnisse, Tabellen, Spielberichte und Spielerstatistiken stammen aus den öffentlichen Ligadaten des Wiener Eishockeyverbands (WEHV).
+            Dazu gehören Namen, Rückennummern, Nationalitäten (als kleine Flagge im Spielerprofil) und Statistiken von Spielerinnen und Spielern, so wie sie die Liga
             veröffentlicht. Geburtsdaten werden nicht übernommen. Wenn du als Spielerin oder Spieler eine Korrektur oder Entfernung
             möchtest, melde dich bitte bei uns.
           </p>
+
+          {SITE.formAccessKey && (
+            <>
+              <h2>Kontaktformular</h2>
+              <p>
+                Wenn du das Formular auf der Seite „Mitspielen“ absendest, werden deine Angaben (Anliegen, Name, E-Mail-Adresse und was du
+                sonst angibst, z. B. Alter, Position, Erfahrung, Nachricht) über den Dienst Web3Forms (web3forms.com) per E-Mail an den Verein
+                weitergeleitet. Wir verwenden sie nur, um deine Anfrage zu beantworten (Art. 6 Abs. 1 lit. b und f DSGVO). Web3Forms speichert
+                Einsendungen höchstens 30 Tage; beim Verein bleiben sie im Postfach, solange die Anfrage es erfordert. Ein unsichtbares
+                Prüffeld hält Spam-Bots ab, Cookies werden dafür nicht gesetzt.
+              </p>
+            </>
+          )}
 
           <h2>Links zu anderen Websites</h2>
           <p>
@@ -129,10 +142,22 @@ const updated = '20.11.2026';
 
           <h2>Game data</h2>
           <p>
-            Results, standings, game reports and player statistics come from the public league data of the Vienna Ice Hockey Association (WEHV) and are
-            shown with its permission. This includes players' names, jersey numbers, nationalities (a small flag on the player profile) and statistics as published by the league. Birthdates
+            Results, standings, game reports and player statistics come from the public league data of the Vienna Ice Hockey Association (WEHV).
+            This includes players' names, jersey numbers, nationalities (a small flag on the player profile) and statistics as published by the league. Birthdates
             are not used. If you're a player and want something corrected or removed, please contact us.
           </p>
+
+          {SITE.formAccessKey && (
+            <>
+              <h2>Contact form</h2>
+              <p>
+                When you send the form on the "Join us" page, your details (topic, name, email address and anything else you enter, e.g. age,
+                position, experience, message) are forwarded to the club by email through the Web3Forms service (web3forms.com). We only use
+                them to answer your request (Art. 6(1)(b) and (f) GDPR). Web3Forms keeps submissions for at most 30 days; the club keeps them
+                in its mailbox as long as the request requires. A hidden check field keeps spam bots out; no cookies are set for this.
+              </p>
+            </>
+          )}
 
           <h2>Links to other websites</h2>
           <p>Links to Facebook, YouTube or wehv.at lead to external services; their own privacy policies apply once you click.</p>

@@ -7,6 +7,7 @@ import { SITE } from '../../config/site.ts';
 import { TEAM } from '../../config/team.ts';
 import { faqLd } from '../../lib/seo.ts';
 import Email from '../../components/Email.astro';
+import ContactForm from '../../components/ContactForm.astro';
 import { derived, currentSeasonId } from '../../lib/data.ts';
 
 export const getStaticPaths = langPaths;
@@ -14,6 +15,7 @@ const lang = Astro.params.lang as Lang;
 const de = lang === 'de';
 const t = useT(lang);
 const email = SITE.contactEmail.trim();
+const hasForm = !!SITE.formAccessKey.trim();
 // "Request your free first practice" opens a ready-made email (no form needed on a static site).
 const trialSubject = de ? 'Probetraining EHC Muskrats' : 'Free first practice with EHC Muskrats';
 const trialBody = (
@@ -159,12 +161,21 @@ const ld = [faqLd(faq.map(([q, a]) => ({ q, a })))];
         : 'EHC Muskrats is an amateur ice hockey team from Vienna in the Wiener Landesliga 4. New players aged 15 and over are welcome any time, and your first practice is free.'}
     </p>
     <div class="cta">
-      <Email class="btn btn-accent btn-block" subject={trialSubject} body={trialBody}>
+      {hasForm ? (
+        <a class="btn btn-accent btn-block" href="#anfrage">
+        <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+          ><path d="M3.5 6.5h17v11h-17z" /><path d="M3.5 7l8.5 6.5L20.5 7" /></svg
+        >
+        {de ? 'Gratis Probetraining anfragen' : 'Request your free first practice'}
+      </a>
+      ) : (
+        <Email class="btn btn-accent btn-block" subject={trialSubject} body={trialBody}>
         <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
           ><path d="M3.5 6.5h17v11h-17z" /><path d="M3.5 7l8.5 6.5L20.5 7" /></svg
         >
         {de ? 'Gratis Probetraining anfragen' : 'Request your free first practice'}
       </Email>
+      )}
       <a class="btn btn-ghost btn-block" href={TEAM.facebookUrl} rel="noopener">{t('join.facebook')}</a>
       {email && (
         <p class="small cta-mail">
@@ -249,18 +260,37 @@ const ld = [faqLd(faq.map(([q, a]) => ({ q, a })))];
     </p>
   </section>
 
-  <section class="contact panel">
-    <h2>{t('join.contact')}</h2>
-    <p class="muted">{t('join.contactText')}</p>
-    <a class="btn btn-brand btn-block" href={TEAM.facebookUrl} rel="noopener">{t('join.facebook')} →</a>
-    {
-      email && (
-        <p class="mail">
-          {t('join.email')}: <Email />
+  {
+    hasForm ? (
+      <section class="contact" id="anfrage" aria-labelledby="h-anfrage">
+        <div class="sec-head">
+          <h2 id="h-anfrage">{de ? 'Anfrage senden' : 'Get in touch'}</h2>
+        </div>
+        <ContactForm lang={lang} />
+        <p class="small dim alt-contact">
+          {de ? 'Lieber direkt? ' : 'Prefer to write directly? '}
+          <a href={TEAM.facebookUrl} rel="noopener">Facebook</a>
+          {email && (
+            <>
+              {' · '}
+              <Email />
+            </>
+          )}
         </p>
-      )
-    }
-  </section>
+      </section>
+    ) : (
+      <section class="contact panel">
+        <h2>{t('join.contact')}</h2>
+        <p class="muted">{t('join.contactText')}</p>
+        <a class="btn btn-brand btn-block" href={TEAM.facebookUrl} rel="noopener">{t('join.facebook')} →</a>
+        {email && (
+          <p class="mail">
+            {t('join.email')}: <Email />
+          </p>
+        )}
+      </section>
+    )
+  }
 </Base>
 
 <style>
@@ -454,6 +484,12 @@ const ld = [faqLd(faq.map(([q, a]) => ({ q, a })))];
   }
   .more {
     margin-top: 0.7rem;
+  }
+  .alt-contact {
+    margin-top: 0.7rem;
+  }
+  #anfrage {
+    scroll-margin-top: 80px;
   }
   .contact {
     margin-top: 1.5rem;

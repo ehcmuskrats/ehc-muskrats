@@ -29,6 +29,11 @@ export const SITE = {
   /** Leave empty to hide every email reference. When set, it is shown next to the Facebook button. */
   // Joined at build time and shown only via <Email> (encoded), so bots scraping this public repo or the pages don't find it.
   contactEmail: ['office', 'muskrats.at'].join('@'),
+  /**
+   * Web3Forms access key for the contact form (Join page). Public by design: it can only send to the address it was
+   * created for (the club email). Empty = no form, the email button is shown instead.
+   */
+  formAccessKey: '',
   homeRink: 'neuro.io arena',
   homeRinkAddress: 'Attemsgasse 1, 1220 Wien',
   /** Credits shown on pages with league data / videos. */

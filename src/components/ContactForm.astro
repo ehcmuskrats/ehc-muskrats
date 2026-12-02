@@ -1,0 +1,322 @@
+---
+// Contact form (Join page): trial practice requests, general questions, sponsoring.
+// GitHub Pages can't receive forms, so submissions go to Web3Forms (free, 250/month), which emails them to the
+// club address set when the access key was created. The access key is meant to be public; it only allows
+// sending to that one address. Without a key (SITE.formAccessKey empty) nothing is rendered.
+// Spam: Web3Forms' "botcheck" honeypot (a hidden checkbox real visitors never tick).
+import { type Lang, href } from '../i18n/index.ts';
+import { SITE } from '../config/site.ts';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const de = lang === 'de';
+const key = SITE.formAccessKey.trim();
+
+const L = de
+  ? {
+      topic: 'Worum geht es?',
+      topics: [
+        ['trial', 'Gratis Probetraining'],
+        ['question', 'Allgemeine Frage'],
+        ['sponsor', 'Sponsoring / Partnerschaft'],
+      ],
+      name: 'Name',
+      email: 'E-Mail',
+      emailHint: 'Damit wir dir antworten können.',
+      age: 'Alter',
+      position: 'Position',
+      positions: ['Forward', 'Defence', 'Goalie', 'Weiß ich noch nicht'],
+      experience: 'Eishockey-Erfahrung',
+      experiences: ['Ich kann eislaufen, aber noch kein Eishockey', 'Hobby / Pickup-Hockey', 'Schon in einer Liga gespielt', 'Früher gespielt, lange Pause'],
+      equipment: 'Eigene Ausrüstung?',
+      equipments: ['Ja, komplett', 'Teilweise', 'Noch nicht'],
+      message: 'Nachricht',
+      messageOptional: 'Nachricht (optional)',
+      messagePh: 'Erzähl uns kurz etwas über dich.',
+      choose: 'Bitte wählen',
+      send: 'Absenden',
+      sending: 'Wird gesendet …',
+      ok: 'Danke! Deine Nachricht ist angekommen, wir melden uns bald.',
+      err: 'Das hat leider nicht geklappt. Bitte versuch es noch einmal oder schreib uns auf Facebook.',
+      privacy: 'Deine Angaben werden nur zur Beantwortung deiner Anfrage verwendet und per E-Mail an den Verein weitergeleitet. Mehr dazu im',
+      privacyLink: 'Datenschutz',
+      required: 'Pflichtfeld',
+    }
+  : {
+      topic: 'What is it about?',
+      topics: [
+        ['trial', 'Free first practice'],
+        ['question', 'General question'],
+        ['sponsor', 'Sponsoring / partnership'],
+      ],
+      name: 'Name',
+      email: 'Email',
+      emailHint: 'So we can reply to you.',
+      age: 'Age',
+      position: 'Position',
+      positions: ['Forward', 'Defence', 'Goalie', 'Not sure yet'],
+      experience: 'Hockey experience',
+      experiences: ["I can skate but haven't played hockey", 'Recreational / pickup hockey', 'Played in a league before', 'Played before, long break'],
+      equipment: 'Own equipment?',
+      equipments: ['Yes, full gear', 'Some of it', 'Not yet'],
+      message: 'Message',
+      messageOptional: 'Message (optional)',
+      messagePh: 'Tell us a little about yourself.',
+      choose: 'Please choose',
+      send: 'Send',
+      sending: 'Sending …',
+      ok: "Thanks! Your message has arrived, and we'll get back to you soon.",
+      err: "Sorry, that didn't work. Please try again or message us on Facebook.",
+      privacy: 'Your details are only used to answer your request and are forwarded to the club by email. More in our',
+      privacyLink: 'privacy policy',
+      required: 'required',
+    };
+---
+
+{
+  key && (
+    <form class="cf" action="https://api.web3forms.com/submit" method="POST" data-contact-form data-ok={L.ok} data-err={L.err} data-sending={L.sending} data-send={L.send} data-de={de ? '1' : undefined}>
+      <input type="hidden" name="access_key" value={key} />
+      <input type="hidden" name="from_name" value="muskrats.at" />
+      <input type="hidden" name="subject" value={de ? 'Neue Anfrage über muskrats.at' : 'New enquiry via muskrats.at'} />
+      <input type="checkbox" name="botcheck" class="cf-hp" tabindex="-1" autocomplete="off" aria-hidden="true" />
+
+      <div class="cf-field">
+        <label for="cf-topic">{L.topic}</label>
+        <select id="cf-topic" name="Anliegen" required data-topic>
+          {L.topics.map(([v, label]) => (
+            <option value={label} data-key={v}>
+              {label}
+            </option>
+          ))}
+        </select>
+      </div>
+
+      <div class="cf-row">
+        <div class="cf-field">
+          <label for="cf-name">
+            {L.name} <span class="req" aria-hidden="true">*</span>
+          </label>
+          <input id="cf-name" name="name" type="text" autocomplete="name" required />
+        </div>
+        <div class="cf-field">
+          <label for="cf-email">
+            {L.email} <span class="req" aria-hidden="true">*</span>
+          </label>
+          <input id="cf-email" name="email" type="email" autocomplete="email" required aria-describedby="cf-email-hint" />
+          <span class="cf-hint" id="cf-email-hint">
+            {L.emailHint}
+          </span>
+        </div>
+      </div>
+
+      <fieldset class="cf-trial" data-trial>
+        <div class="cf-row">
+          <div class="cf-field">
+            <label for="cf-age">
+              {L.age} <span class="req" aria-hidden="true">*</span>
+            </label>
+            <input id="cf-age" name={de ? 'Alter' : 'Age'} type="number" min="15" max="99" inputmode="numeric" required data-trial-req />
+          </div>
+          <div class="cf-field">
+            <label for="cf-pos">{L.position}</label>
+            <select id="cf-pos" name="Position">
+              {L.positions.map((p) => (
+                <option>{p}</option>
+              ))}
+            </select>
+          </div>
+        </div>
+        <div class="cf-row">
+          <div class="cf-field">
+            <label for="cf-exp">
+              {L.experience} <span class="req" aria-hidden="true">*</span>
+            </label>
+            <select id="cf-exp" name={de ? 'Erfahrung' : 'Experience'} required data-trial-req>
+              <option value="">{L.choose}</option>
+              {L.experiences.map((x) => (
+                <option>{x}</option>
+              ))}
+            </select>
+          </div>
+          <div class="cf-field">
+            <label for="cf-eq">{L.equipment}</label>
+            <select id="cf-eq" name={de ? 'Ausrüstung' : 'Equipment'}>
+              {L.equipments.map((x) => (
+                <option>{x}</option>
+              ))}
+            </select>
+          </div>
+        </div>
+      </fieldset>
+
+      <div class="cf-field">
+        <label for="cf-msg" data-msg-label data-opt={L.messageOptional} data-req={L.message}>
+          {L.messageOptional}
+        </label>
+        <textarea id="cf-msg" name="message" rows="4" placeholder={L.messagePh} />
+      </div>
+
+      <p class="cf-privacy small">
+        {`${L.privacy} `}
+        <a href={href(lang, 'privacy/')}>{L.privacyLink}</a>.
+      </p>
+
+      <button class="btn btn-accent btn-block cf-send" type="submit">
+        {L.send}
+      </button>
+      <p class="cf-status" role="status" aria-live="polite" data-status />
+    </form>
+  )
+}
+
+<script>
+  document.querySelectorAll<HTMLFormElement>('[data-contact-form]').forEach((form) => {
+    const topic = form.querySelector<HTMLSelectElement>('[data-topic]')!;
+    const trial = form.querySelector<HTMLFieldSetElement>('[data-trial]')!;
+    const msg = form.querySelector<HTMLTextAreaElement>('#cf-msg')!;
+    const msgLabel = form.querySelector<HTMLLabelElement>('[data-msg-label]')!;
+    const status = form.querySelector<HTMLElement>('[data-status]')!;
+    const send = form.querySelector<HTMLButtonElement>('.cf-send')!;
+
+    // Trial questions only for trial requests; for everything else the message is required instead.
+    const sync = () => {
+      const isTrial = topic.selectedOptions[0]?.dataset.key === 'trial';
+      trial.hidden = !isTrial;
+      trial.disabled = !isTrial;
+      msg.required = !isTrial;
+      msgLabel.textContent = isTrial ? msgLabel.dataset.opt! : msgLabel.dataset.req!;
+    };
+    topic.addEventListener('change', sync);
+    sync();
+
+    // A link to #anfrage-<topic> preselects the topic (e.g. the "free first practice" button).
+    const pre = location.hash.match(/^#anfrage-(\w+)/)?.[1];
+    if (pre) {
+      const opt = [...topic.options].find((o) => o.dataset.key === pre);
+      if (opt) {
+        topic.value = opt.value;
+        sync();
+      }
+    }
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      status.className = 'cf-status';
+      status.textContent = '';
+      send.disabled = true;
+      send.textContent = form.dataset.sending!;
+      try {
+        const data = Object.fromEntries(new FormData(form));
+        const res = await fetch(form.action, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+          body: JSON.stringify(data),
+        });
+        const json = await res.json().catch(() => ({}));
+        if (!res.ok || !json.success) throw new Error(json.message || res.statusText);
+        form.reset();
+        sync();
+        status.classList.add('ok');
+        status.textContent = form.dataset.ok!;
+      } catch {
+        status.classList.add('err');
+        status.textContent = form.dataset.err!;
+      } finally {
+        send.disabled = false;
+        send.textContent = form.dataset.send!;
+      }
+    });
+  });
+</script>
+
+<style>
+  .cf {
+    display: grid;
+    gap: 0.9rem;
+    padding: 1.1rem;
+    border-radius: var(--radius);
+    background: var(--panel);
+  }
+  .cf-row {
+    display: grid;
+    gap: 0.9rem;
+  }
+  @media (min-width: 640px) {
+    .cf-row {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+  .cf-field {
+    display: grid;
+    gap: 0.35rem;
+    min-width: 0;
+  }
+  .cf-trial {
+    display: grid;
+    gap: 0.9rem;
+    margin: 0;
+    padding: 0;
+    border: 0;
+  }
+  .cf-trial[hidden] {
+    display: none;
+  }
+  .cf label {
+    font-weight: 600;
+    font-size: 0.92rem;
+  }
+  .req {
+    color: var(--accent-ink);
+  }
+  .cf input,
+  .cf select,
+  .cf textarea {
+    width: 100%;
+    min-height: 46px;
+    padding: 0.6rem 0.75rem;
+    border: 1px solid var(--line-strong);
+    border-radius: 10px;
+    background: var(--panel-2);
+    color: var(--text);
+    font: 400 1rem/1.4 var(--font);
+    letter-spacing: normal;
+    text-transform: none;
+  }
+  .cf textarea {
+    resize: vertical;
+  }
+  .cf input:focus-visible,
+  .cf select:focus-visible,
+  .cf textarea:focus-visible {
+    outline: 2px solid var(--orange);
+    outline-offset: 1px;
+  }
+  .cf-hint,
+  .cf-privacy {
+    margin: 0;
+    color: var(--muted);
+    font-size: 0.85rem;
+  }
+  /* Honeypot: invisible to people, tempting for bots. */
+  .cf-hp {
+    position: absolute;
+    left: -9999px;
+    width: 1px;
+    height: 1px;
+    opacity: 0;
+  }
+  .cf-status {
+    margin: 0;
+    min-height: 1.4em;
+    font-weight: 600;
+  }
+  .cf-status.ok {
+    color: var(--win);
+  }
+  .cf-status.err {
+    color: var(--loss);
+  }
+</style>
