@@ -13,6 +13,40 @@ const lang = Astro.params.lang as Lang;
 const de = lang === 'de';
 const t = useT(lang);
 const email = SITE.contactEmail.trim();
+// "Request your free first practice" opens a ready-made email (no form needed on a static site).
+const trialSubject = de ? 'Probetraining EHC Muskrats' : 'Free first practice with EHC Muskrats';
+const trialBody = (
+  de
+    ? [
+        'Hallo Muskrats,',
+        '',
+        'ich würde gerne zu einem Probetraining kommen.',
+        '',
+        'Name:',
+        'Alter:',
+        'Position (Forward / Defence / Goalie):',
+        'Eishockey-Erfahrung (wie lange, wo):',
+        'Eigene Ausrüstung vorhanden (ja/nein):',
+        '',
+        'Danke!',
+      ]
+    : [
+        'Hi Muskrats,',
+        '',
+        "I'd like to come to a free first practice.",
+        '',
+        'Name:',
+        'Age:',
+        'Position (forward / defence / goalie):',
+        'Hockey experience (how long, where):',
+        'Own equipment (yes/no):',
+        '',
+        'Thanks!',
+      ]
+).join('\n');
+const trialMail = email
+  ? `mailto:${email}?subject=${encodeURIComponent(trialSubject)}&body=${encodeURIComponent(trialBody)}`
+  : TEAM.facebookUrl;
 const fee = SITE.membership.feeEur.toLocaleString(de ? 'de-AT' : 'en-CA');
 const season = SITE.membership.season;
 const rink = `${SITE.homeRink}, ${SITE.homeRinkAddress}`;
@@ -60,13 +94,13 @@ const facts = [
 
 const steps = de
   ? [
-      ['Schreib uns', 'Eine kurze Nachricht auf Facebook genügt: wer du bist und wie lange du schon Eishockey spielst.'],
+      ['Schreib uns', 'Eine kurze E-Mail an office@muskrats.at oder eine Nachricht auf Facebook genügt: wer du bist und wie lange du schon Eishockey spielst.'],
       ['Training ausmachen', 'Wir schicken dir Uhrzeit und Halle. Trainiert wird montagabends in der neuro.io arena.'],
       ['Lern die Muskrats kennen', 'Dein erstes Training ist gratis: mitspielen und das Team kennenlernen.'],
       ['Werde ein Muskrat', 'Wenn es für beide Seiten passt: Saisonbeitrag zahlen, Trikot holen, die WEHV-Anmeldung erledigt der Verein.'],
     ]
   : [
-      ['Message us', 'A short message on Facebook is enough: who you are and how long you have been playing hockey.'],
+      ['Message us', 'A short email to office@muskrats.at or a message on Facebook is enough: who you are and how long you have been playing hockey.'],
       ['Set up a practice', 'We send you the time and the rink. Practice is on Monday evenings at the neuro.io arena.'],
       ['Meet the Muskrats', 'Your first practice is free: skate with us and get to know the team.'],
       ['Become a Muskrat', "If it's a good fit for both sides: pay the season fee, get your jersey, and the club handles your WEHV registration."],
@@ -77,7 +111,7 @@ const faq = de
   ? [
       ['Wer kann bei den EHC Muskrats mitspielen?', 'Alle ab 15 Jahren, egal welches Geschlecht, die sicher eislaufen können und schon Eishockey gespielt haben. Wir sind ein Amateur-Eishockeyteam in der Wiener Landesliga 4.'],
       ['Wie gut muss ich sein?', 'Wir spielen in der Einstiegsliga des WEHV, aber es ist Liga-Eishockey. Sicheres Eislaufen ist Voraussetzung, Hockey-Grundlagen und Spielverständnis sind wichtig. Bei uns schärfst du deine Skills, Eishockey von Grund auf lernen ist bei uns nicht möglich.'],
-      ['Kann ich zuerst ein Probetraining machen?', 'Ja, das erste Training ist immer gratis. Schreib uns auf Facebook und wir sagen dir, wann und in welcher Halle trainiert wird.'],
+      ['Kann ich zuerst ein Probetraining machen?', 'Ja, das erste Training ist immer gratis. Schreib uns an office@muskrats.at oder auf Facebook und wir sagen dir, wann und in welcher Halle trainiert wird.'],
       ['Welche Ausrüstung brauche ich?', 'Deine eigene, komplette Eishockey-Ausrüstung: Schlittschuhe, Helm, Schützer, Handschuhe und Schläger. Das Teamtrikot kaufst du beim Verein.'],
       ['Was kostet es?', `Der Saisonbeitrag ${season} beträgt EUR ${fee}, inklusive Eiszeit für Training und Ligaspiele und der Anmeldung beim WEHV. Das Trikot kommt extra dazu. Das erste Training ist gratis.`],
       ['Wann und wo ist Training?', `Montagabend in der neuro.io arena (Attemsgasse 1, 1220 Wien, U1 Kagran). Uhrzeit und Halle ändern sich von Woche zu Woche, frag uns nach dem aktuellen Termin.`],
@@ -91,7 +125,7 @@ const faq = de
   : [
       ['Who can play for EHC Muskrats?', 'Anyone aged 15 or over, of any gender, who skates confidently and has played hockey before. We are an amateur ice hockey team in the Wiener Landesliga 4 in Vienna.'],
       ['How good do I need to be?', "We play in the WEHV's entry-level league, but it's still league hockey. Confident skating is a must, and basic hockey skills and a feel for the game matter. You'll sharpen your skills with us, but we can't teach you the game from scratch."],
-      ['Can I try a practice first?', "Yes, your first practice is always free. Message us on Facebook and we'll tell you when and on which rink we practice."],
+      ['Can I try a practice first?', "Yes, your first practice is always free. Email office@muskrats.at or message us on Facebook and we'll tell you when and on which rink we practice."],
       ['What equipment do I need?', 'Your own full ice hockey gear: skates, helmet, pads, gloves and a stick. The team jersey is bought from the club.'],
       ['How much does it cost?', `The ${season} season fee is EUR ${fee}, including the ice time for practice and league games and your WEHV league registration. The jersey is extra. Your first practice is free.`],
       ['When and where is practice?', "Monday evenings at the neuro.io arena (Attemsgasse 1, 1220 Vienna, U1 Kagran). Times and rinks change from week to week, so ask us for this week's time."],
@@ -125,22 +159,14 @@ const ld = [faqLd(faq.map(([q, a]) => ({ q, a })))];
         : 'EHC Muskrats is an amateur ice hockey team from Vienna in the Wiener Landesliga 4. New players aged 15 and over are welcome any time, and your first practice is free.'}
     </p>
     <div class="cta">
-      <a class="btn btn-accent btn-block" href={TEAM.facebookUrl} rel="noopener">
-        <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"
-          ><path
-            fill="currentColor"
-            d="M24 12.07C24 5.41 18.63 0 12 0S0 5.4 0 12.07C0 18.1 4.39 23.1 10.13 24v-8.44H7.08v-3.49h3.04V9.41c0-3.02 1.8-4.7 4.54-4.7 1.31 0 2.68.24 2.68.24v2.97h-1.5c-1.5 0-1.96.93-1.96 1.89v2.26h3.32l-.53 3.5h-2.8V24C19.62 23.1 24 18.1 24 12.07"
-          ></path></svg
+      <a class="btn btn-accent btn-block" href={trialMail}>
+        <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+          ><path d="M3.5 6.5h17v11h-17z" /><path d="M3.5 7l8.5 6.5L20.5 7" /></svg
         >
         {de ? 'Gratis Probetraining anfragen' : 'Request your free first practice'}
       </a>
-      {
-        email && (
-          <a class="btn btn-ghost btn-block" href={`mailto:${email}`}>
-            {email}
-          </a>
-        )
-      }
+      <a class="btn btn-ghost btn-block" href={TEAM.facebookUrl} rel="noopener">{t('join.facebook')}</a>
+      {email && <p class="small cta-mail">{email}</p>}
     </div>
     <div class="band" aria-hidden="true"></div>
   </section>
@@ -264,6 +290,11 @@ const ld = [faqLd(faq.map(([q, a]) => ({ q, a })))];
     margin: 0 auto 1.4rem;
     color: var(--muted);
     font-size: 1.05rem;
+  }
+  .cta-mail {
+    margin: 0.2rem 0 0;
+    color: var(--muted);
+    text-align: center;
   }
   .cta {
     display: grid;

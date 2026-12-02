@@ -30,6 +30,7 @@ export function teamLd(site: URL | undefined, lang: Lang, homeUrl: string): Ld {
     location: homePlace(),
     memberOf: { '@type': 'SportsOrganization', name: `${TEAM.leagueName} (Wiener Eishockeyverband, WEHV)`, url: 'https://www.wehv.at/' },
     sameAs: [TEAM.facebookUrl, TEAM.youtube.channelUrl],
+    ...(SITE.contactEmail ? { email: SITE.contactEmail } : {}),
   };
 }
 

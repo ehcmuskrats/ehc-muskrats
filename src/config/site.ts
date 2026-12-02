@@ -27,7 +27,7 @@ export const SITE = {
     en: [] as string[],
   },
   /** Leave empty to hide every email reference. When set, it is shown next to the Facebook button. */
-  contactEmail: '',
+  contactEmail: 'office@muskrats.at',
   homeRink: 'neuro.io arena',
   homeRinkAddress: 'Attemsgasse 1, 1220 Wien',
   /** Credits shown on pages with league data / videos. */
