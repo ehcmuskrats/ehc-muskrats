@@ -75,7 +75,7 @@ Check:
   WhatsApp group, and ask WEHV whether they can link the team to the site.
 - **Calendar subscribers**: the feed is now `https://muskrats.at/calendar/muskrats.ics`. Anyone who
   subscribed to the old github.io link should re-subscribe once.
-- **Email (later, optional)**: most registrars can forward `info@muskrats.at` to a personal address for
+- **Email (later, optional)**: most registrars can forward `info [at] muskrats.at` to a personal address for
   free or a few euros. If you set one up, put it in `src/config/site.ts` (`contactEmail`) and the site shows it.
 - **YouTube API key**: in Google Cloud Console, restrict the key to "YouTube Data API v3" only.
 - **Uptime alert (optional)**: a free monitor (e.g. UptimeRobot) emails you if the site is ever down. The

@@ -27,7 +27,8 @@ export const SITE = {
     en: [] as string[],
   },
   /** Leave empty to hide every email reference. When set, it is shown next to the Facebook button. */
-  contactEmail: 'office@muskrats.at',
+  // Joined at build time and shown only via <Email> (encoded), so bots scraping this public repo or the pages don't find it.
+  contactEmail: ['office', 'muskrats.at'].join('@'),
   homeRink: 'neuro.io arena',
   homeRinkAddress: 'Attemsgasse 1, 1220 Wien',
   /** Credits shown on pages with league data / videos. */

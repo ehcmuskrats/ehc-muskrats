@@ -1,0 +1,39 @@
+---
+// The club email address without putting it in the page source, so address-harvesting bots don't find it.
+// The address is stored in two encoded halves; a tiny script builds the real mailto: link in the browser.
+// Without JavaScript visitors see "office [at] muskrats.at". Pass children for a button label (e.g. the
+// Join page's trial request); without children the link shows the address itself.
+import { SITE } from '../config/site.ts';
+
+interface Props {
+  subject?: string;
+  body?: string;
+  class?: string;
+}
+const { subject, body, class: cls } = Astro.props;
+const [user, domain] = SITE.contactEmail.trim().split('@');
+const enc = (s: string) => Buffer.from(s.split('').reverse().join(''), 'utf8').toString('base64');
+const hasLabel = Astro.slots.has('default');
+---
+
+{
+  user && domain && (
+    <a class:list={['js-eml', cls]} href="#" data-u={enc(user)} data-d={enc(domain)} data-s={subject} data-b={body} data-show={hasLabel ? undefined : ''}>
+      {hasLabel ? <slot /> : `${user} [at] ${domain}`}
+    </a>
+  )
+}
+
+<script>
+  const dec = (s: string) => new TextDecoder().decode(Uint8Array.from(atob(s), (c) => c.charCodeAt(0))).split('').reverse().join('');
+  document.querySelectorAll<HTMLAnchorElement>('a.js-eml').forEach((a) => {
+    const addr = `${dec(a.dataset.u!)}@${dec(a.dataset.d!)}`;
+    const q = new URLSearchParams();
+    if (a.dataset.s) q.set('subject', a.dataset.s);
+    if (a.dataset.b) q.set('body', a.dataset.b);
+    // URLSearchParams encodes spaces as "+", which mail apps show literally; use %20 instead.
+    const qs = q.toString().replace(/\+/g, '%20');
+    a.href = `mailto:${addr}${qs ? `?${qs}` : ''}`;
+    if (a.dataset.show !== undefined) a.textContent = addr;
+  });
+</script>

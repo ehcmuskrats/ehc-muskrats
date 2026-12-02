@@ -4,6 +4,7 @@ import Base from '../../layouts/Base.astro';
 import { type Lang, langPaths, href } from '../../i18n/index.ts';
 import { TEAM } from '../../config/team.ts';
 import { SITE } from '../../config/site.ts';
+import Email from '../../components/Email.astro';
 
 export const getStaticPaths = langPaths;
 const lang = Astro.params.lang as Lang;
@@ -33,7 +34,7 @@ const updated = '20.11.2026';
             Verantwortlich für diese Website ist der {SITE.impressum.name} (ZVR {SITE.impressum.zvr}, Sitz {SITE.impressum.city}), siehe <a href={href(lang, 'imprint/')}>Impressum</a>. Kontakt am einfachsten über
             unsere <a href={TEAM.facebookUrl} rel="noopener">Facebook-Seite</a>{SITE.contactEmail && (
               <>
-                {' '}oder per E-Mail an <a href={`mailto:${SITE.contactEmail}`}>{SITE.contactEmail}</a>
+                {' '}oder per E-Mail an <Email />
               </>
             )}.
           </p>
@@ -99,7 +100,7 @@ const updated = '20.11.2026';
             The club {SITE.impressum.name} (ZVR {SITE.impressum.zvr}, registered in {SITE.impressum.city}) is responsible for this website, see the <a href={href(lang, 'imprint/')}>imprint</a>. The easiest way to reach us is our{' '}
             <a href={TEAM.facebookUrl} rel="noopener">Facebook page</a>{SITE.contactEmail && (
               <>
-                {' '}or email <a href={`mailto:${SITE.contactEmail}`}>{SITE.contactEmail}</a>
+                {' '}or email <Email />
               </>
             )}.
           </p>

@@ -6,6 +6,7 @@ import { type Lang, langPaths, useT, url, href } from '../../i18n/index.ts';
 import { SITE } from '../../config/site.ts';
 import { TEAM } from '../../config/team.ts';
 import { faqLd } from '../../lib/seo.ts';
+import Email from '../../components/Email.astro';
 import { derived, currentSeasonId } from '../../lib/data.ts';
 
 export const getStaticPaths = langPaths;
@@ -44,9 +45,6 @@ const trialBody = (
         'Thanks!',
       ]
 ).join('\n');
-const trialMail = email
-  ? `mailto:${email}?subject=${encodeURIComponent(trialSubject)}&body=${encodeURIComponent(trialBody)}`
-  : TEAM.facebookUrl;
 const fee = SITE.membership.feeEur.toLocaleString(de ? 'de-AT' : 'en-CA');
 const season = SITE.membership.season;
 const rink = `${SITE.homeRink}, ${SITE.homeRinkAddress}`;
@@ -59,17 +57,17 @@ const nations = new Set(
 // At a glance: short, scannable.
 const glance = de
   ? [
-      ['Ab 15 Jahren', 'Jugendliche ab 15 und Erwachsene'],
-      ['Alle Geschlechter', 'Jede und jeder ist willkommen'],
-      ['Sicher eislaufen', 'Eislaufen ist Voraussetzung'],
+      ['Ab 15 Jahren', 'Jugendliche und Erwachsene, alle Geschlechter'],
+      ['Ohne Bodycheck', 'Die Liga ist Non-Contact'],
+      ['Eislaufen können', 'Auch Einsteiger willkommen'],
       ['Eigene Ausrüstung', 'Komplette Eishockey-Ausrüstung'],
       ['Erstes Training gratis', 'Erst ausprobieren, dann entscheiden'],
       ['Internationales Team', `Spieler aus ${nations} Ländern, Deutsch & Englisch`],
     ]
   : [
-      ['15 and over', 'Teens from 15 and adults'],
-      ['Any gender', 'Everyone is welcome'],
-      ['Confident skater', 'Skating is a must'],
+      ['15 and over', 'Teens and adults, any gender'],
+      ['Non-contact', 'No body checking in this league'],
+      ['Able to skate', 'Beginners welcome'],
       ['Own equipment', 'Full ice hockey gear'],
       ['First practice free', 'Try it first, then decide'],
       ['International team', `Players from ${nations} countries, German & English`],
@@ -79,8 +77,8 @@ const facts = [
   [
     t('join.level'),
     de
-      ? 'Wir spielen in der Wiener Landesliga 4, der Einstiegsliga des WEHV. Trotzdem ist es Liga-Eishockey: Sicheres Eislaufen ist Voraussetzung, Hockey-Grundlagen und Spielverständnis sind wichtig. Bei uns schärfst du deine Skills, aber Eishockey von Grund auf lernst du bei uns nicht.'
-      : "We play in the Wiener Landesliga 4, the WEHV's entry-level league. It's still league hockey: confident skating is a must, and basic hockey skills and a feel for the game matter. You'll sharpen your skills with us, but we can't teach you the game from scratch.",
+      ? 'Wir spielen in der Wiener Landesliga 4, der Einstiegsliga des WEHV. Gespielt wird Non-Contact, also ohne Bodychecks. Auch Einsteigerinnen und Einsteiger sind willkommen: Eislaufen musst du können, Hockey-Erfahrung ist ein Plus. Bei uns lernst du dazu und verbesserst deine Skills im Training mit dem Team.'
+      : "We play in the Wiener Landesliga 4, the WEHV's entry-level league. It's non-contact, so there's no body checking. Beginners are welcome too: you need to be able to skate, and hockey experience is a plus. You'll learn and sharpen your skills in practice with the team.",
   ],
   [t('join.rink'), rink],
   [t('join.practice'), t('join.practiceText')],
@@ -94,13 +92,13 @@ const facts = [
 
 const steps = de
   ? [
-      ['Schreib uns', 'Eine kurze E-Mail an office@muskrats.at oder eine Nachricht auf Facebook genügt: wer du bist und wie lange du schon Eishockey spielst.'],
+      ['Schreib uns', 'Eine kurze E-Mail (Button oben) oder eine Nachricht auf Facebook genügt: wer du bist und wie lange du schon eisläufst oder Eishockey spielst.'],
       ['Training ausmachen', 'Wir schicken dir Uhrzeit und Halle. Trainiert wird montagabends in der neuro.io arena.'],
       ['Lern die Muskrats kennen', 'Dein erstes Training ist gratis: mitspielen und das Team kennenlernen.'],
       ['Werde ein Muskrat', 'Wenn es für beide Seiten passt: Saisonbeitrag zahlen, Trikot holen, die WEHV-Anmeldung erledigt der Verein.'],
     ]
   : [
-      ['Message us', 'A short email to office@muskrats.at or a message on Facebook is enough: who you are and how long you have been playing hockey.'],
+      ['Message us', 'A short email (button above) or a message on Facebook is enough: who you are and how long you have been skating or playing hockey.'],
       ['Set up a practice', 'We send you the time and the rink. Practice is on Monday evenings at the neuro.io arena.'],
       ['Meet the Muskrats', 'Your first practice is free: skate with us and get to know the team.'],
       ['Become a Muskrat', "If it's a good fit for both sides: pay the season fee, get your jersey, and the club handles your WEHV registration."],
@@ -109,9 +107,10 @@ const steps = de
 // FAQ: plain answers (also used for the FAQPage structured data).
 const faq = de
   ? [
-      ['Wer kann bei den EHC Muskrats mitspielen?', 'Alle ab 15 Jahren, egal welches Geschlecht, die sicher eislaufen können und schon Eishockey gespielt haben. Wir sind ein Amateur-Eishockeyteam in der Wiener Landesliga 4.'],
-      ['Wie gut muss ich sein?', 'Wir spielen in der Einstiegsliga des WEHV, aber es ist Liga-Eishockey. Sicheres Eislaufen ist Voraussetzung, Hockey-Grundlagen und Spielverständnis sind wichtig. Bei uns schärfst du deine Skills, Eishockey von Grund auf lernen ist bei uns nicht möglich.'],
-      ['Kann ich zuerst ein Probetraining machen?', 'Ja, das erste Training ist immer gratis. Schreib uns an office@muskrats.at oder auf Facebook und wir sagen dir, wann und in welcher Halle trainiert wird.'],
+      ['Wer kann bei den EHC Muskrats mitspielen?', 'Alle ab 15 Jahren, egal welches Geschlecht, die eislaufen können. Auch Einsteigerinnen und Einsteiger sind willkommen. Wir sind ein Amateur-Eishockeyteam in der Wiener Landesliga 4.'],
+      ['Wie gut muss ich sein?', 'Eislaufen musst du können, das ist die einzige Voraussetzung. Hockey-Erfahrung ist ein Plus, aber kein Muss: Wir spielen in der Einstiegsliga des WEHV, und im Training lernst du dazu und verbesserst deine Skills.'],
+      ['Wird mit Bodycheck gespielt?', 'Nein. Die Wiener Landesliga 4 ist eine Non-Contact-Liga: Bodychecks sind nicht erlaubt, anders als im klassischen Eishockey.'],
+      ['Kann ich zuerst ein Probetraining machen?', 'Ja, das erste Training ist immer gratis. Schreib uns eine E-Mail oder auf Facebook und wir sagen dir, wann und in welcher Halle trainiert wird.'],
       ['Welche Ausrüstung brauche ich?', 'Deine eigene, komplette Eishockey-Ausrüstung: Schlittschuhe, Helm, Schützer, Handschuhe und Schläger. Das Teamtrikot kaufst du beim Verein.'],
       ['Was kostet es?', `Der Saisonbeitrag ${season} beträgt EUR ${fee}, inklusive Eiszeit für Training und Ligaspiele und der Anmeldung beim WEHV. Das Trikot kommt extra dazu. Das erste Training ist gratis.`],
       ['Wann und wo ist Training?', `Montagabend in der neuro.io arena (Attemsgasse 1, 1220 Wien, U1 Kagran). Uhrzeit und Halle ändern sich von Woche zu Woche, frag uns nach dem aktuellen Termin.`],
@@ -123,9 +122,10 @@ const faq = de
       ['Kann ich auch einfach zuschauen?', 'Ja, Zuschauer sind bei jedem Spiel willkommen und der Eintritt ist frei.'],
     ]
   : [
-      ['Who can play for EHC Muskrats?', 'Anyone aged 15 or over, of any gender, who skates confidently and has played hockey before. We are an amateur ice hockey team in the Wiener Landesliga 4 in Vienna.'],
-      ['How good do I need to be?', "We play in the WEHV's entry-level league, but it's still league hockey. Confident skating is a must, and basic hockey skills and a feel for the game matter. You'll sharpen your skills with us, but we can't teach you the game from scratch."],
-      ['Can I try a practice first?', "Yes, your first practice is always free. Email office@muskrats.at or message us on Facebook and we'll tell you when and on which rink we practice."],
+      ['Who can play for EHC Muskrats?', 'Anyone aged 15 or over, of any gender, who can skate. Beginners are welcome too. We are an amateur ice hockey team in the Wiener Landesliga 4 in Vienna.'],
+      ['How good do I need to be?', "Being able to skate is the only requirement. Hockey experience is a plus but not a must: we play in the WEHV's entry-level league, and you'll learn and sharpen your skills in practice."],
+      ['Is there body checking?', 'No. The Wiener Landesliga 4 is a non-contact league: body checking is not allowed, unlike in regular ice hockey.'],
+      ['Can I try a practice first?', "Yes, your first practice is always free. Send us an email or a message on Facebook and we'll tell you when and on which rink we practice."],
       ['What equipment do I need?', 'Your own full ice hockey gear: skates, helmet, pads, gloves and a stick. The team jersey is bought from the club.'],
       ['How much does it cost?', `The ${season} season fee is EUR ${fee}, including the ice time for practice and league games and your WEHV league registration. The jersey is extra. Your first practice is free.`],
       ['When and where is practice?', "Monday evenings at the neuro.io arena (Attemsgasse 1, 1220 Vienna, U1 Kagran). Times and rinks change from week to week, so ask us for this week's time."],
@@ -143,8 +143,8 @@ const ld = [faqLd(faq.map(([q, a]) => ({ q, a })))];
   lang={lang}
   title={de ? 'Mitspielen: Eishockey spielen in Wien' : 'Join us: play ice hockey in Vienna'}
   description={de
-    ? 'Eishockey spielen in Wien: Die EHC Muskrats (Wiener Landesliga 4) suchen Spielerinnen und Spieler ab 15, alle Geschlechter. Erstes Training gratis, Training montags in der neuro.io arena.'
-    : 'Play ice hockey in Vienna: EHC Muskrats (Wiener Landesliga 4) welcome new players aged 15+, any gender. First practice free, Monday evenings at the neuro.io arena.'}
+    ? 'Eishockey spielen in Wien: Die EHC Muskrats (Wiener Landesliga 4) suchen Spielerinnen und Spieler ab 15, alle Geschlechter, auch Einsteiger. Non-Contact, erstes Training gratis, montags in der neuro.io arena.'
+    : 'Play ice hockey in Vienna: EHC Muskrats (Wiener Landesliga 4) welcome new players aged 15+, any gender, beginners too. Non-contact, first practice free, Monday evenings at the neuro.io arena.'}
   path="join/"
   active="nav.join"
   jsonLd={ld}
@@ -159,14 +159,18 @@ const ld = [faqLd(faq.map(([q, a]) => ({ q, a })))];
         : 'EHC Muskrats is an amateur ice hockey team from Vienna in the Wiener Landesliga 4. New players aged 15 and over are welcome any time, and your first practice is free.'}
     </p>
     <div class="cta">
-      <a class="btn btn-accent btn-block" href={trialMail}>
+      <Email class="btn btn-accent btn-block" subject={trialSubject} body={trialBody}>
         <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
           ><path d="M3.5 6.5h17v11h-17z" /><path d="M3.5 7l8.5 6.5L20.5 7" /></svg
         >
         {de ? 'Gratis Probetraining anfragen' : 'Request your free first practice'}
-      </a>
+      </Email>
       <a class="btn btn-ghost btn-block" href={TEAM.facebookUrl} rel="noopener">{t('join.facebook')}</a>
-      {email && <p class="small cta-mail">{email}</p>}
+      {email && (
+        <p class="small cta-mail">
+          <Email />
+        </p>
+      )}
     </div>
     <div class="band" aria-hidden="true"></div>
   </section>
@@ -252,7 +256,7 @@ const ld = [faqLd(faq.map(([q, a]) => ({ q, a })))];
     {
       email && (
         <p class="mail">
-          {t('join.email')}: <a href={`mailto:${email}`}>{email}</a>
+          {t('join.email')}: <Email />
         </p>
       )
     }

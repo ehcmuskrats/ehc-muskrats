@@ -4,6 +4,7 @@ import Base from '../../layouts/Base.astro';
 import { type Lang, langPaths, href } from '../../i18n/index.ts';
 import { TEAM } from '../../config/team.ts';
 import { SITE } from '../../config/site.ts';
+import Email from '../../components/Email.astro';
 
 export const getStaticPaths = langPaths;
 const lang = Astro.params.lang as Lang;
@@ -42,7 +43,7 @@ const imp = SITE.impressum;
           {SITE.contactEmail && (
             <>
               <br />
-              <a href={`mailto:${SITE.contactEmail}`}>{SITE.contactEmail}</a>
+              <Email />
             </>
           )}
         </dd>
