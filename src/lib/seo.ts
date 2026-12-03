@@ -53,12 +53,23 @@ const teamNode = (t: TeamRef, site: URL | undefined, homeUrl: string): Ld =>
 export function gameLd(g: GameSummary, site: URL | undefined, pageUrl: string, homeUrl: string, lang: Lang): Ld {
   const v = venueFor(g.venue);
   const start = g.timestamp != null ? new Date(g.timestamp).toISOString() : g.date ?? undefined;
+  // Our games end about 85-90 minutes after the listed start (median of our game reports).
+  const end = g.timestamp != null ? new Date(g.timestamp + 90 * 60_000).toISOString() : g.date ?? undefined;
+  const teams = [teamNode(g.home, site, homeUrl), teamNode(g.away, site, homeUrl)];
   return {
     '@type': 'SportsEvent',
     name: `${teamName(g.home)} – ${teamName(g.away)}`,
     sport: lang === 'de' ? 'Eishockey' : 'Ice hockey',
     url: abs(site, pageUrl),
     startDate: start,
+    endDate: end,
+    description:
+      lang === 'de'
+        ? `${TEAM.leagueName}: ${teamName(g.home)} gegen ${teamName(g.away)}. Eintritt frei.`
+        : `${TEAM.leagueName}: ${teamName(g.home)} vs ${teamName(g.away)}. Free entry.`,
+    image: abs(site, url('og-image.png')),
+    offers: { '@type': 'Offer', price: 0, priceCurrency: 'EUR', availability: 'https://schema.org/InStock', url: abs(site, pageUrl) },
+    performer: teams,
     eventStatus: 'https://schema.org/EventScheduled',
     eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode',
     isAccessibleForFree: true,
@@ -69,7 +80,7 @@ export function gameLd(g: GameSummary, site: URL | undefined, pageUrl: string, h
         : undefined,
     homeTeam: teamNode(g.home, site, homeUrl),
     awayTeam: teamNode(g.away, site, homeUrl),
-    competitor: [teamNode(g.home, site, homeUrl), teamNode(g.away, site, homeUrl)],
+    competitor: teams,
     organizer: { '@type': 'SportsOrganization', name: 'Wiener Eishockeyverband (WEHV)', url: 'https://www.wehv.at/' },
   };
 }
