@@ -11,7 +11,7 @@
   ],
   "muskratsPlays": true,
   "frozen": false,
-  "lastSynced": "2026-12-02T23:06:44.404Z"
+  "lastSynced": "2026-12-04T01:29:07.468Z"
  },
  "games": [
   {
@@ -784,25 +784,25 @@
     "name": "EC Carinthian Seahawks",
     "logo": "logos/35332.png"
    },
-   "homeScore": null,
-   "awayScore": null,
+   "homeScore": 3,
+   "awayScore": 5,
    "periods": [
     [
      0,
-     0
+     1
     ],
     [
-     0,
-     0
+     2,
+     2
     ],
     [
-     0,
-     0
+     1,
+     2
     ]
    ],
    "overtime": false,
    "shootout": false,
-   "status": "scheduled",
+   "status": "final",
    "playoff": null,
    "hasReport": false
   },
@@ -1704,6 +1704,25 @@
     {
      "rank": 6,
      "team": {
+      "id": 35332,
+      "short": "CSH",
+      "name": "EC Carinthian Seahawks",
+      "logo": "logos/35332.png"
+     },
+     "gp": 4,
+     "w": 2,
+     "l": 2,
+     "otw": 0,
+     "otl": 0,
+     "ties": 0,
+     "gf": 15,
+     "ga": 20,
+     "gd": -5,
+     "pts": 4
+    },
+    {
+     "rank": 7,
+     "team": {
       "id": 35338,
       "short": "WSC2",
       "name": "Wiener Sport-Club 2",
@@ -1718,25 +1737,6 @@
      "gf": 9,
      "ga": 12,
      "gd": -3,
-     "pts": 2
-    },
-    {
-     "rank": 7,
-     "team": {
-      "id": 35332,
-      "short": "CSH",
-      "name": "EC Carinthian Seahawks",
-      "logo": "logos/35332.png"
-     },
-     "gp": 3,
-     "w": 1,
-     "l": 2,
-     "otw": 0,
-     "otl": 0,
-     "ties": 0,
-     "gf": 10,
-     "ga": 17,
-     "gd": -7,
      "pts": 2
     },
     {
@@ -1766,15 +1766,15 @@
       "name": "EHC Donaufeld Dragons",
       "logo": "logos/65662.png"
      },
-     "gp": 3,
+     "gp": 4,
      "w": 0,
-     "l": 3,
+     "l": 4,
      "otw": 0,
      "otl": 0,
      "ties": 0,
-     "gf": 7,
-     "ga": 17,
-     "gd": -10,
+     "gf": 10,
+     "ga": 22,
+     "gd": -12,
      "pts": 0
     }
    ]
@@ -2047,7 +2047,7 @@
      },
      "teamId": 35332,
      "position": "F",
-     "gp": 3,
+     "gp": 4,
      "g": 4,
      "a": 1,
      "p": 5,
@@ -2159,6 +2159,69 @@
      "pim": 3,
      "ppg": 0,
      "shg": 0,
+     "gwg": 0,
+     "plusMinus": 0,
+     "sog": 0,
+     "nation": "AUT"
+    },
+    {
+     "player": {
+      "id": 94375,
+      "first": "Peter",
+      "last": "Nagelstrasser",
+      "number": 26
+     },
+     "teamId": 35332,
+     "position": "F",
+     "gp": 2,
+     "g": 2,
+     "a": 2,
+     "p": 4,
+     "pim": 0,
+     "ppg": 0,
+     "shg": 0,
+     "gwg": 0,
+     "plusMinus": 0,
+     "sog": 0,
+     "nation": "AUT"
+    },
+    {
+     "player": {
+      "id": 7211,
+      "first": "Klaus",
+      "last": "Debriacher",
+      "number": 7
+     },
+     "teamId": 35332,
+     "position": "F",
+     "gp": 4,
+     "g": 2,
+     "a": 2,
+     "p": 4,
+     "pim": 6,
+     "ppg": 0,
+     "shg": 0,
+     "gwg": 1,
+     "plusMinus": 0,
+     "sog": 0,
+     "nation": "AUT"
+    },
+    {
+     "player": {
+      "id": 7198,
+      "first": "Christian",
+      "last": "Thon",
+      "number": 16
+     },
+     "teamId": 35332,
+     "position": "F",
+     "gp": 4,
+     "g": 2,
+     "a": 2,
+     "p": 4,
+     "pim": 3,
+     "ppg": 0,
+     "shg": 1,
      "gwg": 0,
      "plusMinus": 0,
      "sog": 0,
@@ -2397,10 +2460,10 @@
     },
     {
      "player": {
-      "id": 7198,
-      "first": "Christian",
-      "last": "Thon",
-      "number": 16
+      "id": 163193,
+      "first": "Moritz",
+      "last": "Satran",
+      "number": 31
      },
      "teamId": 35332,
      "position": "F",
@@ -2408,9 +2471,9 @@
      "g": 2,
      "a": 1,
      "p": 3,
-     "pim": 3,
+     "pim": 0,
      "ppg": 0,
-     "shg": 1,
+     "shg": 0,
      "gwg": 0,
      "plusMinus": 0,
      "sog": 0,
@@ -2460,16 +2523,16 @@
     },
     {
      "player": {
-      "id": 94404,
-      "first": "Manuel",
-      "last": "Bergmann",
-      "number": 90
+      "id": 50981,
+      "first": "Christian",
+      "last": "Parushev",
+      "number": 0
      },
-     "teamId": 35338,
-     "position": "F",
-     "gp": 2,
-     "g": 1,
-     "a": 2,
+     "teamId": 65662,
+     "position": "D",
+     "gp": 3,
+     "g": 2,
+     "a": 1,
      "p": 3,
      "pim": 0,
      "ppg": 0,
@@ -2481,14 +2544,14 @@
     },
     {
      "player": {
-      "id": 94375,
-      "first": "Peter",
-      "last": "Nagelstrasser",
-      "number": 26
+      "id": 94404,
+      "first": "Manuel",
+      "last": "Bergmann",
+      "number": 90
      },
-     "teamId": 35332,
+     "teamId": 35338,
      "position": "F",
-     "gp": 1,
+     "gp": 2,
      "g": 1,
      "a": 2,
      "p": 3,
@@ -2544,6 +2607,27 @@
     },
     {
      "player": {
+      "id": 7200,
+      "first": "Gerhard",
+      "last": "Wastl",
+      "number": 0
+     },
+     "teamId": 35332,
+     "position": "F",
+     "gp": 3,
+     "g": 0,
+     "a": 3,
+     "p": 3,
+     "pim": 0,
+     "ppg": 0,
+     "shg": 0,
+     "gwg": 0,
+     "plusMinus": 0,
+     "sog": 0,
+     "nation": "AUT"
+    },
+    {
+     "player": {
       "id": 111173,
       "first": "Stefan",
       "last": "Oblin",
@@ -2556,6 +2640,27 @@
      "a": 3,
      "p": 3,
      "pim": 9,
+     "ppg": 0,
+     "shg": 0,
+     "gwg": 0,
+     "plusMinus": 0,
+     "sog": 0,
+     "nation": "AUT"
+    },
+    {
+     "player": {
+      "id": 94411,
+      "first": "Daniel",
+      "last": "Neulinger",
+      "number": 13
+     },
+     "teamId": 35338,
+     "position": "F",
+     "gp": 3,
+     "g": 0,
+     "a": 3,
+     "p": 3,
+     "pim": 0,
      "ppg": 0,
      "shg": 0,
      "gwg": 0,
@@ -2586,24 +2691,24 @@
     },
     {
      "player": {
-      "id": 94411,
-      "first": "Daniel",
-      "last": "Neulinger",
-      "number": 13
+      "id": 149001,
+      "first": "Stefan",
+      "last": "Casanova Stua",
+      "number": 0
      },
-     "teamId": 35338,
-     "position": "F",
-     "gp": 3,
-     "g": 0,
-     "a": 3,
-     "p": 3,
+     "teamId": 65662,
+     "position": "D",
+     "gp": 1,
+     "g": 2,
+     "a": 0,
+     "p": 2,
      "pim": 0,
      "ppg": 0,
      "shg": 0,
      "gwg": 0,
      "plusMinus": 0,
      "sog": 0,
-     "nation": "AUT"
+     "nation": "ITA"
     },
     {
      "player": {
@@ -2670,6 +2775,27 @@
     },
     {
      "player": {
+      "id": 165656,
+      "first": "Lukas",
+      "last": "Weninger",
+      "number": 0
+     },
+     "teamId": 41233,
+     "position": "D",
+     "gp": 2,
+     "g": 2,
+     "a": 0,
+     "p": 2,
+     "pim": 3,
+     "ppg": 1,
+     "shg": 1,
+     "gwg": 0,
+     "plusMinus": 0,
+     "sog": 0,
+     "nation": "AUT"
+    },
+    {
+     "player": {
       "id": 94839,
       "first": "Uros",
       "last": "Milanovic",
@@ -2691,20 +2817,41 @@
     },
     {
      "player": {
-      "id": 165656,
-      "first": "Lukas",
-      "last": "Weninger",
-      "number": 0
+      "id": 10636,
+      "first": "Hunor",
+      "last": "Egyed",
+      "number": 10
      },
-     "teamId": 41233,
-     "position": "D",
-     "gp": 2,
-     "g": 2,
-     "a": 0,
+     "teamId": 35333,
+     "position": "F",
+     "gp": 3,
+     "g": 1,
+     "a": 1,
      "p": 2,
-     "pim": 3,
-     "ppg": 1,
-     "shg": 1,
+     "pim": 0,
+     "ppg": 0,
+     "shg": 0,
+     "gwg": 0,
+     "plusMinus": 0,
+     "sog": 0,
+     "nation": "AUT"
+    },
+    {
+     "player": {
+      "id": 127434,
+      "first": "Paul",
+      "last": "Hoffmann",
+      "number": 24
+     },
+     "teamId": 35333,
+     "position": "F",
+     "gp": 5,
+     "g": 1,
+     "a": 1,
+     "p": 2,
+     "pim": 9,
+     "ppg": 0,
+     "shg": 0,
      "gwg": 0,
      "plusMinus": 0,
      "sog": 0,
@@ -2775,39 +2922,18 @@
     },
     {
      "player": {
-      "id": 10636,
-      "first": "Hunor",
-      "last": "Egyed",
-      "number": 10
+      "id": 147855,
+      "first": "Michael",
+      "last": "Lang",
+      "number": 44
      },
-     "teamId": 35333,
+     "teamId": 35332,
      "position": "F",
-     "gp": 3,
+     "gp": 4,
      "g": 1,
      "a": 1,
      "p": 2,
-     "pim": 0,
-     "ppg": 0,
-     "shg": 0,
-     "gwg": 0,
-     "plusMinus": 0,
-     "sog": 0,
-     "nation": "AUT"
-    },
-    {
-     "player": {
-      "id": 127434,
-      "first": "Paul",
-      "last": "Hoffmann",
-      "number": 24
-     },
-     "teamId": 35333,
-     "position": "F",
-     "gp": 5,
-     "g": 1,
-     "a": 1,
-     "p": 2,
-     "pim": 9,
+     "pim": 6,
      "ppg": 0,
      "shg": 0,
      "gwg": 0,
@@ -2922,48 +3048,6 @@
     },
     {
      "player": {
-      "id": 50981,
-      "first": "Christian",
-      "last": "Parushev",
-      "number": 0
-     },
-     "teamId": 65662,
-     "position": "D",
-     "gp": 2,
-     "g": 1,
-     "a": 1,
-     "p": 2,
-     "pim": 0,
-     "ppg": 0,
-     "shg": 0,
-     "gwg": 0,
-     "plusMinus": 0,
-     "sog": 0,
-     "nation": "AUT"
-    },
-    {
-     "player": {
-      "id": 94410,
-      "first": "Laurenz",
-      "last": "Mettenheimer",
-      "number": 20
-     },
-     "teamId": 35338,
-     "position": "F",
-     "gp": 3,
-     "g": 0,
-     "a": 2,
-     "p": 2,
-     "pim": 3,
-     "ppg": 0,
-     "shg": 0,
-     "gwg": 0,
-     "plusMinus": 0,
-     "sog": 0,
-     "nation": "AUT"
-    },
-    {
-     "player": {
       "id": 94623,
       "first": "Georg",
       "last": "Tschannett",
@@ -3027,14 +3111,14 @@
     },
     {
      "player": {
-      "id": 7200,
-      "first": "Gerhard",
-      "last": "Wastl",
-      "number": 0
+      "id": 7227,
+      "first": "Herwig",
+      "last": "Debriacher",
+      "number": 13
      },
      "teamId": 35332,
-     "position": "F",
-     "gp": 2,
+     "position": "D",
+     "gp": 3,
      "g": 0,
      "a": 2,
      "p": 2,
@@ -3048,18 +3132,18 @@
     },
     {
      "player": {
-      "id": 7211,
-      "first": "Klaus",
-      "last": "Debriacher",
-      "number": 7
+      "id": 94410,
+      "first": "Laurenz",
+      "last": "Mettenheimer",
+      "number": 20
      },
-     "teamId": 35332,
+     "teamId": 35338,
      "position": "F",
      "gp": 3,
      "g": 0,
      "a": 2,
      "p": 2,
-     "pim": 6,
+     "pim": 3,
      "ppg": 0,
      "shg": 0,
      "gwg": 0,
@@ -3069,14 +3153,56 @@
     },
     {
      "player": {
-      "id": 113311,
-      "first": "Benet",
-      "last": "Friesacher",
+      "id": 165193,
+      "first": "Thomas",
+      "last": "Ukowitz",
       "number": 0
      },
      "teamId": 65662,
-     "position": "D",
+     "position": "F",
      "gp": 1,
+     "g": 0,
+     "a": 2,
+     "p": 2,
+     "pim": 0,
+     "ppg": 0,
+     "shg": 0,
+     "gwg": 0,
+     "plusMinus": 0,
+     "sog": 0,
+     "nation": "AUT"
+    },
+    {
+     "player": {
+      "id": 94407,
+      "first": "Georg",
+      "last": "Marschick",
+      "number": 70
+     },
+     "teamId": 35338,
+     "position": "F",
+     "gp": 3,
+     "g": 1,
+     "a": 0,
+     "p": 1,
+     "pim": 6,
+     "ppg": 1,
+     "shg": 0,
+     "gwg": 0,
+     "plusMinus": 0,
+     "sog": 0,
+     "nation": "AUT"
+    },
+    {
+     "player": {
+      "id": 165324,
+      "first": "Michael",
+      "last": "Pötscher",
+      "number": 0
+     },
+     "teamId": 65662,
+     "position": "F",
+     "gp": 3,
      "g": 1,
      "a": 0,
      "p": 1,
@@ -3090,12 +3216,54 @@
     },
     {
      "player": {
-      "id": 163193,
-      "first": "Moritz",
-      "last": "Satran",
-      "number": 31
+      "id": 17706,
+      "first": "Markus",
+      "last": "Baumgartner",
+      "number": 0
      },
-     "teamId": 35332,
+     "teamId": 65662,
+     "position": "F",
+     "gp": 2,
+     "g": 1,
+     "a": 0,
+     "p": 1,
+     "pim": 0,
+     "ppg": 1,
+     "shg": 0,
+     "gwg": 0,
+     "plusMinus": 0,
+     "sog": 0,
+     "nation": "AUT"
+    },
+    {
+     "player": {
+      "id": 18157,
+      "first": "Tobias",
+      "last": "Kratzer",
+      "number": 37
+     },
+     "teamId": 35333,
+     "position": "F",
+     "gp": 2,
+     "g": 1,
+     "a": 0,
+     "p": 1,
+     "pim": 0,
+     "ppg": 0,
+     "shg": 0,
+     "gwg": 0,
+     "plusMinus": 0,
+     "sog": 0,
+     "nation": "AUT"
+    },
+    {
+     "player": {
+      "id": 67430,
+      "first": "Lisa",
+      "last": "Sacherer",
+      "number": 2
+     },
+     "teamId": 35319,
      "position": "F",
      "gp": 2,
      "g": 1,
@@ -3132,6 +3300,27 @@
     },
     {
      "player": {
+      "id": 113311,
+      "first": "Benet",
+      "last": "Friesacher",
+      "number": 0
+     },
+     "teamId": 65662,
+     "position": "D",
+     "gp": 1,
+     "g": 1,
+     "a": 0,
+     "p": 1,
+     "pim": 0,
+     "ppg": 0,
+     "shg": 0,
+     "gwg": 0,
+     "plusMinus": 0,
+     "sog": 0,
+     "nation": "AUT"
+    },
+    {
+     "player": {
       "id": 17708,
       "first": "Christian",
       "last": "Gigler",
@@ -3139,7 +3328,7 @@
      },
      "teamId": 35332,
      "position": "F",
-     "gp": 3,
+     "gp": 4,
      "g": 1,
      "a": 0,
      "p": 1,
@@ -3447,216 +3636,6 @@
     },
     {
      "player": {
-      "id": 94407,
-      "first": "Georg",
-      "last": "Marschick",
-      "number": 70
-     },
-     "teamId": 35338,
-     "position": "F",
-     "gp": 3,
-     "g": 1,
-     "a": 0,
-     "p": 1,
-     "pim": 6,
-     "ppg": 1,
-     "shg": 0,
-     "gwg": 0,
-     "plusMinus": 0,
-     "sog": 0,
-     "nation": "AUT"
-    },
-    {
-     "player": {
-      "id": 18157,
-      "first": "Tobias",
-      "last": "Kratzer",
-      "number": 37
-     },
-     "teamId": 35333,
-     "position": "F",
-     "gp": 2,
-     "g": 1,
-     "a": 0,
-     "p": 1,
-     "pim": 0,
-     "ppg": 0,
-     "shg": 0,
-     "gwg": 0,
-     "plusMinus": 0,
-     "sog": 0,
-     "nation": "AUT"
-    },
-    {
-     "player": {
-      "id": 165324,
-      "first": "Michael",
-      "last": "Pötscher",
-      "number": 0
-     },
-     "teamId": 65662,
-     "position": "F",
-     "gp": 2,
-     "g": 1,
-     "a": 0,
-     "p": 1,
-     "pim": 0,
-     "ppg": 0,
-     "shg": 0,
-     "gwg": 0,
-     "plusMinus": 0,
-     "sog": 0,
-     "nation": "AUT"
-    },
-    {
-     "player": {
-      "id": 17706,
-      "first": "Markus",
-      "last": "Baumgartner",
-      "number": 0
-     },
-     "teamId": 65662,
-     "position": "F",
-     "gp": 1,
-     "g": 1,
-     "a": 0,
-     "p": 1,
-     "pim": 0,
-     "ppg": 1,
-     "shg": 0,
-     "gwg": 0,
-     "plusMinus": 0,
-     "sog": 0,
-     "nation": "AUT"
-    },
-    {
-     "player": {
-      "id": 67430,
-      "first": "Lisa",
-      "last": "Sacherer",
-      "number": 2
-     },
-     "teamId": 35319,
-     "position": "F",
-     "gp": 2,
-     "g": 1,
-     "a": 0,
-     "p": 1,
-     "pim": 0,
-     "ppg": 0,
-     "shg": 0,
-     "gwg": 0,
-     "plusMinus": 0,
-     "sog": 0,
-     "nation": "AUT"
-    },
-    {
-     "player": {
-      "id": 94402,
-      "first": "Philipp",
-      "last": "Suppan",
-      "number": 10
-     },
-     "teamId": 35319,
-     "position": "F",
-     "gp": 1,
-     "g": 0,
-     "a": 1,
-     "p": 1,
-     "pim": 0,
-     "ppg": 0,
-     "shg": 0,
-     "gwg": 0,
-     "plusMinus": 0,
-     "sog": 0,
-     "nation": "AUT"
-    },
-    {
-     "player": {
-      "id": 94588,
-      "first": "Benedikt",
-      "last": "Tutzer",
-      "number": 53
-     },
-     "teamId": 35338,
-     "position": "F",
-     "gp": 2,
-     "g": 0,
-     "a": 1,
-     "p": 1,
-     "pim": 0,
-     "ppg": 0,
-     "shg": 0,
-     "gwg": 0,
-     "plusMinus": 0,
-     "sog": 0,
-     "nation": "ITA"
-    },
-    {
-     "player": {
-      "id": 72189,
-      "first": "Laurin",
-      "last": "Markes",
-      "number": 0
-     },
-     "teamId": 65662,
-     "position": "F",
-     "gp": 2,
-     "g": 0,
-     "a": 1,
-     "p": 1,
-     "pim": 0,
-     "ppg": 0,
-     "shg": 0,
-     "gwg": 0,
-     "plusMinus": 0,
-     "sog": 0,
-     "nation": "AUT"
-    },
-    {
-     "player": {
-      "id": 164609,
-      "first": "Otto",
-      "last": "Schoppik",
-      "number": 0
-     },
-     "teamId": 65662,
-     "position": "D",
-     "gp": 2,
-     "g": 0,
-     "a": 1,
-     "p": 1,
-     "pim": 0,
-     "ppg": 0,
-     "shg": 0,
-     "gwg": 0,
-     "plusMinus": 0,
-     "sog": 0,
-     "nation": "AUT"
-    },
-    {
-     "player": {
-      "id": 50978,
-      "first": "Simon",
-      "last": "Jung",
-      "number": 31
-     },
-     "teamId": 35338,
-     "position": "F",
-     "gp": 3,
-     "g": 0,
-     "a": 1,
-     "p": 1,
-     "pim": 6,
-     "ppg": 0,
-     "shg": 0,
-     "gwg": 0,
-     "plusMinus": 0,
-     "sog": 0,
-     "nation": "RUS"
-    },
-    {
-     "player": {
       "id": 8566,
       "first": "Martina",
       "last": "Pierron",
@@ -4056,54 +4035,12 @@
     },
     {
      "player": {
-      "id": 165435,
-      "first": "Matthias",
-      "last": "Komada",
-      "number": 0
-     },
-     "teamId": 65662,
-     "position": "F",
-     "gp": 2,
-     "g": 0,
-     "a": 1,
-     "p": 1,
-     "pim": 3,
-     "ppg": 0,
-     "shg": 0,
-     "gwg": 0,
-     "plusMinus": 0,
-     "sog": 0,
-     "nation": "AUT"
-    },
-    {
-     "player": {
       "id": 18297,
       "first": "Christian",
       "last": "Sibitz",
       "number": 30
      },
      "teamId": 41233,
-     "position": "D",
-     "gp": 2,
-     "g": 0,
-     "a": 1,
-     "p": 1,
-     "pim": 0,
-     "ppg": 0,
-     "shg": 0,
-     "gwg": 0,
-     "plusMinus": 0,
-     "sog": 0,
-     "nation": "AUT"
-    },
-    {
-     "player": {
-      "id": 7227,
-      "first": "Herwig",
-      "last": "Debriacher",
-      "number": 13
-     },
-     "teamId": 35332,
      "position": "D",
      "gp": 2,
      "g": 0,
@@ -4126,10 +4063,52 @@
      },
      "teamId": 35332,
      "position": "D",
+     "gp": 4,
+     "g": 0,
+     "a": 1,
+     "p": 1,
+     "pim": 6,
+     "ppg": 0,
+     "shg": 0,
+     "gwg": 0,
+     "plusMinus": 0,
+     "sog": 0,
+     "nation": "AUT"
+    },
+    {
+     "player": {
+      "id": 94402,
+      "first": "Philipp",
+      "last": "Suppan",
+      "number": 10
+     },
+     "teamId": 35319,
+     "position": "F",
+     "gp": 1,
+     "g": 0,
+     "a": 1,
+     "p": 1,
+     "pim": 0,
+     "ppg": 0,
+     "shg": 0,
+     "gwg": 0,
+     "plusMinus": 0,
+     "sog": 0,
+     "nation": "AUT"
+    },
+    {
+     "player": {
+      "id": 165435,
+      "first": "Matthias",
+      "last": "Komada",
+      "number": 0
+     },
+     "teamId": 65662,
+     "position": "F",
      "gp": 3,
      "g": 0,
-     "a": 0,
-     "p": 0,
+     "a": 1,
+     "p": 1,
      "pim": 3,
      "ppg": 0,
      "shg": 0,
@@ -4140,12 +4119,117 @@
     },
     {
      "player": {
-      "id": 163467,
-      "first": "Sebastian",
-      "last": "Billes",
+      "id": 72189,
+      "first": "Laurin",
+      "last": "Markes",
       "number": 0
      },
      "teamId": 65662,
+     "position": "F",
+     "gp": 2,
+     "g": 0,
+     "a": 1,
+     "p": 1,
+     "pim": 0,
+     "ppg": 0,
+     "shg": 0,
+     "gwg": 0,
+     "plusMinus": 0,
+     "sog": 0,
+     "nation": "AUT"
+    },
+    {
+     "player": {
+      "id": 164609,
+      "first": "Otto",
+      "last": "Schoppik",
+      "number": 0
+     },
+     "teamId": 65662,
+     "position": "D",
+     "gp": 3,
+     "g": 0,
+     "a": 1,
+     "p": 1,
+     "pim": 0,
+     "ppg": 0,
+     "shg": 0,
+     "gwg": 0,
+     "plusMinus": 0,
+     "sog": 0,
+     "nation": "AUT"
+    },
+    {
+     "player": {
+      "id": 94588,
+      "first": "Benedikt",
+      "last": "Tutzer",
+      "number": 53
+     },
+     "teamId": 35338,
+     "position": "F",
+     "gp": 2,
+     "g": 0,
+     "a": 1,
+     "p": 1,
+     "pim": 0,
+     "ppg": 0,
+     "shg": 0,
+     "gwg": 0,
+     "plusMinus": 0,
+     "sog": 0,
+     "nation": "ITA"
+    },
+    {
+     "player": {
+      "id": 50978,
+      "first": "Simon",
+      "last": "Jung",
+      "number": 31
+     },
+     "teamId": 35338,
+     "position": "F",
+     "gp": 3,
+     "g": 0,
+     "a": 1,
+     "p": 1,
+     "pim": 6,
+     "ppg": 0,
+     "shg": 0,
+     "gwg": 0,
+     "plusMinus": 0,
+     "sog": 0,
+     "nation": "RUS"
+    },
+    {
+     "player": {
+      "id": 146733,
+      "first": "David",
+      "last": "Andorfer",
+      "number": 71
+     },
+     "teamId": 35338,
+     "position": "D",
+     "gp": 3,
+     "g": 0,
+     "a": 0,
+     "p": 0,
+     "pim": 0,
+     "ppg": 0,
+     "shg": 0,
+     "gwg": 0,
+     "plusMinus": 0,
+     "sog": 0,
+     "nation": "AUT"
+    },
+    {
+     "player": {
+      "id": 94420,
+      "first": "Florian",
+      "last": "Winkler",
+      "number": 10
+     },
+     "teamId": 35338,
      "position": "F",
      "gp": 2,
      "g": 0,
@@ -4161,12 +4245,33 @@
     },
     {
      "player": {
-      "id": 163471,
-      "first": "Thomas",
-      "last": "Friesacher",
-      "number": 0
+      "id": 94418,
+      "first": "Alexander",
+      "last": "Straub",
+      "number": 22
      },
-     "teamId": 65662,
+     "teamId": 35338,
+     "position": "F",
+     "gp": 3,
+     "g": 0,
+     "a": 0,
+     "p": 0,
+     "pim": 3,
+     "ppg": 0,
+     "shg": 0,
+     "gwg": 0,
+     "plusMinus": 0,
+     "sog": 0,
+     "nation": "AUT"
+    },
+    {
+     "player": {
+      "id": 126848,
+      "first": "Mario",
+      "last": "Taschwer",
+      "number": 28
+     },
+     "teamId": 35338,
      "position": "F",
      "gp": 2,
      "g": 0,
@@ -4182,9 +4287,93 @@
     },
     {
      "player": {
-      "id": 163470,
-      "first": "Wilhelm",
-      "last": "Franz",
+      "id": 94413,
+      "first": "Rene",
+      "last": "Roth",
+      "number": 65
+     },
+     "teamId": 35338,
+     "position": "D",
+     "gp": 1,
+     "g": 0,
+     "a": 0,
+     "p": 0,
+     "pim": 3,
+     "ppg": 0,
+     "shg": 0,
+     "gwg": 0,
+     "plusMinus": 0,
+     "sog": 0,
+     "nation": "AUT"
+    },
+    {
+     "player": {
+      "id": 94416,
+      "first": "Martin",
+      "last": "Schulz",
+      "number": 4
+     },
+     "teamId": 35338,
+     "position": "D",
+     "gp": 2,
+     "g": 0,
+     "a": 0,
+     "p": 0,
+     "pim": 0,
+     "ppg": 0,
+     "shg": 0,
+     "gwg": 0,
+     "plusMinus": 0,
+     "sog": 0,
+     "nation": "AUT"
+    },
+    {
+     "player": {
+      "id": 163478,
+      "first": "Sebastian",
+      "last": "Schramm",
+      "number": 0
+     },
+     "teamId": 65662,
+     "position": "F",
+     "gp": 1,
+     "g": 0,
+     "a": 0,
+     "p": 0,
+     "pim": 0,
+     "ppg": 0,
+     "shg": 0,
+     "gwg": 0,
+     "plusMinus": 0,
+     "sog": 0,
+     "nation": "AUT"
+    },
+    {
+     "player": {
+      "id": 163479,
+      "first": "Harald",
+      "last": "Zeman",
+      "number": 0
+     },
+     "teamId": 65662,
+     "position": "D",
+     "gp": 3,
+     "g": 0,
+     "a": 0,
+     "p": 0,
+     "pim": 6,
+     "ppg": 0,
+     "shg": 0,
+     "gwg": 0,
+     "plusMinus": 0,
+     "sog": 0,
+     "nation": "AUT"
+    },
+    {
+     "player": {
+      "id": 28901,
+      "first": "Stephan",
+      "last": "Zoglauer",
       "number": 0
      },
      "teamId": 65662,
@@ -4203,6 +4392,384 @@
     },
     {
      "player": {
+      "id": 163474,
+      "first": "Bernhard",
+      "last": "Macher",
+      "number": 0
+     },
+     "teamId": 65662,
+     "position": "F",
+     "gp": 2,
+     "g": 0,
+     "a": 0,
+     "p": 0,
+     "pim": 0,
+     "ppg": 0,
+     "shg": 0,
+     "gwg": 0,
+     "plusMinus": 0,
+     "sog": 0,
+     "nation": "AUT"
+    },
+    {
+     "player": {
+      "id": 42050,
+      "first": "Janis",
+      "last": "Kremser",
+      "number": 6
+     },
+     "teamId": 35333,
+     "position": "F",
+     "gp": 1,
+     "g": 0,
+     "a": 0,
+     "p": 0,
+     "pim": 0,
+     "ppg": 0,
+     "shg": 0,
+     "gwg": 0,
+     "plusMinus": 0,
+     "sog": 0,
+     "nation": "AUT"
+    },
+    {
+     "player": {
+      "id": 111832,
+      "first": "Günther",
+      "last": "Lahofer",
+      "number": 44
+     },
+     "teamId": 35333,
+     "position": "D",
+     "gp": 2,
+     "g": 0,
+     "a": 0,
+     "p": 0,
+     "pim": 3,
+     "ppg": 0,
+     "shg": 0,
+     "gwg": 0,
+     "plusMinus": 0,
+     "sog": 0,
+     "nation": "AUT"
+    },
+    {
+     "player": {
+      "id": 163468,
+      "first": "Reinhard",
+      "last": "Eder",
+      "number": 0
+     },
+     "teamId": 65662,
+     "position": "F",
+     "gp": 1,
+     "g": 0,
+     "a": 0,
+     "p": 0,
+     "pim": 0,
+     "ppg": 0,
+     "shg": 0,
+     "gwg": 0,
+     "plusMinus": 0,
+     "sog": 0,
+     "nation": "AUT"
+    },
+    {
+     "player": {
+      "id": 126846,
+      "first": "Paul",
+      "last": "Riener",
+      "number": 0
+     },
+     "teamId": 65662,
+     "position": "F",
+     "gp": 2,
+     "g": 0,
+     "a": 0,
+     "p": 0,
+     "pim": 0,
+     "ppg": 0,
+     "shg": 0,
+     "gwg": 0,
+     "plusMinus": 0,
+     "sog": 0,
+     "nation": "AUT"
+    },
+    {
+     "player": {
+      "id": 148581,
+      "first": "Robert",
+      "last": "Baran",
+      "number": 14
+     },
+     "teamId": 35332,
+     "position": "D",
+     "gp": 1,
+     "g": 0,
+     "a": 0,
+     "p": 0,
+     "pim": 3,
+     "ppg": 0,
+     "shg": 0,
+     "gwg": 0,
+     "plusMinus": 0,
+     "sog": 0,
+     "nation": "SVK"
+    },
+    {
+     "player": {
+      "id": 7297,
+      "first": "Rainer",
+      "last": "Wiskocil",
+      "number": 37
+     },
+     "teamId": 35319,
+     "position": "F",
+     "gp": 2,
+     "g": 0,
+     "a": 0,
+     "p": 0,
+     "pim": 0,
+     "ppg": 0,
+     "shg": 0,
+     "gwg": 0,
+     "plusMinus": 0,
+     "sog": 0,
+     "nation": "AUT"
+    },
+    {
+     "player": {
+      "id": 163192,
+      "first": "Wilhelm",
+      "last": "Hubatschek",
+      "number": 98
+     },
+     "teamId": 35332,
+     "position": "F",
+     "gp": 1,
+     "g": 0,
+     "a": 0,
+     "p": 0,
+     "pim": 3,
+     "ppg": 0,
+     "shg": 0,
+     "gwg": 0,
+     "plusMinus": 0,
+     "sog": 0,
+     "nation": "AUT"
+    },
+    {
+     "player": {
+      "id": 7278,
+      "first": "Fritz",
+      "last": "Jarmer",
+      "number": 33
+     },
+     "teamId": 35319,
+     "position": "F",
+     "gp": 1,
+     "g": 0,
+     "a": 0,
+     "p": 0,
+     "pim": 0,
+     "ppg": 0,
+     "shg": 0,
+     "gwg": 0,
+     "plusMinus": 0,
+     "sog": 0,
+     "nation": "AUT"
+    },
+    {
+     "player": {
+      "id": 150698,
+      "first": "Niklas",
+      "last": "Pfeisinger",
+      "number": 9
+     },
+     "teamId": 35333,
+     "position": "F",
+     "gp": 1,
+     "g": 0,
+     "a": 0,
+     "p": 0,
+     "pim": 0,
+     "ppg": 0,
+     "shg": 0,
+     "gwg": 0,
+     "plusMinus": 0,
+     "sog": 0,
+     "nation": "AUT"
+    },
+    {
+     "player": {
+      "id": 94403,
+      "first": "Klaus",
+      "last": "Bauernfeind",
+      "number": 92
+     },
+     "teamId": 35338,
+     "position": "F",
+     "gp": 2,
+     "g": 0,
+     "a": 0,
+     "p": 0,
+     "pim": 0,
+     "ppg": 0,
+     "shg": 0,
+     "gwg": 0,
+     "plusMinus": 0,
+     "sog": 0,
+     "nation": "AUT"
+    },
+    {
+     "player": {
+      "id": 94624,
+      "first": "Günter",
+      "last": "Spitaler",
+      "number": 8
+     },
+     "teamId": 35338,
+     "position": "D",
+     "gp": 2,
+     "g": 0,
+     "a": 0,
+     "p": 0,
+     "pim": 3,
+     "ppg": 0,
+     "shg": 0,
+     "gwg": 0,
+     "plusMinus": 0,
+     "sog": 0,
+     "nation": "AUT"
+    },
+    {
+     "player": {
+      "id": 94587,
+      "first": "Lukas",
+      "last": "Stirner",
+      "number": 38
+     },
+     "teamId": 35338,
+     "position": "F",
+     "gp": 1,
+     "g": 0,
+     "a": 0,
+     "p": 0,
+     "pim": 3,
+     "ppg": 0,
+     "shg": 0,
+     "gwg": 0,
+     "plusMinus": 0,
+     "sog": 0,
+     "nation": "ITA"
+    },
+    {
+     "player": {
+      "id": 94419,
+      "first": "Stefan",
+      "last": "Weiss",
+      "number": 27
+     },
+     "teamId": 35338,
+     "position": "F",
+     "gp": 1,
+     "g": 0,
+     "a": 0,
+     "p": 0,
+     "pim": 3,
+     "ppg": 0,
+     "shg": 0,
+     "gwg": 0,
+     "plusMinus": 0,
+     "sog": 0,
+     "nation": "AUT"
+    },
+    {
+     "player": {
+      "id": 94406,
+      "first": "Florian",
+      "last": "Maierhofer",
+      "number": 21
+     },
+     "teamId": 35338,
+     "position": "D",
+     "gp": 1,
+     "g": 0,
+     "a": 0,
+     "p": 0,
+     "pim": 0,
+     "ppg": 0,
+     "shg": 0,
+     "gwg": 0,
+     "plusMinus": 0,
+     "sog": 0,
+     "nation": "AUT"
+    },
+    {
+     "player": {
+      "id": 42302,
+      "first": "Ahmed",
+      "last": "Musa",
+      "number": 19
+     },
+     "teamId": 35338,
+     "position": "D",
+     "gp": 1,
+     "g": 0,
+     "a": 0,
+     "p": 0,
+     "pim": 0,
+     "ppg": 0,
+     "shg": 0,
+     "gwg": 0,
+     "plusMinus": 0,
+     "sog": 0,
+     "nation": "AUT"
+    },
+    {
+     "player": {
+      "id": 7155,
+      "first": "Paul",
+      "last": "Connert",
+      "number": 25
+     },
+     "teamId": 35319,
+     "position": "F",
+     "gp": 2,
+     "g": 0,
+     "a": 0,
+     "p": 0,
+     "pim": 0,
+     "ppg": 0,
+     "shg": 0,
+     "gwg": 0,
+     "plusMinus": 0,
+     "sog": 0,
+     "nation": "AUT"
+    },
+    {
+     "player": {
+      "id": 7281,
+      "first": "Rene",
+      "last": "Martinu",
+      "number": 8
+     },
+     "teamId": 35319,
+     "position": "F",
+     "gp": 1,
+     "g": 0,
+     "a": 0,
+     "p": 0,
+     "pim": 3,
+     "ppg": 0,
+     "shg": 0,
+     "gwg": 0,
+     "plusMinus": 0,
+     "sog": 0,
+     "nation": "AUT"
+    },
+    {
+     "player": {
       "id": 17713,
       "first": "Helmut",
       "last": "Schaschl",
@@ -4210,7 +4777,7 @@
      },
      "teamId": 35332,
      "position": "F",
-     "gp": 3,
+     "gp": 4,
      "g": 0,
      "a": 0,
      "p": 0,
@@ -4245,6 +4812,90 @@
     },
     {
      "player": {
+      "id": 19158,
+      "first": "Bernd",
+      "last": "Martin",
+      "number": 73
+     },
+     "teamId": 35332,
+     "position": "D",
+     "gp": 2,
+     "g": 0,
+     "a": 0,
+     "p": 0,
+     "pim": 0,
+     "ppg": 0,
+     "shg": 0,
+     "gwg": 0,
+     "plusMinus": 0,
+     "sog": 0,
+     "nation": "AUT"
+    },
+    {
+     "player": {
+      "id": 163471,
+      "first": "Thomas",
+      "last": "Friesacher",
+      "number": 0
+     },
+     "teamId": 65662,
+     "position": "F",
+     "gp": 3,
+     "g": 0,
+     "a": 0,
+     "p": 0,
+     "pim": 0,
+     "ppg": 0,
+     "shg": 0,
+     "gwg": 0,
+     "plusMinus": 0,
+     "sog": 0,
+     "nation": "AUT"
+    },
+    {
+     "player": {
+      "id": 163470,
+      "first": "Wilhelm",
+      "last": "Franz",
+      "number": 0
+     },
+     "teamId": 65662,
+     "position": "D",
+     "gp": 2,
+     "g": 0,
+     "a": 0,
+     "p": 0,
+     "pim": 0,
+     "ppg": 0,
+     "shg": 0,
+     "gwg": 0,
+     "plusMinus": 0,
+     "sog": 0,
+     "nation": "AUT"
+    },
+    {
+     "player": {
+      "id": 163467,
+      "first": "Sebastian",
+      "last": "Billes",
+      "number": 0
+     },
+     "teamId": 65662,
+     "position": "F",
+     "gp": 2,
+     "g": 0,
+     "a": 0,
+     "p": 0,
+     "pim": 3,
+     "ppg": 0,
+     "shg": 0,
+     "gwg": 0,
+     "plusMinus": 0,
+     "sog": 0,
+     "nation": "AUT"
+    },
+    {
+     "player": {
       "id": 94840,
       "first": "Sean Patrick",
       "last": "O'Brien",
@@ -4273,7 +4924,7 @@
      },
      "teamId": 35332,
      "position": "D",
-     "gp": 2,
+     "gp": 3,
      "g": 0,
      "a": 0,
      "p": 0,
@@ -4295,48 +4946,6 @@
      "teamId": 35332,
      "position": "F",
      "gp": 3,
-     "g": 0,
-     "a": 0,
-     "p": 0,
-     "pim": 0,
-     "ppg": 0,
-     "shg": 0,
-     "gwg": 0,
-     "plusMinus": 0,
-     "sog": 0,
-     "nation": "AUT"
-    },
-    {
-     "player": {
-      "id": 147855,
-      "first": "Michael",
-      "last": "Lang",
-      "number": 44
-     },
-     "teamId": 35332,
-     "position": "F",
-     "gp": 3,
-     "g": 0,
-     "a": 0,
-     "p": 0,
-     "pim": 3,
-     "ppg": 0,
-     "shg": 0,
-     "gwg": 0,
-     "plusMinus": 0,
-     "sog": 0,
-     "nation": "AUT"
-    },
-    {
-     "player": {
-      "id": 19158,
-      "first": "Bernd",
-      "last": "Martin",
-      "number": 73
-     },
-     "teamId": 35332,
-     "position": "D",
-     "gp": 2,
      "g": 0,
      "a": 0,
      "p": 0,
@@ -5019,531 +5628,6 @@
      "plusMinus": 0,
      "sog": 0,
      "nation": "AUT"
-    },
-    {
-     "player": {
-      "id": 94418,
-      "first": "Alexander",
-      "last": "Straub",
-      "number": 22
-     },
-     "teamId": 35338,
-     "position": "F",
-     "gp": 3,
-     "g": 0,
-     "a": 0,
-     "p": 0,
-     "pim": 3,
-     "ppg": 0,
-     "shg": 0,
-     "gwg": 0,
-     "plusMinus": 0,
-     "sog": 0,
-     "nation": "AUT"
-    },
-    {
-     "player": {
-      "id": 126848,
-      "first": "Mario",
-      "last": "Taschwer",
-      "number": 28
-     },
-     "teamId": 35338,
-     "position": "F",
-     "gp": 2,
-     "g": 0,
-     "a": 0,
-     "p": 0,
-     "pim": 0,
-     "ppg": 0,
-     "shg": 0,
-     "gwg": 0,
-     "plusMinus": 0,
-     "sog": 0,
-     "nation": "AUT"
-    },
-    {
-     "player": {
-      "id": 94413,
-      "first": "Rene",
-      "last": "Roth",
-      "number": 65
-     },
-     "teamId": 35338,
-     "position": "D",
-     "gp": 1,
-     "g": 0,
-     "a": 0,
-     "p": 0,
-     "pim": 3,
-     "ppg": 0,
-     "shg": 0,
-     "gwg": 0,
-     "plusMinus": 0,
-     "sog": 0,
-     "nation": "AUT"
-    },
-    {
-     "player": {
-      "id": 94416,
-      "first": "Martin",
-      "last": "Schulz",
-      "number": 4
-     },
-     "teamId": 35338,
-     "position": "D",
-     "gp": 2,
-     "g": 0,
-     "a": 0,
-     "p": 0,
-     "pim": 0,
-     "ppg": 0,
-     "shg": 0,
-     "gwg": 0,
-     "plusMinus": 0,
-     "sog": 0,
-     "nation": "AUT"
-    },
-    {
-     "player": {
-      "id": 150698,
-      "first": "Niklas",
-      "last": "Pfeisinger",
-      "number": 9
-     },
-     "teamId": 35333,
-     "position": "F",
-     "gp": 1,
-     "g": 0,
-     "a": 0,
-     "p": 0,
-     "pim": 0,
-     "ppg": 0,
-     "shg": 0,
-     "gwg": 0,
-     "plusMinus": 0,
-     "sog": 0,
-     "nation": "AUT"
-    },
-    {
-     "player": {
-      "id": 94403,
-      "first": "Klaus",
-      "last": "Bauernfeind",
-      "number": 92
-     },
-     "teamId": 35338,
-     "position": "F",
-     "gp": 2,
-     "g": 0,
-     "a": 0,
-     "p": 0,
-     "pim": 0,
-     "ppg": 0,
-     "shg": 0,
-     "gwg": 0,
-     "plusMinus": 0,
-     "sog": 0,
-     "nation": "AUT"
-    },
-    {
-     "player": {
-      "id": 94624,
-      "first": "Günter",
-      "last": "Spitaler",
-      "number": 8
-     },
-     "teamId": 35338,
-     "position": "D",
-     "gp": 2,
-     "g": 0,
-     "a": 0,
-     "p": 0,
-     "pim": 3,
-     "ppg": 0,
-     "shg": 0,
-     "gwg": 0,
-     "plusMinus": 0,
-     "sog": 0,
-     "nation": "AUT"
-    },
-    {
-     "player": {
-      "id": 94587,
-      "first": "Lukas",
-      "last": "Stirner",
-      "number": 38
-     },
-     "teamId": 35338,
-     "position": "F",
-     "gp": 1,
-     "g": 0,
-     "a": 0,
-     "p": 0,
-     "pim": 3,
-     "ppg": 0,
-     "shg": 0,
-     "gwg": 0,
-     "plusMinus": 0,
-     "sog": 0,
-     "nation": "ITA"
-    },
-    {
-     "player": {
-      "id": 94419,
-      "first": "Stefan",
-      "last": "Weiss",
-      "number": 27
-     },
-     "teamId": 35338,
-     "position": "F",
-     "gp": 1,
-     "g": 0,
-     "a": 0,
-     "p": 0,
-     "pim": 3,
-     "ppg": 0,
-     "shg": 0,
-     "gwg": 0,
-     "plusMinus": 0,
-     "sog": 0,
-     "nation": "AUT"
-    },
-    {
-     "player": {
-      "id": 94406,
-      "first": "Florian",
-      "last": "Maierhofer",
-      "number": 21
-     },
-     "teamId": 35338,
-     "position": "D",
-     "gp": 1,
-     "g": 0,
-     "a": 0,
-     "p": 0,
-     "pim": 0,
-     "ppg": 0,
-     "shg": 0,
-     "gwg": 0,
-     "plusMinus": 0,
-     "sog": 0,
-     "nation": "AUT"
-    },
-    {
-     "player": {
-      "id": 42302,
-      "first": "Ahmed",
-      "last": "Musa",
-      "number": 19
-     },
-     "teamId": 35338,
-     "position": "D",
-     "gp": 1,
-     "g": 0,
-     "a": 0,
-     "p": 0,
-     "pim": 0,
-     "ppg": 0,
-     "shg": 0,
-     "gwg": 0,
-     "plusMinus": 0,
-     "sog": 0,
-     "nation": "AUT"
-    },
-    {
-     "player": {
-      "id": 7155,
-      "first": "Paul",
-      "last": "Connert",
-      "number": 25
-     },
-     "teamId": 35319,
-     "position": "F",
-     "gp": 2,
-     "g": 0,
-     "a": 0,
-     "p": 0,
-     "pim": 0,
-     "ppg": 0,
-     "shg": 0,
-     "gwg": 0,
-     "plusMinus": 0,
-     "sog": 0,
-     "nation": "AUT"
-    },
-    {
-     "player": {
-      "id": 7281,
-      "first": "Rene",
-      "last": "Martinu",
-      "number": 8
-     },
-     "teamId": 35319,
-     "position": "F",
-     "gp": 1,
-     "g": 0,
-     "a": 0,
-     "p": 0,
-     "pim": 3,
-     "ppg": 0,
-     "shg": 0,
-     "gwg": 0,
-     "plusMinus": 0,
-     "sog": 0,
-     "nation": "AUT"
-    },
-    {
-     "player": {
-      "id": 163478,
-      "first": "Sebastian",
-      "last": "Schramm",
-      "number": 0
-     },
-     "teamId": 65662,
-     "position": "F",
-     "gp": 1,
-     "g": 0,
-     "a": 0,
-     "p": 0,
-     "pim": 0,
-     "ppg": 0,
-     "shg": 0,
-     "gwg": 0,
-     "plusMinus": 0,
-     "sog": 0,
-     "nation": "AUT"
-    },
-    {
-     "player": {
-      "id": 163479,
-      "first": "Harald",
-      "last": "Zeman",
-      "number": 0
-     },
-     "teamId": 65662,
-     "position": "D",
-     "gp": 2,
-     "g": 0,
-     "a": 0,
-     "p": 0,
-     "pim": 6,
-     "ppg": 0,
-     "shg": 0,
-     "gwg": 0,
-     "plusMinus": 0,
-     "sog": 0,
-     "nation": "AUT"
-    },
-    {
-     "player": {
-      "id": 28901,
-      "first": "Stephan",
-      "last": "Zoglauer",
-      "number": 0
-     },
-     "teamId": 65662,
-     "position": "D",
-     "gp": 1,
-     "g": 0,
-     "a": 0,
-     "p": 0,
-     "pim": 0,
-     "ppg": 0,
-     "shg": 0,
-     "gwg": 0,
-     "plusMinus": 0,
-     "sog": 0,
-     "nation": "AUT"
-    },
-    {
-     "player": {
-      "id": 126846,
-      "first": "Paul",
-      "last": "Riener",
-      "number": 0
-     },
-     "teamId": 65662,
-     "position": "F",
-     "gp": 1,
-     "g": 0,
-     "a": 0,
-     "p": 0,
-     "pim": 0,
-     "ppg": 0,
-     "shg": 0,
-     "gwg": 0,
-     "plusMinus": 0,
-     "sog": 0,
-     "nation": "AUT"
-    },
-    {
-     "player": {
-      "id": 163474,
-      "first": "Bernhard",
-      "last": "Macher",
-      "number": 0
-     },
-     "teamId": 65662,
-     "position": "F",
-     "gp": 1,
-     "g": 0,
-     "a": 0,
-     "p": 0,
-     "pim": 0,
-     "ppg": 0,
-     "shg": 0,
-     "gwg": 0,
-     "plusMinus": 0,
-     "sog": 0,
-     "nation": "AUT"
-    },
-    {
-     "player": {
-      "id": 42050,
-      "first": "Janis",
-      "last": "Kremser",
-      "number": 6
-     },
-     "teamId": 35333,
-     "position": "F",
-     "gp": 1,
-     "g": 0,
-     "a": 0,
-     "p": 0,
-     "pim": 0,
-     "ppg": 0,
-     "shg": 0,
-     "gwg": 0,
-     "plusMinus": 0,
-     "sog": 0,
-     "nation": "AUT"
-    },
-    {
-     "player": {
-      "id": 111832,
-      "first": "Günther",
-      "last": "Lahofer",
-      "number": 44
-     },
-     "teamId": 35333,
-     "position": "D",
-     "gp": 2,
-     "g": 0,
-     "a": 0,
-     "p": 0,
-     "pim": 3,
-     "ppg": 0,
-     "shg": 0,
-     "gwg": 0,
-     "plusMinus": 0,
-     "sog": 0,
-     "nation": "AUT"
-    },
-    {
-     "player": {
-      "id": 146733,
-      "first": "David",
-      "last": "Andorfer",
-      "number": 71
-     },
-     "teamId": 35338,
-     "position": "D",
-     "gp": 3,
-     "g": 0,
-     "a": 0,
-     "p": 0,
-     "pim": 0,
-     "ppg": 0,
-     "shg": 0,
-     "gwg": 0,
-     "plusMinus": 0,
-     "sog": 0,
-     "nation": "AUT"
-    },
-    {
-     "player": {
-      "id": 94420,
-      "first": "Florian",
-      "last": "Winkler",
-      "number": 10
-     },
-     "teamId": 35338,
-     "position": "F",
-     "gp": 2,
-     "g": 0,
-     "a": 0,
-     "p": 0,
-     "pim": 3,
-     "ppg": 0,
-     "shg": 0,
-     "gwg": 0,
-     "plusMinus": 0,
-     "sog": 0,
-     "nation": "AUT"
-    },
-    {
-     "player": {
-      "id": 7278,
-      "first": "Fritz",
-      "last": "Jarmer",
-      "number": 33
-     },
-     "teamId": 35319,
-     "position": "F",
-     "gp": 1,
-     "g": 0,
-     "a": 0,
-     "p": 0,
-     "pim": 0,
-     "ppg": 0,
-     "shg": 0,
-     "gwg": 0,
-     "plusMinus": 0,
-     "sog": 0,
-     "nation": "AUT"
-    },
-    {
-     "player": {
-      "id": 7297,
-      "first": "Rainer",
-      "last": "Wiskocil",
-      "number": 37
-     },
-     "teamId": 35319,
-     "position": "F",
-     "gp": 2,
-     "g": 0,
-     "a": 0,
-     "p": 0,
-     "pim": 0,
-     "ppg": 0,
-     "shg": 0,
-     "gwg": 0,
-     "plusMinus": 0,
-     "sog": 0,
-     "nation": "AUT"
-    },
-    {
-     "player": {
-      "id": 163192,
-      "first": "Wilhelm",
-      "last": "Hubatschek",
-      "number": 98
-     },
-     "teamId": 35332,
-     "position": "F",
-     "gp": 1,
-     "g": 0,
-     "a": 0,
-     "p": 0,
-     "pim": 3,
-     "ppg": 0,
-     "shg": 0,
-     "gwg": 0,
-     "plusMinus": 0,
-     "sog": 0,
-     "nation": "AUT"
     }
    ],
    "goalies": [
@@ -5663,6 +5747,44 @@
     },
     {
      "player": {
+      "id": 94372,
+      "first": "Martin",
+      "last": "Hofer",
+      "number": 70
+     },
+     "teamId": 35332,
+     "gp": 4,
+     "ga": 20,
+     "gaa": 5,
+     "shotsAgainst": 20,
+     "savePct": 0,
+     "toi": 18000,
+     "shutouts": 0,
+     "wins": 2,
+     "losses": 2,
+     "nation": "AUT"
+    },
+    {
+     "player": {
+      "id": 163473,
+      "first": "Stefan",
+      "last": "Leb",
+      "number": 0
+     },
+     "teamId": 65662,
+     "gp": 1,
+     "ga": 5,
+     "gaa": 5,
+     "shotsAgainst": 5,
+     "savePct": 0,
+     "toi": 4500,
+     "shutouts": 0,
+     "wins": 0,
+     "losses": 1,
+     "nation": "AUT"
+    },
+    {
+     "player": {
       "id": 94584,
       "first": "Helge",
       "last": "Herglotz",
@@ -5697,25 +5819,6 @@
      "shutouts": 0,
      "wins": 1,
      "losses": 1,
-     "nation": "AUT"
-    },
-    {
-     "player": {
-      "id": 94372,
-      "first": "Martin",
-      "last": "Hofer",
-      "number": 70
-     },
-     "teamId": 35332,
-     "gp": 3,
-     "ga": 17,
-     "gaa": 5.67,
-     "shotsAgainst": 17,
-     "savePct": 0,
-     "toi": 13500,
-     "shutouts": 0,
-     "wins": 1,
-     "losses": 2,
      "nation": "AUT"
     },
     {
@@ -6009,92 +6112,28 @@
     },
     {
      "player": {
-      "id": 163191,
-      "first": "Spohie",
-      "last": "Hanser",
-      "number": 20
-     },
-     "teamId": 35332,
-     "gp": 2,
-     "pim": 6,
-     "minors": 2,
-     "majors": 0,
-     "misconducts": 0,
-     "gameMisconducts": 0,
-     "matchPenalties": 0
-    },
-    {
-     "player": {
-      "id": 163479,
-      "first": "Harald",
-      "last": "Zeman",
-      "number": 0
-     },
-     "teamId": 65662,
-     "gp": 2,
-     "pim": 6,
-     "minors": 2,
-     "majors": 0,
-     "misconducts": 0,
-     "gameMisconducts": 0,
-     "matchPenalties": 0
-    },
-    {
-     "player": {
-      "id": 50978,
-      "first": "Simon",
-      "last": "Jung",
-      "number": 31
-     },
-     "teamId": 35338,
-     "gp": 3,
-     "pim": 6,
-     "minors": 2,
-     "majors": 0,
-     "misconducts": 0,
-     "gameMisconducts": 0,
-     "matchPenalties": 0
-    },
-    {
-     "player": {
-      "id": 94407,
-      "first": "Georg",
-      "last": "Marschick",
-      "number": 70
-     },
-     "teamId": 35338,
-     "gp": 3,
-     "pim": 6,
-     "minors": 2,
-     "majors": 0,
-     "misconducts": 0,
-     "gameMisconducts": 0,
-     "matchPenalties": 0
-    },
-    {
-     "player": {
-      "id": 7211,
-      "first": "Klaus",
-      "last": "Debriacher",
-      "number": 7
-     },
-     "teamId": 35332,
-     "gp": 3,
-     "pim": 6,
-     "minors": 2,
-     "majors": 0,
-     "misconducts": 0,
-     "gameMisconducts": 0,
-     "matchPenalties": 0
-    },
-    {
-     "player": {
       "id": 16264,
       "first": "Christoph",
       "last": "Wagner",
       "number": 63
      },
      "teamId": 35333,
+     "gp": 3,
+     "pim": 6,
+     "minors": 2,
+     "majors": 0,
+     "misconducts": 0,
+     "gameMisconducts": 0,
+     "matchPenalties": 0
+    },
+    {
+     "player": {
+      "id": 163191,
+      "first": "Spohie",
+      "last": "Hanser",
+      "number": 20
+     },
+     "teamId": 35332,
      "gp": 3,
      "pim": 6,
      "minors": 2,
@@ -6185,12 +6224,108 @@
     },
     {
      "player": {
+      "id": 163479,
+      "first": "Harald",
+      "last": "Zeman",
+      "number": 0
+     },
+     "teamId": 65662,
+     "gp": 3,
+     "pim": 6,
+     "minors": 2,
+     "majors": 0,
+     "misconducts": 0,
+     "gameMisconducts": 0,
+     "matchPenalties": 0
+    },
+    {
+     "player": {
+      "id": 50978,
+      "first": "Simon",
+      "last": "Jung",
+      "number": 31
+     },
+     "teamId": 35338,
+     "gp": 3,
+     "pim": 6,
+     "minors": 2,
+     "majors": 0,
+     "misconducts": 0,
+     "gameMisconducts": 0,
+     "matchPenalties": 0
+    },
+    {
+     "player": {
+      "id": 94407,
+      "first": "Georg",
+      "last": "Marschick",
+      "number": 70
+     },
+     "teamId": 35338,
+     "gp": 3,
+     "pim": 6,
+     "minors": 2,
+     "majors": 0,
+     "misconducts": 0,
+     "gameMisconducts": 0,
+     "matchPenalties": 0
+    },
+    {
+     "player": {
       "id": 8573,
       "first": "Marcel",
       "last": "Seethaler",
       "number": 25
      },
      "teamId": 35328,
+     "gp": 4,
+     "pim": 6,
+     "minors": 2,
+     "majors": 0,
+     "misconducts": 0,
+     "gameMisconducts": 0,
+     "matchPenalties": 0
+    },
+    {
+     "player": {
+      "id": 147855,
+      "first": "Michael",
+      "last": "Lang",
+      "number": 44
+     },
+     "teamId": 35332,
+     "gp": 4,
+     "pim": 6,
+     "minors": 2,
+     "majors": 0,
+     "misconducts": 0,
+     "gameMisconducts": 0,
+     "matchPenalties": 0
+    },
+    {
+     "player": {
+      "id": 7211,
+      "first": "Klaus",
+      "last": "Debriacher",
+      "number": 7
+     },
+     "teamId": 35332,
+     "gp": 4,
+     "pim": 6,
+     "minors": 2,
+     "majors": 0,
+     "misconducts": 0,
+     "gameMisconducts": 0,
+     "matchPenalties": 0
+    },
+    {
+     "player": {
+      "id": 150016,
+      "first": "Simon",
+      "last": "Urbas",
+      "number": 93
+     },
+     "teamId": 35332,
      "gp": 4,
      "pim": 6,
      "minors": 2,
@@ -6274,6 +6409,22 @@
      "gp": 5,
      "pim": 6,
      "minors": 2,
+     "majors": 0,
+     "misconducts": 0,
+     "gameMisconducts": 0,
+     "matchPenalties": 0
+    },
+    {
+     "player": {
+      "id": 148581,
+      "first": "Robert",
+      "last": "Baran",
+      "number": 14
+     },
+     "teamId": 35332,
+     "gp": 1,
+     "pim": 3,
+     "minors": 1,
      "majors": 0,
      "misconducts": 0,
      "gameMisconducts": 0,
@@ -6441,22 +6592,6 @@
     },
     {
      "player": {
-      "id": 165435,
-      "first": "Matthias",
-      "last": "Komada",
-      "number": 0
-     },
-     "teamId": 65662,
-     "gp": 2,
-     "pim": 3,
-     "minors": 1,
-     "majors": 0,
-     "misconducts": 0,
-     "gameMisconducts": 0,
-     "matchPenalties": 0
-    },
-    {
-     "player": {
       "id": 94623,
       "first": "Georg",
       "last": "Tschannett",
@@ -6608,70 +6743,6 @@
      },
      "teamId": 35332,
      "gp": 2,
-     "pim": 3,
-     "minors": 1,
-     "majors": 0,
-     "misconducts": 0,
-     "gameMisconducts": 0,
-     "matchPenalties": 0
-    },
-    {
-     "player": {
-      "id": 7198,
-      "first": "Christian",
-      "last": "Thon",
-      "number": 16
-     },
-     "teamId": 35332,
-     "gp": 3,
-     "pim": 3,
-     "minors": 1,
-     "majors": 0,
-     "misconducts": 0,
-     "gameMisconducts": 0,
-     "matchPenalties": 0
-    },
-    {
-     "player": {
-      "id": 150016,
-      "first": "Simon",
-      "last": "Urbas",
-      "number": 93
-     },
-     "teamId": 35332,
-     "gp": 3,
-     "pim": 3,
-     "minors": 1,
-     "majors": 0,
-     "misconducts": 0,
-     "gameMisconducts": 0,
-     "matchPenalties": 0
-    },
-    {
-     "player": {
-      "id": 17708,
-      "first": "Christian",
-      "last": "Gigler",
-      "number": 66
-     },
-     "teamId": 35332,
-     "gp": 3,
-     "pim": 3,
-     "minors": 1,
-     "majors": 0,
-     "misconducts": 0,
-     "gameMisconducts": 0,
-     "matchPenalties": 0
-    },
-    {
-     "player": {
-      "id": 147855,
-      "first": "Michael",
-      "last": "Lang",
-      "number": 44
-     },
-     "teamId": 35332,
-     "gp": 3,
      "pim": 3,
      "minors": 1,
      "majors": 0,
@@ -6889,6 +6960,22 @@
     },
     {
      "player": {
+      "id": 165435,
+      "first": "Matthias",
+      "last": "Komada",
+      "number": 0
+     },
+     "teamId": 65662,
+     "gp": 3,
+     "pim": 3,
+     "minors": 1,
+     "majors": 0,
+     "misconducts": 0,
+     "gameMisconducts": 0,
+     "matchPenalties": 0
+    },
+    {
+     "player": {
       "id": 94410,
       "first": "Laurenz",
       "last": "Mettenheimer",
@@ -7087,6 +7174,38 @@
       "number": 29
      },
      "teamId": 35329,
+     "gp": 4,
+     "pim": 3,
+     "minors": 1,
+     "majors": 0,
+     "misconducts": 0,
+     "gameMisconducts": 0,
+     "matchPenalties": 0
+    },
+    {
+     "player": {
+      "id": 7198,
+      "first": "Christian",
+      "last": "Thon",
+      "number": 16
+     },
+     "teamId": 35332,
+     "gp": 4,
+     "pim": 3,
+     "minors": 1,
+     "majors": 0,
+     "misconducts": 0,
+     "gameMisconducts": 0,
+     "matchPenalties": 0
+    },
+    {
+     "player": {
+      "id": 17708,
+      "first": "Christian",
+      "last": "Gigler",
+      "number": 66
+     },
+     "teamId": 35332,
      "gp": 4,
      "pim": 3,
      "minors": 1,
@@ -7321,38 +7440,6 @@
     },
     {
      "player": {
-      "id": 110790,
-      "first": "Leonhard",
-      "last": "Schweigreiter",
-      "number": 87
-     },
-     "teamId": 41233,
-     "gp": 1,
-     "pim": 0,
-     "minors": 0,
-     "majors": 0,
-     "misconducts": 0,
-     "gameMisconducts": 0,
-     "matchPenalties": 0
-    },
-    {
-     "player": {
-      "id": 94840,
-      "first": "Sean Patrick",
-      "last": "O'Brien",
-      "number": 74
-     },
-     "teamId": 35329,
-     "gp": 1,
-     "pim": 0,
-     "minors": 0,
-     "majors": 0,
-     "misconducts": 0,
-     "gameMisconducts": 0,
-     "matchPenalties": 0
-    },
-    {
-     "player": {
       "id": 17730,
       "first": "Harald",
       "last": "Leitner",
@@ -7385,6 +7472,198 @@
     },
     {
      "player": {
+      "id": 110790,
+      "first": "Leonhard",
+      "last": "Schweigreiter",
+      "number": 87
+     },
+     "teamId": 41233,
+     "gp": 1,
+     "pim": 0,
+     "minors": 0,
+     "majors": 0,
+     "misconducts": 0,
+     "gameMisconducts": 0,
+     "matchPenalties": 0
+    },
+    {
+     "player": {
+      "id": 94840,
+      "first": "Sean Patrick",
+      "last": "O'Brien",
+      "number": 74
+     },
+     "teamId": 35329,
+     "gp": 1,
+     "pim": 0,
+     "minors": 0,
+     "majors": 0,
+     "misconducts": 0,
+     "gameMisconducts": 0,
+     "matchPenalties": 0
+    },
+    {
+     "player": {
+      "id": 94406,
+      "first": "Florian",
+      "last": "Maierhofer",
+      "number": 21
+     },
+     "teamId": 35338,
+     "gp": 1,
+     "pim": 0,
+     "minors": 0,
+     "majors": 0,
+     "misconducts": 0,
+     "gameMisconducts": 0,
+     "matchPenalties": 0
+    },
+    {
+     "player": {
+      "id": 42302,
+      "first": "Ahmed",
+      "last": "Musa",
+      "number": 19
+     },
+     "teamId": 35338,
+     "gp": 1,
+     "pim": 0,
+     "minors": 0,
+     "majors": 0,
+     "misconducts": 0,
+     "gameMisconducts": 0,
+     "matchPenalties": 0
+    },
+    {
+     "player": {
+      "id": 7225,
+      "first": "Christian",
+      "last": "Liebhart",
+      "number": 1
+     },
+     "teamId": 41233,
+     "gp": 1,
+     "pim": 0,
+     "minors": 0,
+     "majors": 0,
+     "misconducts": 0,
+     "gameMisconducts": 0,
+     "matchPenalties": 0
+    },
+    {
+     "player": {
+      "id": 150698,
+      "first": "Niklas",
+      "last": "Pfeisinger",
+      "number": 9
+     },
+     "teamId": 35333,
+     "gp": 1,
+     "pim": 0,
+     "minors": 0,
+     "majors": 0,
+     "misconducts": 0,
+     "gameMisconducts": 0,
+     "matchPenalties": 0
+    },
+    {
+     "player": {
+      "id": 7278,
+      "first": "Fritz",
+      "last": "Jarmer",
+      "number": 33
+     },
+     "teamId": 35319,
+     "gp": 1,
+     "pim": 0,
+     "minors": 0,
+     "majors": 0,
+     "misconducts": 0,
+     "gameMisconducts": 0,
+     "matchPenalties": 0
+    },
+    {
+     "player": {
+      "id": 94402,
+      "first": "Philipp",
+      "last": "Suppan",
+      "number": 10
+     },
+     "teamId": 35319,
+     "gp": 1,
+     "pim": 0,
+     "minors": 0,
+     "majors": 0,
+     "misconducts": 0,
+     "gameMisconducts": 0,
+     "matchPenalties": 0
+    },
+    {
+     "player": {
+      "id": 42050,
+      "first": "Janis",
+      "last": "Kremser",
+      "number": 6
+     },
+     "teamId": 35333,
+     "gp": 1,
+     "pim": 0,
+     "minors": 0,
+     "majors": 0,
+     "misconducts": 0,
+     "gameMisconducts": 0,
+     "matchPenalties": 0
+    },
+    {
+     "player": {
+      "id": 163468,
+      "first": "Reinhard",
+      "last": "Eder",
+      "number": 0
+     },
+     "teamId": 65662,
+     "gp": 1,
+     "pim": 0,
+     "minors": 0,
+     "majors": 0,
+     "misconducts": 0,
+     "gameMisconducts": 0,
+     "matchPenalties": 0
+    },
+    {
+     "player": {
+      "id": 165193,
+      "first": "Thomas",
+      "last": "Ukowitz",
+      "number": 0
+     },
+     "teamId": 65662,
+     "gp": 1,
+     "pim": 0,
+     "minors": 0,
+     "majors": 0,
+     "misconducts": 0,
+     "gameMisconducts": 0,
+     "matchPenalties": 0
+    },
+    {
+     "player": {
+      "id": 149001,
+      "first": "Stefan",
+      "last": "Casanova Stua",
+      "number": 0
+     },
+     "teamId": 65662,
+     "gp": 1,
+     "pim": 0,
+     "minors": 0,
+     "majors": 0,
+     "misconducts": 0,
+     "gameMisconducts": 0,
+     "matchPenalties": 0
+    },
+    {
+     "player": {
       "id": 128893,
       "first": "Thomas",
       "last": "Kreiter",
@@ -7401,41 +7680,9 @@
     },
     {
      "player": {
-      "id": 163473,
-      "first": "Stefan",
-      "last": "Leb",
-      "number": 0
-     },
-     "teamId": 65662,
-     "gp": 1,
-     "pim": 0,
-     "minors": 0,
-     "majors": 0,
-     "misconducts": 0,
-     "gameMisconducts": 0,
-     "matchPenalties": 0
-    },
-    {
-     "player": {
       "id": 148465,
       "first": "Leon",
       "last": "Dorner",
-      "number": 0
-     },
-     "teamId": 65662,
-     "gp": 1,
-     "pim": 0,
-     "minors": 0,
-     "majors": 0,
-     "misconducts": 0,
-     "gameMisconducts": 0,
-     "matchPenalties": 0
-    },
-    {
-     "player": {
-      "id": 163470,
-      "first": "Wilhelm",
-      "last": "Franz",
       "number": 0
      },
      "teamId": 65662,
@@ -7481,70 +7728,6 @@
     },
     {
      "player": {
-      "id": 17706,
-      "first": "Markus",
-      "last": "Baumgartner",
-      "number": 0
-     },
-     "teamId": 65662,
-     "gp": 1,
-     "pim": 0,
-     "minors": 0,
-     "majors": 0,
-     "misconducts": 0,
-     "gameMisconducts": 0,
-     "matchPenalties": 0
-    },
-    {
-     "player": {
-      "id": 163474,
-      "first": "Bernhard",
-      "last": "Macher",
-      "number": 0
-     },
-     "teamId": 65662,
-     "gp": 1,
-     "pim": 0,
-     "minors": 0,
-     "majors": 0,
-     "misconducts": 0,
-     "gameMisconducts": 0,
-     "matchPenalties": 0
-    },
-    {
-     "player": {
-      "id": 42050,
-      "first": "Janis",
-      "last": "Kremser",
-      "number": 6
-     },
-     "teamId": 35333,
-     "gp": 1,
-     "pim": 0,
-     "minors": 0,
-     "majors": 0,
-     "misconducts": 0,
-     "gameMisconducts": 0,
-     "matchPenalties": 0
-    },
-    {
-     "player": {
-      "id": 126846,
-      "first": "Paul",
-      "last": "Riener",
-      "number": 0
-     },
-     "teamId": 65662,
-     "gp": 1,
-     "pim": 0,
-     "minors": 0,
-     "majors": 0,
-     "misconducts": 0,
-     "gameMisconducts": 0,
-     "matchPenalties": 0
-    },
-    {
-     "player": {
       "id": 163478,
       "first": "Sebastian",
       "last": "Schramm",
@@ -7577,217 +7760,9 @@
     },
     {
      "player": {
-      "id": 150698,
-      "first": "Niklas",
-      "last": "Pfeisinger",
-      "number": 9
-     },
-     "teamId": 35333,
-     "gp": 1,
-     "pim": 0,
-     "minors": 0,
-     "majors": 0,
-     "misconducts": 0,
-     "gameMisconducts": 0,
-     "matchPenalties": 0
-    },
-    {
-     "player": {
-      "id": 7225,
-      "first": "Christian",
-      "last": "Liebhart",
-      "number": 1
-     },
-     "teamId": 41233,
-     "gp": 1,
-     "pim": 0,
-     "minors": 0,
-     "majors": 0,
-     "misconducts": 0,
-     "gameMisconducts": 0,
-     "matchPenalties": 0
-    },
-    {
-     "player": {
-      "id": 94402,
-      "first": "Philipp",
-      "last": "Suppan",
-      "number": 10
-     },
-     "teamId": 35319,
-     "gp": 1,
-     "pim": 0,
-     "minors": 0,
-     "majors": 0,
-     "misconducts": 0,
-     "gameMisconducts": 0,
-     "matchPenalties": 0
-    },
-    {
-     "player": {
-      "id": 94406,
-      "first": "Florian",
-      "last": "Maierhofer",
-      "number": 21
-     },
-     "teamId": 35338,
-     "gp": 1,
-     "pim": 0,
-     "minors": 0,
-     "majors": 0,
-     "misconducts": 0,
-     "gameMisconducts": 0,
-     "matchPenalties": 0
-    },
-    {
-     "player": {
-      "id": 42302,
-      "first": "Ahmed",
-      "last": "Musa",
-      "number": 19
-     },
-     "teamId": 35338,
-     "gp": 1,
-     "pim": 0,
-     "minors": 0,
-     "majors": 0,
-     "misconducts": 0,
-     "gameMisconducts": 0,
-     "matchPenalties": 0
-    },
-    {
-     "player": {
-      "id": 94375,
-      "first": "Peter",
-      "last": "Nagelstrasser",
-      "number": 26
-     },
-     "teamId": 35332,
-     "gp": 1,
-     "pim": 0,
-     "minors": 0,
-     "majors": 0,
-     "misconducts": 0,
-     "gameMisconducts": 0,
-     "matchPenalties": 0
-    },
-    {
-     "player": {
-      "id": 7278,
-      "first": "Fritz",
-      "last": "Jarmer",
-      "number": 33
-     },
-     "teamId": 35319,
-     "gp": 1,
-     "pim": 0,
-     "minors": 0,
-     "majors": 0,
-     "misconducts": 0,
-     "gameMisconducts": 0,
-     "matchPenalties": 0
-    },
-    {
-     "player": {
-      "id": 7155,
+      "id": 126846,
       "first": "Paul",
-      "last": "Connert",
-      "number": 25
-     },
-     "teamId": 35319,
-     "gp": 2,
-     "pim": 0,
-     "minors": 0,
-     "majors": 0,
-     "misconducts": 0,
-     "gameMisconducts": 0,
-     "matchPenalties": 0
-    },
-    {
-     "player": {
-      "id": 7297,
-      "first": "Rainer",
-      "last": "Wiskocil",
-      "number": 37
-     },
-     "teamId": 35319,
-     "gp": 2,
-     "pim": 0,
-     "minors": 0,
-     "majors": 0,
-     "misconducts": 0,
-     "gameMisconducts": 0,
-     "matchPenalties": 0
-    },
-    {
-     "player": {
-      "id": 67430,
-      "first": "Lisa",
-      "last": "Sacherer",
-      "number": 2
-     },
-     "teamId": 35319,
-     "gp": 2,
-     "pim": 0,
-     "minors": 0,
-     "majors": 0,
-     "misconducts": 0,
-     "gameMisconducts": 0,
-     "matchPenalties": 0
-    },
-    {
-     "player": {
-      "id": 147856,
-      "first": "Thomas Martin",
-      "last": "Holub",
-      "number": 76
-     },
-     "teamId": 35338,
-     "gp": 2,
-     "pim": 0,
-     "minors": 0,
-     "majors": 0,
-     "misconducts": 0,
-     "gameMisconducts": 0,
-     "matchPenalties": 0
-    },
-    {
-     "player": {
-      "id": 94403,
-      "first": "Klaus",
-      "last": "Bauernfeind",
-      "number": 92
-     },
-     "teamId": 35338,
-     "gp": 2,
-     "pim": 0,
-     "minors": 0,
-     "majors": 0,
-     "misconducts": 0,
-     "gameMisconducts": 0,
-     "matchPenalties": 0
-    },
-    {
-     "player": {
-      "id": 18157,
-      "first": "Tobias",
-      "last": "Kratzer",
-      "number": 37
-     },
-     "teamId": 35333,
-     "gp": 2,
-     "pim": 0,
-     "minors": 0,
-     "majors": 0,
-     "misconducts": 0,
-     "gameMisconducts": 0,
-     "matchPenalties": 0
-    },
-    {
-     "player": {
-      "id": 164609,
-      "first": "Otto",
-      "last": "Schoppik",
+      "last": "Riener",
       "number": 0
      },
      "teamId": 65662,
@@ -7817,9 +7792,57 @@
     },
     {
      "player": {
-      "id": 163471,
-      "first": "Thomas",
-      "last": "Friesacher",
+      "id": 17706,
+      "first": "Markus",
+      "last": "Baumgartner",
+      "number": 0
+     },
+     "teamId": 65662,
+     "gp": 2,
+     "pim": 0,
+     "minors": 0,
+     "majors": 0,
+     "misconducts": 0,
+     "gameMisconducts": 0,
+     "matchPenalties": 0
+    },
+    {
+     "player": {
+      "id": 163474,
+      "first": "Bernhard",
+      "last": "Macher",
+      "number": 0
+     },
+     "teamId": 65662,
+     "gp": 2,
+     "pim": 0,
+     "minors": 0,
+     "majors": 0,
+     "misconducts": 0,
+     "gameMisconducts": 0,
+     "matchPenalties": 0
+    },
+    {
+     "player": {
+      "id": 163470,
+      "first": "Wilhelm",
+      "last": "Franz",
+      "number": 0
+     },
+     "teamId": 65662,
+     "gp": 2,
+     "pim": 0,
+     "minors": 0,
+     "majors": 0,
+     "misconducts": 0,
+     "gameMisconducts": 0,
+     "matchPenalties": 0
+    },
+    {
+     "player": {
+      "id": 163473,
+      "first": "Stefan",
+      "last": "Leb",
       "number": 0
      },
      "teamId": 65662,
@@ -7849,76 +7872,12 @@
     },
     {
      "player": {
-      "id": 50981,
-      "first": "Christian",
-      "last": "Parushev",
-      "number": 0
+      "id": 94375,
+      "first": "Peter",
+      "last": "Nagelstrasser",
+      "number": 26
      },
-     "teamId": 65662,
-     "gp": 2,
-     "pim": 0,
-     "minors": 0,
-     "majors": 0,
-     "misconducts": 0,
-     "gameMisconducts": 0,
-     "matchPenalties": 0
-    },
-    {
-     "player": {
-      "id": 165324,
-      "first": "Michael",
-      "last": "Pötscher",
-      "number": 0
-     },
-     "teamId": 65662,
-     "gp": 2,
-     "pim": 0,
-     "minors": 0,
-     "majors": 0,
-     "misconducts": 0,
-     "gameMisconducts": 0,
-     "matchPenalties": 0
-    },
-    {
-     "player": {
-      "id": 126848,
-      "first": "Mario",
-      "last": "Taschwer",
-      "number": 28
-     },
-     "teamId": 35338,
-     "gp": 2,
-     "pim": 0,
-     "minors": 0,
-     "majors": 0,
-     "misconducts": 0,
-     "gameMisconducts": 0,
-     "matchPenalties": 0
-    },
-    {
-     "player": {
-      "id": 94588,
-      "first": "Benedikt",
-      "last": "Tutzer",
-      "number": 53
-     },
-     "teamId": 35338,
-     "gp": 2,
-     "pim": 0,
-     "minors": 0,
-     "majors": 0,
-     "misconducts": 0,
-     "gameMisconducts": 0,
-     "matchPenalties": 0
-    },
-    {
-     "player": {
-      "id": 94416,
-      "first": "Martin",
-      "last": "Schulz",
-      "number": 4
-     },
-     "teamId": 35338,
+     "teamId": 35332,
      "gp": 2,
      "pim": 0,
      "minors": 0,
@@ -7961,10 +7920,26 @@
     },
     {
      "player": {
-      "id": 182275,
-      "first": "Hannes",
-      "last": "Schweiger",
-      "number": 32
+      "id": 147856,
+      "first": "Thomas Martin",
+      "last": "Holub",
+      "number": 76
+     },
+     "teamId": 35338,
+     "gp": 2,
+     "pim": 0,
+     "minors": 0,
+     "majors": 0,
+     "misconducts": 0,
+     "gameMisconducts": 0,
+     "matchPenalties": 0
+    },
+    {
+     "player": {
+      "id": 7297,
+      "first": "Rainer",
+      "last": "Wiskocil",
+      "number": 37
      },
      "teamId": 35319,
      "gp": 2,
@@ -7977,12 +7952,12 @@
     },
     {
      "player": {
-      "id": 7200,
-      "first": "Gerhard",
-      "last": "Wastl",
-      "number": 0
+      "id": 67430,
+      "first": "Lisa",
+      "last": "Sacherer",
+      "number": 2
      },
-     "teamId": 35332,
+     "teamId": 35319,
      "gp": 2,
      "pim": 0,
      "minors": 0,
@@ -7993,12 +7968,12 @@
     },
     {
      "player": {
-      "id": 163193,
-      "first": "Moritz",
-      "last": "Satran",
-      "number": 31
+      "id": 94403,
+      "first": "Klaus",
+      "last": "Bauernfeind",
+      "number": 92
      },
-     "teamId": 35332,
+     "teamId": 35338,
      "gp": 2,
      "pim": 0,
      "minors": 0,
@@ -8009,12 +7984,12 @@
     },
     {
      "player": {
-      "id": 19158,
-      "first": "Bernd",
-      "last": "Martin",
-      "number": 73
+      "id": 7155,
+      "first": "Paul",
+      "last": "Connert",
+      "number": 25
      },
-     "teamId": 35332,
+     "teamId": 35319,
      "gp": 2,
      "pim": 0,
      "minors": 0,
@@ -8025,12 +8000,60 @@
     },
     {
      "player": {
-      "id": 7227,
-      "first": "Herwig",
-      "last": "Debriacher",
-      "number": 13
+      "id": 126848,
+      "first": "Mario",
+      "last": "Taschwer",
+      "number": 28
      },
-     "teamId": 35332,
+     "teamId": 35338,
+     "gp": 2,
+     "pim": 0,
+     "minors": 0,
+     "majors": 0,
+     "misconducts": 0,
+     "gameMisconducts": 0,
+     "matchPenalties": 0
+    },
+    {
+     "player": {
+      "id": 94588,
+      "first": "Benedikt",
+      "last": "Tutzer",
+      "number": 53
+     },
+     "teamId": 35338,
+     "gp": 2,
+     "pim": 0,
+     "minors": 0,
+     "majors": 0,
+     "misconducts": 0,
+     "gameMisconducts": 0,
+     "matchPenalties": 0
+    },
+    {
+     "player": {
+      "id": 18157,
+      "first": "Tobias",
+      "last": "Kratzer",
+      "number": 37
+     },
+     "teamId": 35333,
+     "gp": 2,
+     "pim": 0,
+     "minors": 0,
+     "majors": 0,
+     "misconducts": 0,
+     "gameMisconducts": 0,
+     "matchPenalties": 0
+    },
+    {
+     "player": {
+      "id": 94416,
+      "first": "Martin",
+      "last": "Schulz",
+      "number": 4
+     },
+     "teamId": 35338,
      "gp": 2,
      "pim": 0,
      "minors": 0,
@@ -8111,6 +8134,38 @@
       "number": 48
      },
      "teamId": 35333,
+     "gp": 2,
+     "pim": 0,
+     "minors": 0,
+     "majors": 0,
+     "misconducts": 0,
+     "gameMisconducts": 0,
+     "matchPenalties": 0
+    },
+    {
+     "player": {
+      "id": 182275,
+      "first": "Hannes",
+      "last": "Schweiger",
+      "number": 32
+     },
+     "teamId": 35319,
+     "gp": 2,
+     "pim": 0,
+     "minors": 0,
+     "majors": 0,
+     "misconducts": 0,
+     "gameMisconducts": 0,
+     "matchPenalties": 0
+    },
+    {
+     "player": {
+      "id": 19158,
+      "first": "Bernd",
+      "last": "Martin",
+      "number": 73
+     },
+     "teamId": 35332,
      "gp": 2,
      "pim": 0,
      "minors": 0,
@@ -8617,42 +8672,10 @@
     },
     {
      "player": {
-      "id": 26659,
-      "first": "Mario",
-      "last": "Brunner",
-      "number": 53
-     },
-     "teamId": 35333,
-     "gp": 3,
-     "pim": 0,
-     "minors": 0,
-     "majors": 0,
-     "misconducts": 0,
-     "gameMisconducts": 0,
-     "matchPenalties": 0
-    },
-    {
-     "player": {
-      "id": 163410,
-      "first": "Janina",
-      "last": "Wagner",
-      "number": 25
-     },
-     "teamId": 35333,
-     "gp": 3,
-     "pim": 0,
-     "minors": 0,
-     "majors": 0,
-     "misconducts": 0,
-     "gameMisconducts": 0,
-     "matchPenalties": 0
-    },
-    {
-     "player": {
-      "id": 150015,
-      "first": "Maximilian",
-      "last": "Riedel",
-      "number": 28
+      "id": 1149,
+      "first": "Jonathan",
+      "last": "Gassler",
+      "number": 22
      },
      "teamId": 35332,
      "gp": 3,
@@ -8665,10 +8688,10 @@
     },
     {
      "player": {
-      "id": 94372,
-      "first": "Martin",
-      "last": "Hofer",
-      "number": 70
+      "id": 7200,
+      "first": "Gerhard",
+      "last": "Wastl",
+      "number": 0
      },
      "teamId": 35332,
      "gp": 3,
@@ -8697,10 +8720,10 @@
     },
     {
      "player": {
-      "id": 1149,
-      "first": "Jonathan",
-      "last": "Gassler",
-      "number": 22
+      "id": 163193,
+      "first": "Moritz",
+      "last": "Satran",
+      "number": 31
      },
      "teamId": 35332,
      "gp": 3,
@@ -8713,10 +8736,26 @@
     },
     {
      "player": {
-      "id": 17713,
-      "first": "Helmut",
-      "last": "Schaschl",
-      "number": 9
+      "id": 26659,
+      "first": "Mario",
+      "last": "Brunner",
+      "number": 53
+     },
+     "teamId": 35333,
+     "gp": 3,
+     "pim": 0,
+     "minors": 0,
+     "majors": 0,
+     "misconducts": 0,
+     "gameMisconducts": 0,
+     "matchPenalties": 0
+    },
+    {
+     "player": {
+      "id": 7227,
+      "first": "Herwig",
+      "last": "Debriacher",
+      "number": 13
      },
      "teamId": 35332,
      "gp": 3,
@@ -8729,10 +8768,26 @@
     },
     {
      "player": {
-      "id": 146733,
-      "first": "David",
-      "last": "Andorfer",
-      "number": 71
+      "id": 163410,
+      "first": "Janina",
+      "last": "Wagner",
+      "number": 25
+     },
+     "teamId": 35333,
+     "gp": 3,
+     "pim": 0,
+     "minors": 0,
+     "majors": 0,
+     "misconducts": 0,
+     "gameMisconducts": 0,
+     "matchPenalties": 0
+    },
+    {
+     "player": {
+      "id": 94584,
+      "first": "Helge",
+      "last": "Herglotz",
+      "number": 30
      },
      "teamId": 35338,
      "gp": 3,
@@ -8761,13 +8816,125 @@
     },
     {
      "player": {
-      "id": 94584,
-      "first": "Helge",
-      "last": "Herglotz",
-      "number": 30
+      "id": 146733,
+      "first": "David",
+      "last": "Andorfer",
+      "number": 71
      },
      "teamId": 35338,
      "gp": 3,
+     "pim": 0,
+     "minors": 0,
+     "majors": 0,
+     "misconducts": 0,
+     "gameMisconducts": 0,
+     "matchPenalties": 0
+    },
+    {
+     "player": {
+      "id": 50981,
+      "first": "Christian",
+      "last": "Parushev",
+      "number": 0
+     },
+     "teamId": 65662,
+     "gp": 3,
+     "pim": 0,
+     "minors": 0,
+     "majors": 0,
+     "misconducts": 0,
+     "gameMisconducts": 0,
+     "matchPenalties": 0
+    },
+    {
+     "player": {
+      "id": 165324,
+      "first": "Michael",
+      "last": "Pötscher",
+      "number": 0
+     },
+     "teamId": 65662,
+     "gp": 3,
+     "pim": 0,
+     "minors": 0,
+     "majors": 0,
+     "misconducts": 0,
+     "gameMisconducts": 0,
+     "matchPenalties": 0
+    },
+    {
+     "player": {
+      "id": 163471,
+      "first": "Thomas",
+      "last": "Friesacher",
+      "number": 0
+     },
+     "teamId": 65662,
+     "gp": 3,
+     "pim": 0,
+     "minors": 0,
+     "majors": 0,
+     "misconducts": 0,
+     "gameMisconducts": 0,
+     "matchPenalties": 0
+    },
+    {
+     "player": {
+      "id": 164609,
+      "first": "Otto",
+      "last": "Schoppik",
+      "number": 0
+     },
+     "teamId": 65662,
+     "gp": 3,
+     "pim": 0,
+     "minors": 0,
+     "majors": 0,
+     "misconducts": 0,
+     "gameMisconducts": 0,
+     "matchPenalties": 0
+    },
+    {
+     "player": {
+      "id": 17713,
+      "first": "Helmut",
+      "last": "Schaschl",
+      "number": 9
+     },
+     "teamId": 35332,
+     "gp": 4,
+     "pim": 0,
+     "minors": 0,
+     "majors": 0,
+     "misconducts": 0,
+     "gameMisconducts": 0,
+     "matchPenalties": 0
+    },
+    {
+     "player": {
+      "id": 150015,
+      "first": "Maximilian",
+      "last": "Riedel",
+      "number": 28
+     },
+     "teamId": 35332,
+     "gp": 4,
+     "pim": 0,
+     "minors": 0,
+     "majors": 0,
+     "misconducts": 0,
+     "gameMisconducts": 0,
+     "matchPenalties": 0
+    },
+    {
+     "player": {
+      "id": 94372,
+      "first": "Martin",
+      "last": "Hofer",
+      "number": 70
+     },
+     "teamId": 35332,
+     "gp": 4,
      "pim": 0,
      "minors": 0,
      "majors": 0,
@@ -8987,26 +9154,6 @@
    "teams": [
     {
      "team": {
-      "id": 65662,
-      "short": "DRA",
-      "name": "EHC Donaufeld Dragons",
-      "logo": "logos/65662.png"
-     },
-     "gp": 2,
-     "ppChances": 7,
-     "ppGoals": 2,
-     "ppPct": 28.57,
-     "pkSituations": 3,
-     "ppGoalsAgainst": 0,
-     "pkPct": 100,
-     "shGoalsFor": 0,
-     "shGoalsAgainst": 0,
-     "pim": 12,
-     "minors": 4,
-     "majors": 0
-    },
-    {
-     "team": {
       "id": 41233,
       "short": "TFL2",
       "name": "Teifl 2",
@@ -9087,6 +9234,26 @@
     },
     {
      "team": {
+      "id": 65662,
+      "short": "DRA",
+      "name": "EHC Donaufeld Dragons",
+      "logo": "logos/65662.png"
+     },
+     "gp": 3,
+     "ppChances": 10,
+     "ppGoals": 2,
+     "ppPct": 20,
+     "pkSituations": 3,
+     "ppGoalsAgainst": 0,
+     "pkPct": 100,
+     "shGoalsFor": 0,
+     "shGoalsAgainst": 0,
+     "pim": 12,
+     "minors": 4,
+     "majors": 0
+    },
+    {
+     "team": {
       "id": 35328,
       "short": "TST",
       "name": "HC Transistor Josifgrad",
@@ -9152,17 +9319,17 @@
       "name": "EC Carinthian Seahawks",
       "logo": "logos/35332.png"
      },
-     "gp": 3,
+     "gp": 4,
      "ppChances": 7,
      "ppGoals": 0,
      "ppPct": 0,
-     "pkSituations": 10,
+     "pkSituations": 13,
      "ppGoalsAgainst": 1,
-     "pkPct": 90,
+     "pkPct": 92.31,
      "shGoalsFor": 1,
      "shGoalsAgainst": 0,
-     "pim": 30,
-     "minors": 10,
+     "pim": 39,
+     "minors": 13,
      "majors": 0
     }
    ]
