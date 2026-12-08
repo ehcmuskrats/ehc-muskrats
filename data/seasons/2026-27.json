@@ -11,7 +11,7 @@
   ],
   "muskratsPlays": true,
   "frozen": false,
-  "lastSynced": "2026-12-06T23:04:41.947Z"
+  "lastSynced": "2026-12-08T00:13:38.413Z"
  },
  "games": [
   {
@@ -989,8 +989,8 @@
    "divisionName": "Grunddurchgang",
    "name": "Spiel 22",
    "date": "2026-12-19",
-   "time": null,
-   "timestamp": 1797707100000,
+   "time": "20:15",
+   "timestamp": 1797707700000,
    "venue": "Wien - neuro.io arena Halle 3",
    "home": {
     "id": 41233,
@@ -1077,8 +1077,8 @@
    "divisionName": "Grunddurchgang",
    "name": "Spiel 25",
    "date": "2027-01-12",
-   "time": null,
-   "timestamp": 1799788800000,
+   "time": "21:15",
+   "timestamp": 1799784900000,
    "venue": "Wien - neuro.io arena Haupthalle",
    "home": {
     "id": 35329,
@@ -1115,14 +1115,102 @@
    "hasReport": false
   },
   {
+   "id": "532c8d52-2fe9-4866-869f-b3c4593f2faa",
+   "season": "2026-27",
+   "divisionId": 22591,
+   "divisionName": "Grunddurchgang",
+   "name": "Spiel 26",
+   "date": "2027-01-17",
+   "time": "17:45",
+   "timestamp": 1800204300000,
+   "venue": "Wien - Wiener Stadthalle C",
+   "home": {
+    "id": 35332,
+    "short": "CSH",
+    "name": "EC Carinthian Seahawks",
+    "logo": "logos/35332.png"
+   },
+   "away": {
+    "id": 35328,
+    "short": "TST",
+    "name": "HC Transistor Josifgrad",
+    "logo": "logos/35328.png"
+   },
+   "homeScore": null,
+   "awayScore": null,
+   "periods": [
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     0
+    ]
+   ],
+   "overtime": false,
+   "shootout": false,
+   "status": "scheduled",
+   "playoff": null,
+   "hasReport": false
+  },
+  {
+   "id": "078b3f8f-4cda-4ee0-9f4a-c9f42c8260f7",
+   "season": "2026-27",
+   "divisionId": 22591,
+   "divisionName": "Grunddurchgang",
+   "name": "Spiel 28",
+   "date": "2027-01-17",
+   "time": "19:35",
+   "timestamp": 1800210900000,
+   "venue": "Wien - neuro.io arena Halle 3",
+   "home": {
+    "id": 41233,
+    "short": "TFL2",
+    "name": "Teifl 2",
+    "logo": "logos/41233.png"
+   },
+   "away": {
+    "id": 35319,
+    "short": "DUK",
+    "name": "EHC Vienna Ducks",
+    "logo": "logos/35319.png"
+   },
+   "homeScore": null,
+   "awayScore": null,
+   "periods": [
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     0
+    ]
+   ],
+   "overtime": false,
+   "shootout": false,
+   "status": "scheduled",
+   "playoff": null,
+   "hasReport": false
+  },
+  {
    "id": "bd545308-4fab-494a-96aa-779900b82c6d",
    "season": "2026-27",
    "divisionId": 22591,
    "divisionName": "Grunddurchgang",
-   "name": null,
-   "date": null,
-   "time": null,
-   "timestamp": null,
+   "name": "Spiel 27",
+   "date": "2027-01-17",
+   "time": "20:55",
+   "timestamp": 1800215700000,
    "venue": null,
    "home": {
     "id": 35333,
@@ -1154,69 +1242,25 @@
    ],
    "overtime": false,
    "shootout": false,
-   "status": "tbd",
+   "status": "scheduled",
    "playoff": null,
    "hasReport": false
   },
   {
-   "id": "8e04a444-e53b-4bcf-8fa8-080ef15e721a",
+   "id": "3511d7af-56e6-40f7-8fab-17027e58642d",
    "season": "2026-27",
    "divisionId": 22591,
    "divisionName": "Grunddurchgang",
-   "name": null,
-   "date": null,
-   "time": null,
-   "timestamp": null,
-   "venue": null,
+   "name": "Spiel 32",
+   "date": "2027-01-21",
+   "time": "19:15",
+   "timestamp": 1800555300000,
+   "venue": "Wien - neuro.io arena Haupthalle",
    "home": {
-    "id": 35328,
-    "short": "TST",
-    "name": "HC Transistor Josifgrad",
-    "logo": "logos/35328.png"
-   },
-   "away": {
-    "id": 35338,
-    "short": "WSC2",
-    "name": "Wiener Sport-Club 2",
-    "logo": "logos/35338.png"
-   },
-   "homeScore": null,
-   "awayScore": null,
-   "periods": [
-    [
-     0,
-     0
-    ],
-    [
-     0,
-     0
-    ],
-    [
-     0,
-     0
-    ]
-   ],
-   "overtime": false,
-   "shootout": false,
-   "status": "tbd",
-   "playoff": null,
-   "hasReport": false
-  },
-  {
-   "id": "532c8d52-2fe9-4866-869f-b3c4593f2faa",
-   "season": "2026-27",
-   "divisionId": 22591,
-   "divisionName": "Grunddurchgang",
-   "name": null,
-   "date": null,
-   "time": null,
-   "timestamp": null,
-   "venue": null,
-   "home": {
-    "id": 35328,
-    "short": "TST",
-    "name": "HC Transistor Josifgrad",
-    "logo": "logos/35328.png"
+    "id": 35333,
+    "short": "RAN",
+    "name": "EHC Vienna Rangers",
+    "logo": "logos/35333.png"
    },
    "away": {
     "id": 35332,
@@ -1242,7 +1286,7 @@
    ],
    "overtime": false,
    "shootout": false,
-   "status": "tbd",
+   "status": "scheduled",
    "playoff": null,
    "hasReport": false
   },
@@ -1251,22 +1295,22 @@
    "season": "2026-27",
    "divisionId": 22591,
    "divisionName": "Grunddurchgang",
-   "name": null,
-   "date": null,
-   "time": null,
-   "timestamp": null,
-   "venue": null,
+   "name": "Spiel 29",
+   "date": "2027-01-22",
+   "time": "19:45",
+   "timestamp": 1800643500000,
+   "venue": "Wien - neuro.io arena Haupthalle",
    "home": {
-    "id": 35329,
-    "short": "UNO",
-    "name": "Vienna International Hockey Club",
-    "logo": "logos/35329.png"
-   },
-   "away": {
     "id": 35319,
     "short": "DUK",
     "name": "EHC Vienna Ducks",
     "logo": "logos/35319.png"
+   },
+   "away": {
+    "id": 35329,
+    "short": "UNO",
+    "name": "Vienna International Hockey Club",
+    "logo": "logos/35329.png"
    },
    "homeScore": null,
    "awayScore": null,
@@ -1286,12 +1330,100 @@
    ],
    "overtime": false,
    "shootout": false,
-   "status": "tbd",
+   "status": "scheduled",
+   "playoff": null,
+   "hasReport": false
+  },
+  {
+   "id": "73022cd3-a105-4e23-a703-0c2b23604f69",
+   "season": "2026-27",
+   "divisionId": 22591,
+   "divisionName": "Grunddurchgang",
+   "name": "Spiel 30",
+   "date": "2027-01-23",
+   "time": "20:45",
+   "timestamp": 1800733500000,
+   "venue": "Wien - neuro.io arena Haupthalle",
+   "home": {
+    "id": 35325,
+    "short": "MUS",
+    "name": "EHC Muscrats",
+    "logo": "logos/35325.png"
+   },
+   "away": {
+    "id": 41233,
+    "short": "TFL2",
+    "name": "Teifl 2",
+    "logo": "logos/41233.png"
+   },
+   "homeScore": null,
+   "awayScore": null,
+   "periods": [
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     0
+    ]
+   ],
+   "overtime": false,
+   "shootout": false,
+   "status": "scheduled",
    "playoff": null,
    "hasReport": false
   },
   {
    "id": "dd1b1f5e-92d2-4572-bf65-e1ba55d562b2",
+   "season": "2026-27",
+   "divisionId": 22591,
+   "divisionName": "Grunddurchgang",
+   "name": "Spiel 31",
+   "date": "2027-01-24",
+   "time": "20:35",
+   "timestamp": 1800819300000,
+   "venue": "Wien - neuro.io arena Halle 3",
+   "home": {
+    "id": 35338,
+    "short": "WSC2",
+    "name": "Wiener Sport-Club 2",
+    "logo": "logos/35338.png"
+   },
+   "away": {
+    "id": 65662,
+    "short": "DRA",
+    "name": "EHC Donaufeld Dragons",
+    "logo": "logos/65662.png"
+   },
+   "homeScore": null,
+   "awayScore": null,
+   "periods": [
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     0
+    ]
+   ],
+   "overtime": false,
+   "shootout": false,
+   "status": "scheduled",
+   "playoff": null,
+   "hasReport": false
+  },
+  {
+   "id": "8e04a444-e53b-4bcf-8fa8-080ef15e721a",
    "season": "2026-27",
    "divisionId": 22591,
    "divisionName": "Grunddurchgang",
@@ -1301,10 +1433,10 @@
    "timestamp": null,
    "venue": null,
    "home": {
-    "id": 65662,
-    "short": "DRA",
-    "name": "EHC Donaufeld Dragons",
-    "logo": "logos/65662.png"
+    "id": 35328,
+    "short": "TST",
+    "name": "HC Transistor Josifgrad",
+    "logo": "logos/35328.png"
    },
    "away": {
     "id": 35338,
@@ -1379,50 +1511,6 @@
    "hasReport": false
   },
   {
-   "id": "73022cd3-a105-4e23-a703-0c2b23604f69",
-   "season": "2026-27",
-   "divisionId": 22591,
-   "divisionName": "Grunddurchgang",
-   "name": null,
-   "date": null,
-   "time": null,
-   "timestamp": null,
-   "venue": null,
-   "home": {
-    "id": 35325,
-    "short": "MUS",
-    "name": "EHC Muscrats",
-    "logo": "logos/35325.png"
-   },
-   "away": {
-    "id": 41233,
-    "short": "TFL2",
-    "name": "Teifl 2",
-    "logo": "logos/41233.png"
-   },
-   "homeScore": null,
-   "awayScore": null,
-   "periods": [
-    [
-     0,
-     0
-    ],
-    [
-     0,
-     0
-    ],
-    [
-     0,
-     0
-    ]
-   ],
-   "overtime": false,
-   "shootout": false,
-   "status": "tbd",
-   "playoff": null,
-   "hasReport": false
-  },
-  {
    "id": "c5424d94-d739-4d69-8158-89785b9c6403",
    "season": "2026-27",
    "divisionId": 22591,
@@ -1467,50 +1555,6 @@
    "hasReport": false
   },
   {
-   "id": "078b3f8f-4cda-4ee0-9f4a-c9f42c8260f7",
-   "season": "2026-27",
-   "divisionId": 22591,
-   "divisionName": "Grunddurchgang",
-   "name": null,
-   "date": null,
-   "time": null,
-   "timestamp": null,
-   "venue": null,
-   "home": {
-    "id": 41233,
-    "short": "TFL2",
-    "name": "Teifl 2",
-    "logo": "logos/41233.png"
-   },
-   "away": {
-    "id": 35319,
-    "short": "DUK",
-    "name": "EHC Vienna Ducks",
-    "logo": "logos/35319.png"
-   },
-   "homeScore": null,
-   "awayScore": null,
-   "periods": [
-    [
-     0,
-     0
-    ],
-    [
-     0,
-     0
-    ],
-    [
-     0,
-     0
-    ]
-   ],
-   "overtime": false,
-   "shootout": false,
-   "status": "tbd",
-   "playoff": null,
-   "hasReport": false
-  },
-  {
    "id": "8e0cd557-4bdb-4196-8e6e-ea67e0fd777b",
    "season": "2026-27",
    "divisionId": 22591,
@@ -1531,50 +1575,6 @@
     "short": "RAN",
     "name": "EHC Vienna Rangers",
     "logo": "logos/35333.png"
-   },
-   "homeScore": null,
-   "awayScore": null,
-   "periods": [
-    [
-     0,
-     0
-    ],
-    [
-     0,
-     0
-    ],
-    [
-     0,
-     0
-    ]
-   ],
-   "overtime": false,
-   "shootout": false,
-   "status": "tbd",
-   "playoff": null,
-   "hasReport": false
-  },
-  {
-   "id": "3511d7af-56e6-40f7-8fab-17027e58642d",
-   "season": "2026-27",
-   "divisionId": 22591,
-   "divisionName": "Grunddurchgang",
-   "name": null,
-   "date": null,
-   "time": null,
-   "timestamp": null,
-   "venue": null,
-   "home": {
-    "id": 35333,
-    "short": "RAN",
-    "name": "EHC Vienna Rangers",
-    "logo": "logos/35333.png"
-   },
-   "away": {
-    "id": 35332,
-    "short": "CSH",
-    "name": "EC Carinthian Seahawks",
-    "logo": "logos/35332.png"
    },
    "homeScore": null,
    "awayScore": null,
