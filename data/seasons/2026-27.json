@@ -11,7 +11,7 @@
   ],
   "muskratsPlays": true,
   "frozen": false,
-  "lastSynced": "2026-12-08T00:13:38.413Z"
+  "lastSynced": "2026-12-08T23:23:27.675Z"
  },
  "games": [
   {
@@ -2568,7 +2568,7 @@
       "id": 183404,
       "first": "Norbert",
       "last": "Lehotzky",
-      "number": 0
+      "number": 37
      },
      "teamId": 35328,
      "position": "F",
@@ -2757,7 +2757,7 @@
       "id": 7200,
       "first": "Gerhard",
       "last": "Wastl",
-      "number": 0
+      "number": 3
      },
      "teamId": 35332,
      "position": "F",
@@ -8573,7 +8573,7 @@
       "id": 7200,
       "first": "Gerhard",
       "last": "Wastl",
-      "number": 0
+      "number": 3
      },
      "teamId": 35332,
      "gp": 3,
@@ -9037,7 +9037,7 @@
       "id": 183404,
       "first": "Norbert",
       "last": "Lehotzky",
-      "number": 0
+      "number": 37
      },
      "teamId": 35328,
      "gp": 4,
