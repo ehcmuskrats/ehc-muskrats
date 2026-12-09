@@ -80,8 +80,8 @@ if (recent.length) {
 if (h2hT.gp > 0)
   summary.push(
     de
-      ? `Bisher ${h2hT.gp} ${h2hT.gp === 1 ? 'Duell' : 'Duelle'} mit ${oppName} brachten ${h2hT.w} ${h2hT.w === 1 ? 'Sieg' : 'Siege'}, ${h2hT.l} ${h2hT.l === 1 ? 'Niederlage' : 'Niederlagen'}${h2hT.t ? `, ${h2hT.t} Unentschieden` : ''}.`
-      : `All-time against ${oppName}, the Muskrats have played ${h2hT.gp} ${h2hT.gp === 1 ? 'game' : 'games'} with ${h2hT.w} ${h2hT.w === 1 ? 'win' : 'wins'}, ${h2hT.l} ${h2hT.l === 1 ? 'loss' : 'losses'}${h2hT.t ? `, ${h2hT.t} ${h2hT.t === 1 ? 'tie' : 'ties'}` : ''}.`,
+      ? `Bisher ${h2hT.gp} ${h2hT.gp === 1 ? 'Duell' : 'Duelle'} mit ${oppName}: ${h2hT.w} ${h2hT.w === 1 ? 'Sieg' : 'Siege'}, ${h2hT.l} ${h2hT.l === 1 ? 'Niederlage' : 'Niederlagen'}${h2hT.t ? `, ${h2hT.t} Unentschieden` : ''}.`
+      : `All-time against ${oppName}: ${h2hT.gp} ${h2hT.gp === 1 ? 'game' : 'games'}, ${h2hT.w} ${h2hT.w === 1 ? 'win' : 'wins'}, ${h2hT.l} ${h2hT.l === 1 ? 'loss' : 'losses'}${h2hT.t ? `, ${h2hT.t} ${h2hT.t === 1 ? 'tie' : 'ties'}` : ''}.`,
   );
 else summary.push(de ? `Es ist das erste Duell mit ${oppName}.` : `It is the first meeting with ${oppName}.`);
 if (stake) summary.push(stake);
