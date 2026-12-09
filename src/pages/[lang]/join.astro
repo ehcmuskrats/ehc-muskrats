@@ -79,8 +79,8 @@ const facts = [
   [
     t('join.level'),
     de
-      ? 'Wir spielen in der Wiener Landesliga 4, der Einstiegsliga des WEHV. Gespielt wird Non-Contact, also ohne Bodychecks. Auch Einsteigerinnen und Einsteiger sind willkommen: Eislaufen musst du können, Hockey-Erfahrung ist ein Plus. Bei uns lernst du dazu und verbesserst deine Skills im Training mit dem Team.'
-      : "We play in the Wiener Landesliga 4, the WEHV's entry-level league. It's non-contact, so there's no body checking. Beginners are welcome too: you need to be able to skate, and hockey experience is a plus. You'll learn and sharpen your skills in practice with the team.",
+      ? 'Wir spielen in der Wiener Landesliga 4, der Einstiegsliga des WEHV. Gespielt wird Non-Contact, also ohne Bodychecks. Auch Einsteigerinnen und Einsteiger sind willkommen. Eislaufen musst du können, Hockey-Erfahrung ist ein Plus. Bei uns lernst du dazu und verbesserst deine Skills im Training mit dem Team.'
+      : "We play in the Wiener Landesliga 4, the WEHV's entry-level league. It's non-contact, so there's no body checking. Beginners are welcome too. You need to be able to skate, and hockey experience is a plus. You'll learn and sharpen your skills in practice with the team.",
   ],
   [t('join.rink'), rink],
   [t('join.practice'), t('join.practiceText')],
@@ -94,26 +94,26 @@ const facts = [
 
 const steps = de
   ? [
-      ['Schreib uns', 'Eine kurze E-Mail (Button oben) oder eine Nachricht auf Facebook genügt: wer du bist und wie lange du schon eisläufst oder Eishockey spielst.'],
+      ['Schreib uns', 'Eine kurze E-Mail oder eine Nachricht auf Facebook genügt. Sag uns, wer du bist und wie lange du schon eisläufst oder Eishockey spielst.'],
       ['Training ausmachen', 'Wir schicken dir Uhrzeit und Halle. Trainiert wird montagabends in der neuro.io arena.'],
-      ['Lern die Muskrats kennen', 'Dein erstes Training ist gratis: mitspielen und das Team kennenlernen.'],
-      ['Werde ein Muskrat', 'Wenn es für beide Seiten passt: Saisonbeitrag zahlen, Trikot holen, die WEHV-Anmeldung erledigt der Verein.'],
+      ['Lern die Muskrats kennen', 'Dein erstes Training ist gratis. Spiel mit und lern das Team kennen.'],
+      ['Werde ein Muskrat', 'Wenn es für beide Seiten passt, zahlst du den Saisonbeitrag und holst dir dein Trikot. Die WEHV-Anmeldung erledigt der Verein.'],
     ]
   : [
-      ['Message us', 'A short email (button above) or a message on Facebook is enough: who you are and how long you have been skating or playing hockey.'],
+      ['Message us', 'A short email or a message on Facebook is enough. Tell us who you are and how long you have been skating or playing hockey.'],
       ['Set up a practice', 'We send you the time and the rink. Practice is on Monday evenings at the neuro.io arena.'],
-      ['Meet the Muskrats', 'Your first practice is free: skate with us and get to know the team.'],
-      ['Become a Muskrat', "If it's a good fit for both sides: pay the season fee, get your jersey, and the club handles your WEHV registration."],
+      ['Meet the Muskrats', 'Your first practice is free, so come skate with us and get to know the team.'],
+      ['Become a Muskrat', "If it's a good fit for both sides, you pay the season fee and get your jersey. The club handles your WEHV registration."],
     ];
 
 // FAQ: plain answers (also used for the FAQPage structured data).
 const faq = de
   ? [
       ['Wer kann bei den EHC Muskrats mitspielen?', 'Alle ab 15 Jahren, egal welches Geschlecht, die eislaufen können. Auch Einsteigerinnen und Einsteiger sind willkommen. Wir sind ein Amateur-Eishockeyteam in der Wiener Landesliga 4.'],
-      ['Wie gut muss ich sein?', 'Eislaufen musst du können, das ist die einzige Voraussetzung. Hockey-Erfahrung ist ein Plus, aber kein Muss: Wir spielen in der Einstiegsliga des WEHV, und im Training lernst du dazu und verbesserst deine Skills.'],
-      ['Wird mit Bodycheck gespielt?', 'Nein. Die Wiener Landesliga 4 ist eine Non-Contact-Liga: Bodychecks sind nicht erlaubt, anders als im klassischen Eishockey.'],
+      ['Wie gut muss ich sein?', 'Eislaufen musst du können, das ist die einzige Voraussetzung. Hockey-Erfahrung ist ein Plus, aber kein Muss. Wir spielen in der Einstiegsliga des WEHV, und im Training lernst du dazu und verbesserst deine Skills.'],
+      ['Wird mit Bodycheck gespielt?', 'Nein. Die Wiener Landesliga 4 ist eine Non-Contact-Liga. Bodychecks sind also nicht erlaubt, anders als im klassischen Eishockey.'],
       ['Kann ich zuerst ein Probetraining machen?', 'Ja, das erste Training ist immer gratis. Schreib uns eine E-Mail oder auf Facebook und wir sagen dir, wann und in welcher Halle trainiert wird.'],
-      ['Welche Ausrüstung brauche ich?', 'Deine eigene, komplette Eishockey-Ausrüstung: Schlittschuhe, Helm, Schützer, Handschuhe und Schläger. Das Teamtrikot kaufst du beim Verein.'],
+      ['Welche Ausrüstung brauche ich?', 'Du brauchst deine eigene, komplette Eishockey-Ausrüstung mit Schlittschuhen, Helm, Schützern, Handschuhen und Schläger. Das Teamtrikot kaufst du beim Verein.'],
       ['Was kostet es?', `Der Saisonbeitrag ${season} beträgt EUR ${fee}, inklusive Eiszeit für Training und Ligaspiele und der Anmeldung beim WEHV. Das Trikot kommt extra dazu. Das erste Training ist gratis.`],
       ['Wann und wo ist Training?', `Montagabend in der neuro.io arena (Attemsgasse 1, 1220 Wien, U1 Kagran). Uhrzeit und Halle ändern sich von Woche zu Woche, frag uns nach dem aktuellen Termin.`],
       ['Können Frauen mitspielen?', 'Ja. Bei uns sind alle Geschlechter willkommen.'],
@@ -125,10 +125,10 @@ const faq = de
     ]
   : [
       ['Who can play for EHC Muskrats?', 'Anyone aged 15 or over, of any gender, who can skate. Beginners are welcome too. We are an amateur ice hockey team in the Wiener Landesliga 4 in Vienna.'],
-      ['How good do I need to be?', "Being able to skate is the only requirement. Hockey experience is a plus but not a must: we play in the WEHV's entry-level league, and you'll learn and sharpen your skills in practice."],
-      ['Is there body checking?', 'No. The Wiener Landesliga 4 is a non-contact league: body checking is not allowed, unlike in regular ice hockey.'],
+      ['How good do I need to be?', "Being able to skate is the only requirement. Hockey experience is a plus but not a must. We play in the WEHV's entry-level league, and you'll learn and sharpen your skills in practice."],
+      ['Is there body checking?', 'No. The Wiener Landesliga 4 is a non-contact league, so body checking is not allowed, unlike in regular ice hockey.'],
       ['Can I try a practice first?', "Yes, your first practice is always free. Send us an email or a message on Facebook and we'll tell you when and on which rink we practice."],
-      ['What equipment do I need?', 'Your own full ice hockey gear: skates, helmet, pads, gloves and a stick. The team jersey is bought from the club.'],
+      ['What equipment do I need?', 'You need your own full ice hockey gear, meaning skates, helmet, pads, gloves and a stick. The team jersey is bought from the club.'],
       ['How much does it cost?', `The ${season} season fee is EUR ${fee}, including the ice time for practice and league games and your WEHV league registration. The jersey is extra. Your first practice is free.`],
       ['When and where is practice?', "Monday evenings at the neuro.io arena (Attemsgasse 1, 1220 Vienna, U1 Kagran). Times and rinks change from week to week, so ask us for this week's time."],
       ['Can women play?', 'Yes. Every gender is welcome.'],
@@ -143,10 +143,10 @@ const ld = [faqLd(faq.map(([q, a]) => ({ q, a })))];
 
 <Base
   lang={lang}
-  title={de ? 'Mitspielen: Eishockey spielen in Wien' : 'Join us: play ice hockey in Vienna'}
+  title={de ? 'Mitspielen · Eishockey spielen in Wien' : 'Join us · Play ice hockey in Vienna'}
   description={de
-    ? 'Eishockey spielen in Wien: Die EHC Muskrats (Wiener Landesliga 4) suchen Spielerinnen und Spieler ab 15, alle Geschlechter, auch Einsteiger. Non-Contact, erstes Training gratis, montags in der neuro.io arena.'
-    : 'Play ice hockey in Vienna: EHC Muskrats (Wiener Landesliga 4) welcome new players aged 15+, any gender, beginners too. Non-contact, first practice free, Monday evenings at the neuro.io arena.'}
+    ? 'Eishockey spielen in Wien. Die EHC Muskrats (Wiener Landesliga 4) suchen Spielerinnen und Spieler ab 15, alle Geschlechter, auch Einsteiger. Non-Contact, erstes Training gratis, montags in der neuro.io arena.'
+    : 'Play ice hockey in Vienna. EHC Muskrats (Wiener Landesliga 4) welcome new players aged 15+, any gender, beginners too. Non-contact, first practice free, Monday evenings at the neuro.io arena.'}
   path="join/"
   active="nav.join"
   jsonLd={ld}

@@ -42,8 +42,8 @@ const groups = (['forwards', 'defense', 'goalies', 'other'] as const)
 ---
 
 <Base lang={lang} title={`${t('roster.title')} ${seasonId.replace('-', '/')}`} path={Astro.params.season ? `roster/${seasonId}/` : 'roster/'} active="nav.roster" leagueData description={lang === 'de'
-    ? `Kader ${seasonId.replace('-', '/')} der EHC Muskrats (Wiener Landesliga 4): alle Spieler mit Nummer, Position und Statistiken.`
-    : `EHC Muskrats roster ${seasonId.replace('-', '/')} (Wiener Landesliga 4): every player with number, position and stats.`}>
+    ? `Kader ${seasonId.replace('-', '/')} der EHC Muskrats (Wiener Landesliga 4) mit allen Spielern, Nummern, Positionen und Statistiken.`
+    : `EHC Muskrats roster ${seasonId.replace('-', '/')} (Wiener Landesliga 4), with every player's number, position and stats.`}>
   <header class="page-head">
     <span class="tag">{t('common.season')} {seasonId.replace('-', '/')}</span>
     <h1>{t('roster.title')}</h1>

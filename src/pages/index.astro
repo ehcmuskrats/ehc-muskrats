@@ -34,7 +34,7 @@ const en = href('en');
     <link rel="alternate" hreflang="de" href={new URL(de, Astro.site).toString()} />
     <link rel="alternate" hreflang="en" href={new URL(en, Astro.site).toString()} />
     <link rel="alternate" hreflang="x-default" href={new URL(de, Astro.site).toString()} />
-    <meta name="description" content="EHC Muskrats: Amateur-Eishockey in Wien, Wiener Landesliga 4. Amateur ice hockey in Vienna." />
+    <meta name="description" content="EHC Muskrats, Amateur-Eishockey in Wien, Wiener Landesliga 4. Amateur ice hockey in Vienna." />
     <script is:inline define:vars={{ de, en }}>
       var l = (navigator.languages || [navigator.language || 'de'])[0] || 'de';
       location.replace(/^de/i.test(l) ? de : /^en/i.test(l) ? en : de);

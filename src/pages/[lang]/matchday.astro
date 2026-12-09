@@ -38,8 +38,8 @@ const halls = [...new Set(season.map((g) => hallOf(g.venue)).filter((h): h is st
 ---
 
 <Base lang={lang} title={de ? 'Spieltag-Infos' : 'Game Day info'} path="matchday/" active="nav.matchday" description={de
-    ? 'Eishockey live in Wien bei freiem Eintritt: Spieltag-Infos zu den EHC Muskrats in der neuro.io arena – Hallen, Hallenplan, Anreise und Parken.'
-    : 'Watch ice hockey in Vienna for free: game day info for EHC Muskrats at the neuro.io arena – halls, site plan, transport and parking.'}>
+    ? 'Eishockey live in Wien bei freiem Eintritt. Spieltag-Infos zu den EHC Muskrats in der neuro.io arena mit Hallen, Hallenplan, Anreise und Parken.'
+    : 'Watch ice hockey in Vienna for free. Game day info for EHC Muskrats at the neuro.io arena, with halls, site plan, transport and parking.'}>
   <header class="page-head">
     <span class="tag">{de ? 'Zuschauen' : 'Watch a game'}</span>
     <h1>{de ? 'Spieltag-Infos' : 'Game Day info'}</h1>
@@ -121,8 +121,8 @@ const halls = [...new Set(season.map((g) => hallOf(g.venue)).filter((h): h is st
             <p class="addr">{v.address}</p>
             {v.key === 'neuro-io-arena' && halls.length > 0 && (
               <p class="small dim">
-                {de ? 'Diese Saison spielen wir in: ' : 'This season we play in: '}
-                {halls.join(', ')}. {de ? 'Die Halle steht beim jeweiligen Spiel im Spielplan.' : 'The hall for each game is listed in the schedule.'}
+                {de ? 'Unsere Hallen diese Saison sind' : 'This season our games are in'}
+                {halls.length > 1 ? `${halls.slice(0, -1).join(', ')}${de ? ' und ' : ' and '}${halls.at(-1)}` : halls[0]}.{' '}{de ? 'Die Halle steht beim jeweiligen Spiel im Spielplan.' : 'The hall for each game is listed in the schedule.'}
               </p>
             )}
             {v.halls && v.halls.length > 0 && (

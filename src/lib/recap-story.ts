@@ -199,7 +199,7 @@ export function recapStory(game: Game, lang: Lang): string[] {
     facts.push(
       de
         ? `In Unterzahl blieben die Muskrats ohne Gegentor (${ts.pkKilled} von ${ts.pkSituations} überstanden).`
-        : `The penalty kill was perfect: ${ts.pkKilled} for ${ts.pkSituations}.`,
+        : `The penalty kill was perfect, ${ts.pkKilled} for ${ts.pkSituations}.`,
     );
   if (facts.length) out.push(facts.join(' '));
   return out;

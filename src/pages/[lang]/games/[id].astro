@@ -80,11 +80,11 @@ const roundLabel = g.playoff ? 'Playoffs' : roundName(g.divisionName, lang);
 const hasScore = g.status === 'final' && g.homeScore != null && g.awayScore != null;
 const metaDesc = hasScore
   ? lang === 'de'
-    ? `${teamName(g.home)} – ${teamName(g.away)} ${g.homeScore}:${g.awayScore} am ${formatDate(lang, g.date)} (${roundLabel}, ${venueName}): Tore, Strafen, Aufstellungen und Statistiken.`
-    : `${teamName(g.home)} vs ${teamName(g.away)} ${g.homeScore}–${g.awayScore} on ${formatDate(lang, g.date)} (${roundLabel}, ${venueName}): goals, penalties, line-ups and stats.`
+    ? `${teamName(g.home)} – ${teamName(g.away)} ${g.homeScore}:${g.awayScore} am ${formatDate(lang, g.date)} (${roundLabel}, ${venueName}). Tore, Strafen, Aufstellungen und Statistiken.`
+    : `${teamName(g.home)} vs ${teamName(g.away)} ${g.homeScore}–${g.awayScore} on ${formatDate(lang, g.date)} (${roundLabel}, ${venueName}). Goals, penalties, line-ups and stats.`
   : lang === 'de'
-    ? `${teamName(g.home)} – ${teamName(g.away)} am ${formatDate(lang, g.date, { weekday: true })}${g.time ? `, ${g.time}` : ''} (${venueName}): Vorschau, Anfahrt und Kalender. Eintritt frei.`
-    : `${teamName(g.home)} vs ${teamName(g.away)} on ${formatDate(lang, g.date, { weekday: true })}${g.time ? `, ${g.time}` : ''} (${venueName}): preview, directions and calendar. Free entry.`;
+    ? `${teamName(g.home)} – ${teamName(g.away)} am ${formatDate(lang, g.date, { weekday: true })}${g.time ? `, ${g.time}` : ''} (${venueName}). Vorschau, Anfahrt und Kalender. Eintritt frei.`
+    : `${teamName(g.home)} vs ${teamName(g.away)} on ${formatDate(lang, g.date, { weekday: true })}${g.time ? `, ${g.time}` : ''} (${venueName}). Preview, directions and calendar. Free entry.`;
 const ld = [gameLd(g, Astro.site, href(lang, `games/${g.id}/`), href(lang), lang)];
 const sections = game
   ? [

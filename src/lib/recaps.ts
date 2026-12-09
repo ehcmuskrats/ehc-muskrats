@@ -121,8 +121,8 @@ export function buildRecap(game: Game, lang: Lang): Recap | null {
     if (!gs.length) text = de ? `Keine Tore (${ours}:${theirs}).` : `No goals (${ours}–${theirs}).`;
     else {
       const parts: string[] = [];
-      if (mine.length) parts.push(de ? `Für die Muskrats trafen ${list(lang, mine)}` : `Muskrats goals: ${list(lang, mine)}`);
-      if (other.length) parts.push(de ? `für ${oppTeam.short || opp} ${list(lang, other)}` : `${oppTeam.short || opp}: ${list(lang, other)}`);
+      if (mine.length) parts.push(de ? `Für die Muskrats trafen ${list(lang, mine)}` : `Goals for the Muskrats by ${list(lang, mine)}`);
+      if (other.length) parts.push(de ? `für ${oppTeam.short || opp} ${list(lang, other)}` : `goals for ${oppTeam.short || opp} by ${list(lang, other)}`);
       text = de ? `${parts.join(', ')}. Drittelergebnis ${ours}:${theirs}.` : `${parts.join('; ')}. Period score ${ours}–${theirs}.`;
     }
     periods.push({ label, text });
@@ -158,7 +158,7 @@ export function buildRecap(game: Game, lang: Lang): Recap | null {
     turningPoints.push(de ? `Die Muskrats drehten einen Rückstand von ${-worst} ${worst === -1 ? 'Tor' : 'Toren'}.` : `The Muskrats came back from ${-worst} ${worst === -1 ? 'goal' : 'goals'} down.`);
   const pp = game.teamStats?.[usSide];
   if (pp && pp.ppChances > 0)
-    turningPoints.push(de ? `Power Play: ${pp.ppGoals} ${pp.ppGoals === 1 ? 'Tor' : 'Tore'} aus ${pp.ppChances} ${pp.ppChances === 1 ? 'Überzahlsituation' : 'Überzahlsituationen'}.` : `Power play: ${pp.ppGoals} for ${pp.ppChances}.`);
+    turningPoints.push(de ? `Im Power Play ${pp.ppGoals} ${pp.ppGoals === 1 ? 'Tor' : 'Tore'} aus ${pp.ppChances} ${pp.ppChances === 1 ? 'Überzahlsituation' : 'Überzahlsituationen'}.` : `The power play went ${pp.ppGoals} for ${pp.ppChances}.`);
 
   const q = QUOTES[game.id];
   const quote = q && q[lang] ? { text: q[lang]!, by: q.by ?? '' } : null;

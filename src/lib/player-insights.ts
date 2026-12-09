@@ -285,7 +285,7 @@ export function playerInsights(p: PlayerProfile, lang: Lang, sid?: string) {
       weight: longest >= 5 ? 8 : 5,
       icon: 'fire',
       title: L('Punkteserie', 'Point streak'),
-      text: L(`Längste Serie: ${longest} Spiele in Folge mit mindestens einem Punkt.`, `Longest streak: ${longest} straight games with at least one point.`),
+      text: L(`Die längste Serie waren ${longest} Spiele in Folge mit mindestens einem Punkt.`, `The longest streak was ${longest} straight games with at least one point.`),
     });
   }
   // Goal frequency
@@ -296,7 +296,7 @@ export function playerInsights(p: PlayerProfile, lang: Lang, sid?: string) {
       icon: 'target',
       title: L('Torquote', 'Scoring rate'),
       text: every <= 1
-        ? L(`Mehr als ein Tor pro Spiel: ${fmt(p.career.g / p.career.gp)} im Schnitt.`, `More than a goal a game: ${fmt(p.career.g / p.career.gp)} on average.`)
+        ? L(`Mehr als ein Tor pro Spiel, im Schnitt ${fmt(p.career.g / p.career.gp)}.`, `More than a goal a game, ${fmt(p.career.g / p.career.gp)} on average.`)
         : L(`Trifft im Schnitt alle ${fmt(every, 1)} Spiele.`, `Scores every ${fmt(every, 1)} games on average.`),
     });
   }
@@ -428,7 +428,7 @@ function historyFacts(p: PlayerProfile, lang: Lang): Fact[] {
         title: rank === 1 ? L(`Rekord-${m.de[1]}`, `Record ${m.en[1]}`) : L('Vereinsgeschichte', 'Club history'),
         text:
           rank === 1
-            ? L(`Die meisten ${label} in der Geschichte der Muskrats: ${mine}.`, `The most ${label} in Muskrats history: ${mine}.`)
+            ? L(`Mit ${mine} die meisten ${label} in der Geschichte der Muskrats.`, `The most ${label} in Muskrats history, with ${mine}.`)
             : L(`Platz ${rank} der ewigen Muskrats-Liste bei den ${dat} (${mine}).`, `${ord(rank)} on the Muskrats all-time ${label} list (${mine}).`),
       });
     }
@@ -466,7 +466,7 @@ function historyFacts(p: PlayerProfile, lang: Lang): Fact[] {
             icon: 'fire',
             title: L('Unter Druck', 'Under pressure'),
             text: L(
-              `${name(next)} ist ihm bei den ${dat} dicht auf den Fersen: nur ${count(lead)} Rückstand.`,
+              `${name(next)} ist ihm bei den ${dat} dicht auf den Fersen, mit nur ${count(lead)} Rückstand.`,
               `${name(next)} is only ${count(lead)} behind him on the all-time list.`,
             ),
           });
@@ -524,7 +524,7 @@ function historyFacts(p: PlayerProfile, lang: Lang): Fact[] {
         title: L('Playoff-Spezialist', 'Playoff performer'),
         text:
           rank === 1
-            ? L(`Die meisten Playoff-Punkte der Vereinsgeschichte: ${po}.`, `The most playoff points in club history: ${po}.`)
+            ? L(`Mit ${po} die meisten Playoff-Punkte der Vereinsgeschichte.`, `The most playoff points in club history, with ${po}.`)
             : L(`Platz ${rank} der ewigen Playoff-Scorerliste (${po} Punkte).`, `${ord(rank)} on the all-time playoff scoring list (${po} points).`),
       });
     }
@@ -540,7 +540,7 @@ function historyFacts(p: PlayerProfile, lang: Lang): Fact[] {
         title: rank === 1 ? L('Rekord-Goalie', 'Record goalie') : L('Vereinsgeschichte', 'Club history'),
         text:
           rank === 1
-            ? L(`Die meisten Spiele im Muskrats-Tor: ${p.career.goalieGp}.`, `The most games in the Muskrats net: ${p.career.goalieGp}.`)
+            ? L(`Mit ${p.career.goalieGp} die meisten Spiele im Muskrats-Tor.`, `The most games in the Muskrats net, with ${p.career.goalieGp}.`)
             : L(`Platz ${rank} bei den Spielen im Muskrats-Tor (${p.career.goalieGp}).`, `${ord(rank)} for games in the Muskrats net (${p.career.goalieGp}).`),
       });
     }
