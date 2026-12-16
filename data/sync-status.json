@@ -1,8 +1,10 @@
 {
- "lastRun": "2026-12-15T17:39:09.217Z",
+ "lastRun": "2026-12-16T00:30:38.991Z",
  "lastFull": "2026-12-15T00:31:42.625Z",
- "ok": true,
- "errors": [],
+ "ok": false,
+ "errors": [
+  "League sync failed: Could not load https://www.wehv.at/de/leagues/wiener-landesliga-4/spielplan-ergebnisse/: page.goto: net::ERR_CONNECTION_TIMED_OUT at https://www.wehv.at/de/leagues/wiener-landesliga-4/spielplan-ergebnisse/"
+ ],
  "warningCount": 36,
- "durationSec": 1
+ "durationSec": 135
 }
