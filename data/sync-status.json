@@ -1,10 +1,8 @@
 {
- "lastRun": "2026-12-18T01:21:45.382Z",
+ "lastRun": "2026-12-18T11:55:11.607Z",
  "lastFull": "2026-12-16T23:49:49.833Z",
- "ok": false,
- "errors": [
-  "League sync failed: Unexpected error: page.waitForSelector: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator('select.-hd-los-division-picker-select-season')\n\n    at listSeasons (/home/runner/work/ehc-muskrats/ehc-muskrats/scripts/lib/picker.ts:10:14)\n    at WehvBrowserSource.listCurrentSeason (/home/runner/work/ehc-muskrats/ehc-muskrats/scripts/lib/wehv-browser-source.ts:186:27)\n    at async scrapeLeague (/home/runner/work/ehc-muskrats/ehc-muskrats/scripts/sync-data.ts:85:17)\n    at async main (/home/runner/work/ehc-muskrats/ehc-muskrats/scripts/sync-data.ts:302:7)\n    at async <anonymous> (/home/runner/work/ehc-muskrats/ehc-muskrats/scripts/sync-data.ts:355:1)"
- ],
+ "ok": true,
+ "errors": [],
  "warningCount": 36,
- "durationSec": 34
+ "durationSec": 0
 }
