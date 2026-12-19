@@ -210,6 +210,12 @@ const show = maxGp >= 2 && list.length >= 3;
     stroke-width: 0.6;
     opacity: 0.6;
   }
+  .logo:has(image) .ring {
+    fill: #fff;
+  }
+  .logo image {
+    clip-path: circle(50%);
+  }
   .ring {
     fill: var(--panel);
     stroke: var(--line-strong);

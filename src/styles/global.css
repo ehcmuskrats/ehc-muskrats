@@ -681,7 +681,7 @@ th[aria-sort='ascending'] button::after {
   height: 26px;
   flex: none;
   border-radius: 50%;
-  background: rgba(var(--fg-rgb), 0.92);
+  background: #fff; /* same in both themes: several club logos are solid white rectangles */
   padding: 2px;
   object-fit: contain;
 }
