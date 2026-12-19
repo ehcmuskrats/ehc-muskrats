@@ -468,7 +468,8 @@ const moreActive = secondary.some(([, key]) => key === active);
       display: flex;
       align-items: center;
       /* Tighter on narrower desktops (German labels are longer). */
-      padding: 0 clamp(0.45rem, 1.1vw - 0.3rem, 0.75rem);
+      --nav-pad: clamp(0.45rem, 1.1vw - 0.3rem, 0.75rem);
+      padding: 0 var(--nav-pad);
       color: var(--muted);
       font: 700 1rem/1 var(--display);
       letter-spacing: 0.08em;
@@ -568,13 +569,17 @@ const moreActive = secondary.some(([, key]) => key === active);
       /* Sits under the word with a clear gap above the stripe ribbon. */
       content: '';
       position: absolute;
-      left: 0.75rem;
-      right: 0.75rem;
+      left: var(--nav-pad);
+      right: calc(var(--nav-pad) + 0.08em); /* minus the letter-spacing after the last letter */
       bottom: 11px;
       height: 2px;
       border-radius: 2px;
       background: var(--orange);
       box-shadow: var(--glow-orange);
+    }
+    /* Dropdown: the line stops before the arrow (0.25rem gap + 14px icon). */
+    .desk-nav .dd > a[aria-current='page']::after {
+      right: calc(var(--nav-pad) + 0.08em + 0.25rem + 14px);
     }
   }
 
