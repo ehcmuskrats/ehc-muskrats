@@ -17,7 +17,11 @@ import { listDivisions, listSeasons, pickDivision, pickSeason } from './picker.t
 import { archive } from './archive.ts';
 import { parseScheduleDom, parseStandingsDom } from './dom-fallback.ts';
 
-const LEAGUE_BASE = 'https://www.wehv.at/de/leagues/wiener-landesliga-4/';
+const SITE = 'https://www.wehv.at/';
+const LEAGUE_SLUG = 'wiener-landesliga-4';
+/** Last known address of our league's section. WEHV renamed it once (/de/leagues/ became /de/jakumi-leagues/ in
+ *  December 2026), so if it returns 404 we look the section up again from the links on their home page. */
+const LEAGUE_BASE = `${SITE}de/jakumi-leagues/${LEAGUE_SLUG}/`;
 
 const PAGES: Record<DivisionDataKind, { path: string; endpoint: string }> = {
   schedule: { path: 'spielplan-ergebnisse/', endpoint: 'Schedule' },
@@ -46,6 +50,8 @@ const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
 export class WehvBrowserSource implements DataSource {
   private browser: Browser | null = null;
   private page: Page | null = null;
+  private base = LEAGUE_BASE;
+  private lookedUpBase = false;
   /** Captured payloads on the current page, keyed by `${endpoint}:${divisionId|gameId}`. */
   private captured = new Map<string, any>();
   private readonly delay: number;
@@ -83,7 +89,8 @@ export class WehvBrowserSource implements DataSource {
     const url = res.url();
     // Team logos the page itself loaded: keep a copy once, so the site never hotlinks.
     const logo = /api\.hockeydata\.net\/+img\/icehockey\/ebel\/team-logos\/(?:\d+\/)?(\d+)\.png/.exec(url);
-    if (logo && res.ok()) {
+    // (Only on our league's pages: the WEHV home page shows clubs from every league.)
+    if (logo && res.ok() && this.page?.url().includes(LEAGUE_SLUG)) {
       const file = join(this.logoDir, `${logo[1]}.png`);
       if (!existsSync(file)) {
         try {
@@ -123,12 +130,16 @@ export class WehvBrowserSource implements DataSource {
   }
 
   private async goto(path: string) {
-    const url = LEAGUE_BASE + path;
     let lastError: unknown;
     for (let attempt = 1; attempt <= 2; attempt++) {
       this.captured.clear();
       try {
-        await this.p.goto(url, { waitUntil: 'networkidle', timeout: 60000 });
+        let res = await this.p.goto(this.base + path, { waitUntil: 'networkidle', timeout: 60000 });
+        if (res?.status() === 404 && (await this.findLeagueBase())) {
+          this.captured.clear();
+          res = await this.p.goto(this.base + path, { waitUntil: 'networkidle', timeout: 60000 });
+        }
+        if (res && !res.ok()) throw new Error(`the page answered with HTTP ${res.status()}`);
         return;
       } catch (e) {
         lastError = e;
@@ -141,7 +152,24 @@ export class WehvBrowserSource implements DataSource {
       }
     }
     const msg = ((lastError as Error)?.message ?? String(lastError)).split('\n')[0];
-    throw new SyncError(`Could not load ${url}: ${msg}`);
+    throw new SyncError(`Could not load ${this.base + path}: ${msg}`);
+  }
+
+  /** Finds our league's section from the links on WEHV's home page. Runs at most once; true if the address changed. */
+  private async findLeagueBase(): Promise<boolean> {
+    if (this.lookedUpBase) return false;
+    this.lookedUpBase = true;
+    await sleep(this.delay);
+    await this.p.goto(SITE, { waitUntil: 'domcontentloaded', timeout: 60000 });
+    const paths = await this.p.$$eval('a[href]', (as) => as.map((a) => (a as HTMLAnchorElement).pathname));
+    const found = paths.find((p) => p.endsWith(`/${LEAGUE_SLUG}/`));
+    if (!found) return false;
+    const base = new URL(found, SITE).href;
+    if (base === this.base) return false;
+    this.log(`  ~ wehv.at moved the league section to ${found} (update LEAGUE_BASE)`);
+    this.base = base;
+    await sleep(this.delay);
+    return true;
   }
 
   private async waitFor(key: string): Promise<any | undefined> {

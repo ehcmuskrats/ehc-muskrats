@@ -14,7 +14,7 @@ export const TEAM = {
   /** Display text for "our league" in UI. */
   leagueName: 'Wiener Landesliga 4',
   leagueOrg: 'WEHV',
-  leagueUrl: 'https://www.wehv.at/de/leagues/wiener-landesliga-4/',
+  leagueUrl: 'https://www.wehv.at/de/jakumi-leagues/wiener-landesliga-4/',
   facebookUrl: 'https://www.facebook.com/ehcmuskrats/',
   youtube: {
     channelName: 'hockeyyy',

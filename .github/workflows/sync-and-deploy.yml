@@ -14,9 +14,9 @@ on:
     - cron: '17 16 * * *'
     - cron: '17 17 * * *'
     # Game nights: every 15 minutes from 11:00 to 01:59 Vienna. Each run quits within seconds unless one of our
-    # games is between 1 h before and 3 h after face-off with no final result on the site yet
+    # games is between 1 h before and 4 h after face-off with no final result on the site yet
     # (scripts/game-window.ts). Then it starts a watcher: from 70 min after face-off it checks that one game's
-    # page every 2 minutes, and as soon as wehv.at marks it final it syncs schedule, table and game report
+    # page every few minutes, and as soon as wehv.at marks it final it syncs schedule, table and game report
     # and deploys. One slot running anywhere in that window is enough.
     - cron: '5,20,35,50 0,9-23 * * *'
   workflow_dispatch:
@@ -42,12 +42,13 @@ concurrency:
 jobs:
   sync:
     runs-on: ubuntu-latest
-    # A game-night watcher can start an hour before face-off and run up to 3 h after it.
-    timeout-minutes: 300
+    # A game-night watcher can start an hour before face-off and run up to 4 h after it.
+    timeout-minutes: 350
     outputs:
       skipped: ${{ steps.gate.outputs.skip }}
       changed: ${{ steps.commit.outputs.changed }}
       mode: ${{ steps.gate.outputs.mode }}
+      result: ${{ steps.sync.outcome }}
     steps:
       - uses: actions/checkout@v4
         if: github.event_name != 'push'
@@ -57,7 +58,7 @@ jobs:
         with:
           node-version: 24
 
-      - name: Game night? (one of our games 1 h before to 3 h after face-off, result not final yet)
+      - name: Game night? (one of our games 1 h before to 4 h after face-off, result not final yet)
         id: window
         if: github.event.schedule == '5,20,35,50 0,9-23 * * *'
         run: node scripts/game-window.ts
@@ -154,6 +155,12 @@ jobs:
             echo
             echo "Run: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
             echo
+            echo 'What went wrong:'
+            echo '```'
+            node -e "console.log(require('./data/sync-status.json').errors.join('\n'))" || true
+            echo '```'
+            echo
+            echo 'End of the log:'
             echo '```'
             tail -n 60 sync.log
             echo '```'
@@ -166,6 +173,15 @@ jobs:
           else
             gh issue create --title "$TITLE" --label sync-failure --body-file issue.md
           fi
+
+      - name: Close the failure issue once a full sync works again
+        if: steps.sync.outcome == 'success' && steps.gate.outputs.mode == 'full'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          for N in $(gh issue list --label sync-failure --state open --json number --jq '.[].number'); do
+            gh issue close "$N" --comment "The data sync works again."
+          done
 
   build:
     needs: sync
@@ -202,3 +218,14 @@ jobs:
     steps:
       - id: deployment
         uses: actions/deploy-pages@v4
+
+  # The site is still deployed with the last good data when a sync fails, but the run must not look green:
+  # a failed run is what makes GitHub email us.
+  report:
+    needs: [sync, deploy]
+    if: always() && needs.sync.outputs.result == 'failure'
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          echo "::error::The data sync failed. See the open sync-failure issue for details."
+          exit 1

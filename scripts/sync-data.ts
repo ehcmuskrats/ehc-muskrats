@@ -6,7 +6,7 @@
 //   npm run sync:highlights    only YouTube highlights + derive
 //   npm run derive             only recompute derived data + validation from data/
 //   ... --watch-game <id> --watch-start <ms>   game night: from 70 min after face-off, check only that game's
-//                              page every 2 min until wehv.at marks it final (max 3 h after face-off), then sync
+//                              page every 2 min until wehv.at marks it final (max 4 h after face-off), then sync
 //
 // Raw captures go to data/raw/ (gitignored) plus a scrubbed, gzipped backup in data/archive/ (committed).
 // Normalized JSON goes to data/ (committed).
@@ -254,14 +254,15 @@ const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
 
 /**
  * Game night: wait until 70 minutes after face-off (our games end about 85 min after the listed time), then
- * load only this game's page every 2 minutes until wehv.at marks it final. Gives up 3 hours after face-off.
+ * load only this game's page every 2 minutes (every 5 once it runs past 2 hours) until wehv.at marks it final.
+ * Gives up 4 hours after face-off: on 18 Dec 2026 the report was only closed 3 h 43 min after the listed time.
  * The browser is only opened once the waiting is over, so an early start costs wehv.at nothing.
  */
 async function watchGame(source: WehvBrowserSource, gameId: string, startTs: number): Promise<boolean> {
   if (!Number.isFinite(startTs)) throw new SyncError('--watch-game needs --watch-start <face-off time in ms>');
   const from = startTs + 70 * 60_000;
-  const until = startTs + 180 * 60_000;
-  const every = 2 * 60_000;
+  const until = startTs + 240 * 60_000;
+  const every = () => (Date.now() < startTs + 120 * 60_000 ? 2 : 5) * 60_000;
   if (Date.now() < from) {
     log(`Watching game ${gameId}: waiting ${Math.round((from - Date.now()) / 60_000)} min until 70 min after face-off...`);
     await sleep(from - Date.now());
@@ -279,7 +280,7 @@ async function watchGame(source: WehvBrowserSource, gameId: string, startTs: num
       if (!(e instanceof SyncError)) throw e;
       log(`  check failed, trying again: ${e.message.split('\n')[0]}`);
     }
-    await sleep(every);
+    await sleep(every());
   }
   log('Watch window over without a final result; syncing what is there.');
   return false;

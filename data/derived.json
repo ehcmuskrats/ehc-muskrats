@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-19T02:58:30.075Z",
+ "generatedAt": "2026-12-19T11:18:17.112Z",
  "players": [
   {
    "id": 16221,
@@ -9353,10 +9353,10 @@
      ],
      "number": 24,
      "position": "C",
-     "gp": 3,
+     "gp": 4,
      "g": 0,
-     "a": 1,
-     "p": 1,
+     "a": 2,
+     "p": 2,
      "pim": 6,
      "ppg": 0,
      "shg": 0,
@@ -9464,10 +9464,10 @@
     }
    ],
    "career": {
-    "gp": 40,
+    "gp": 41,
     "g": 14,
-    "a": 21,
-    "p": 35,
+    "a": 22,
+    "p": 36,
     "pim": 33,
     "ppg": 3,
     "shg": 0,
@@ -9492,10 +9492,10 @@
       ],
       "number": 24,
       "position": "C",
-      "gp": 3,
+      "gp": 4,
       "g": 0,
-      "a": 1,
-      "p": 1,
+      "a": 2,
+      "p": 2,
       "pim": 6,
       "ppg": 0,
       "shg": 0,
@@ -9593,10 +9593,10 @@
      }
     ],
     "career": {
-     "gp": 29,
+     "gp": 30,
      "g": 10,
-     "a": 14,
-     "p": 24,
+     "a": 15,
+     "p": 25,
      "pim": 27,
      "ppg": 3,
      "shg": 0,
@@ -9716,6 +9716,27 @@
     }
    },
    "games": [
+    {
+     "gameId": "31dbe50f-191d-42ec-b8aa-68ca5308945f",
+     "season": "2026-27",
+     "date": "2026-12-18",
+     "opponent": {
+      "id": 35319,
+      "short": "DUK",
+      "name": "EHC Vienna Ducks",
+      "logo": "logos/35319.png"
+     },
+     "home": false,
+     "number": 24,
+     "playoff": false,
+     "result": "W",
+     "score": "7:4",
+     "position": "C",
+     "g": 0,
+     "a": 1,
+     "pim": 0,
+     "goalie": null
+    },
     {
      "gameId": "ee28cd83-f812-4418-b0da-433232e84b9c",
      "season": "2026-27",
@@ -12026,7 +12047,7 @@
     "LF"
    ],
    "currentNumber": 41,
-   "currentPosition": "F",
+   "currentPosition": "RF",
    "seasons": [
     {
      "season": "2026-27",
@@ -12034,11 +12055,12 @@
       41
      ],
      "positions": [
-      "LF"
+      "LF",
+      "RF"
      ],
      "number": 41,
-     "position": "F",
-     "gp": 5,
+     "position": "RF",
+     "gp": 6,
      "g": 1,
      "a": 2,
      "p": 3,
@@ -12088,7 +12110,7 @@
     }
    ],
    "career": {
-    "gp": 14,
+    "gp": 15,
     "g": 3,
     "a": 3,
     "p": 6,
@@ -12112,11 +12134,12 @@
       "season": "2026-27",
       "numbers": [],
       "positions": [
-       "LF"
+       "LF",
+       "RF"
       ],
       "number": 41,
-      "position": "F",
-      "gp": 5,
+      "position": "RF",
+      "gp": 6,
       "g": 1,
       "a": 2,
       "p": 3,
@@ -12163,7 +12186,7 @@
      }
     ],
     "career": {
-     "gp": 10,
+     "gp": 11,
      "g": 3,
      "a": 2,
      "p": 5,
@@ -12233,6 +12256,27 @@
     }
    },
    "games": [
+    {
+     "gameId": "31dbe50f-191d-42ec-b8aa-68ca5308945f",
+     "season": "2026-27",
+     "date": "2026-12-18",
+     "opponent": {
+      "id": 35319,
+      "short": "DUK",
+      "name": "EHC Vienna Ducks",
+      "logo": "logos/35319.png"
+     },
+     "home": false,
+     "number": 41,
+     "playoff": false,
+     "result": "W",
+     "score": "7:4",
+     "position": "RF",
+     "g": 0,
+     "a": 0,
+     "pim": 0,
+     "goalie": null
+    },
     {
      "gameId": "2acf4f5f-5f96-427e-b81d-966166f99865",
      "season": "2026-27",
@@ -14620,7 +14664,7 @@
     "LD"
    ],
    "currentNumber": 17,
-   "currentPosition": "F",
+   "currentPosition": "LD",
    "seasons": [
     {
      "season": "2026-27",
@@ -14632,8 +14676,8 @@
       "F"
      ],
      "number": 17,
-     "position": "F",
-     "gp": 5,
+     "position": "LD",
+     "gp": 6,
      "g": 0,
      "a": 2,
      "p": 2,
@@ -14944,7 +14988,7 @@
     }
    ],
    "career": {
-    "gp": 111,
+    "gp": 112,
     "g": 42,
     "a": 40,
     "p": 82,
@@ -14972,8 +15016,8 @@
        "F"
       ],
       "number": 17,
-      "position": "F",
-      "gp": 5,
+      "position": "LD",
+      "gp": 6,
       "g": 0,
       "a": 2,
       "p": 2,
@@ -15263,7 +15307,7 @@
      }
     ],
     "career": {
-     "gp": 89,
+     "gp": 90,
      "g": 35,
      "a": 32,
      "p": 67,
@@ -15519,6 +15563,27 @@
     }
    },
    "games": [
+    {
+     "gameId": "31dbe50f-191d-42ec-b8aa-68ca5308945f",
+     "season": "2026-27",
+     "date": "2026-12-18",
+     "opponent": {
+      "id": 35319,
+      "short": "DUK",
+      "name": "EHC Vienna Ducks",
+      "logo": "logos/35319.png"
+     },
+     "home": false,
+     "number": 17,
+     "playoff": false,
+     "result": "W",
+     "score": "7:4",
+     "position": "LD",
+     "g": 0,
+     "a": 0,
+     "pim": 0,
+     "goalie": null
+    },
     {
      "gameId": "2acf4f5f-5f96-427e-b81d-966166f99865",
      "season": "2026-27",
@@ -21769,7 +21834,7 @@
     "LD"
    ],
    "currentNumber": 27,
-   "currentPosition": "F",
+   "currentPosition": "RD",
    "seasons": [
     {
      "season": "2026-27",
@@ -21781,11 +21846,11 @@
       "F"
      ],
      "number": 27,
-     "position": "F",
-     "gp": 5,
+     "position": "RD",
+     "gp": 6,
      "g": 1,
-     "a": 0,
-     "p": 1,
+     "a": 1,
+     "p": 2,
      "pim": 0,
      "ppg": 0,
      "shg": 0,
@@ -22093,10 +22158,10 @@
     }
    ],
    "career": {
-    "gp": 109,
+    "gp": 110,
     "g": 22,
-    "a": 40,
-    "p": 62,
+    "a": 41,
+    "p": 63,
     "pim": 38,
     "ppg": 2,
     "shg": 1,
@@ -22121,11 +22186,11 @@
        "F"
       ],
       "number": 27,
-      "position": "F",
-      "gp": 5,
+      "position": "RD",
+      "gp": 6,
       "g": 1,
-      "a": 0,
-      "p": 1,
+      "a": 1,
+      "p": 2,
       "pim": 0,
       "ppg": 0,
       "shg": 0,
@@ -22410,10 +22475,10 @@
      }
     ],
     "career": {
-     "gp": 88,
+     "gp": 89,
      "g": 21,
-     "a": 36,
-     "p": 57,
+     "a": 37,
+     "p": 58,
      "pim": 18,
      "ppg": 1,
      "shg": 1,
@@ -22638,6 +22703,27 @@
     }
    },
    "games": [
+    {
+     "gameId": "31dbe50f-191d-42ec-b8aa-68ca5308945f",
+     "season": "2026-27",
+     "date": "2026-12-18",
+     "opponent": {
+      "id": 35319,
+      "short": "DUK",
+      "name": "EHC Vienna Ducks",
+      "logo": "logos/35319.png"
+     },
+     "home": false,
+     "number": 27,
+     "playoff": false,
+     "result": "W",
+     "score": "7:4",
+     "position": "RD",
+     "g": 0,
+     "a": 1,
+     "pim": 0,
+     "goalie": null
+    },
     {
      "gameId": "2acf4f5f-5f96-427e-b81d-966166f99865",
      "season": "2026-27",
@@ -26560,11 +26646,11 @@
      ],
      "number": 90,
      "position": "LF",
-     "gp": 3,
-     "g": 6,
-     "a": 5,
-     "p": 11,
-     "pim": 3,
+     "gp": 4,
+     "g": 8,
+     "a": 7,
+     "p": 15,
+     "pim": 12,
      "ppg": 0,
      "shg": 1,
      "gwg": 1,
@@ -26668,11 +26754,11 @@
     }
    ],
    "career": {
-    "gp": 48,
-    "g": 37,
-    "a": 32,
-    "p": 69,
-    "pim": 39,
+    "gp": 49,
+    "g": 39,
+    "a": 34,
+    "p": 73,
+    "pim": 48,
     "ppg": 5,
     "shg": 2,
     "gwg": 3,
@@ -26696,11 +26782,11 @@
       ],
       "number": 90,
       "position": "LF",
-      "gp": 3,
-      "g": 6,
-      "a": 5,
-      "p": 11,
-      "pim": 3,
+      "gp": 4,
+      "g": 8,
+      "a": 7,
+      "p": 15,
+      "pim": 12,
       "ppg": 0,
       "shg": 1,
       "gwg": 1,
@@ -26796,11 +26882,11 @@
      }
     ],
     "career": {
-     "gp": 35,
-     "g": 31,
-     "a": 24,
-     "p": 55,
-     "pim": 33,
+     "gp": 36,
+     "g": 33,
+     "a": 26,
+     "p": 59,
+     "pim": 42,
      "ppg": 4,
      "shg": 2,
      "gwg": 2,
@@ -26919,6 +27005,27 @@
     }
    },
    "games": [
+    {
+     "gameId": "31dbe50f-191d-42ec-b8aa-68ca5308945f",
+     "season": "2026-27",
+     "date": "2026-12-18",
+     "opponent": {
+      "id": 35319,
+      "short": "DUK",
+      "name": "EHC Vienna Ducks",
+      "logo": "logos/35319.png"
+     },
+     "home": false,
+     "number": 90,
+     "playoff": false,
+     "result": "W",
+     "score": "7:4",
+     "position": "LF",
+     "g": 2,
+     "a": 2,
+     "pim": 9,
+     "goalie": null
+    },
     {
      "gameId": "ee28cd83-f812-4418-b0da-433232e84b9c",
      "season": "2026-27",
@@ -27929,6 +28036,54 @@
     }
    ],
    "goals": [
+    {
+     "gameId": "31dbe50f-191d-42ec-b8aa-68ca5308945f",
+     "season": "2026-27",
+     "date": "2026-12-18",
+     "opponent": {
+      "id": 35319,
+      "short": "DUK",
+      "name": "EHC Vienna Ducks",
+      "logo": "logos/35319.png"
+     },
+     "period": "1",
+     "timeLabel": "15:47",
+     "situation": "EQ",
+     "assists": [
+      {
+       "id": 111830,
+       "first": "Benjamin",
+       "last": "Pfeifer",
+       "number": 11
+      }
+     ],
+     "gwg": false,
+     "playoff": false
+    },
+    {
+     "gameId": "31dbe50f-191d-42ec-b8aa-68ca5308945f",
+     "season": "2026-27",
+     "date": "2026-12-18",
+     "opponent": {
+      "id": 35319,
+      "short": "DUK",
+      "name": "EHC Vienna Ducks",
+      "logo": "logos/35319.png"
+     },
+     "period": "2",
+     "timeLabel": "31:22",
+     "situation": "EQ",
+     "assists": [
+      {
+       "id": 12780,
+       "first": "Marco",
+       "last": "Bonholzer",
+       "number": 24
+      }
+     ],
+     "gwg": false,
+     "playoff": false
+    },
     {
      "gameId": "ee28cd83-f812-4418-b0da-433232e84b9c",
      "season": "2026-27",
@@ -30610,11 +30765,11 @@
      "gwg": 0,
      "plusMinus": 0,
      "sog": 0,
-     "goalieGp": 4,
-     "ga": 16,
-     "toi": 18000,
+     "goalieGp": 5,
+     "ga": 20,
+     "toi": 22500,
      "gaa": 4,
-     "shotsAgainst": 16,
+     "shotsAgainst": 20,
      "saves": 0,
      "dressed": 1
     },
@@ -30801,11 +30956,11 @@
     "gwg": 0,
     "plusMinus": 0,
     "sog": 0,
-    "goalieGp": 56,
-    "ga": 216,
-    "toi": 239335,
+    "goalieGp": 57,
+    "ga": 220,
+    "toi": 243835,
     "gaa": 3.86,
-    "shotsAgainst": 216,
+    "shotsAgainst": 220,
     "saves": 0,
     "dressed": 0
    },
@@ -30829,11 +30984,11 @@
       "gwg": 0,
       "plusMinus": 0,
       "sog": 0,
-      "goalieGp": 4,
-      "ga": 16,
-      "toi": 18000,
+      "goalieGp": 5,
+      "ga": 20,
+      "toi": 22500,
       "gaa": 4,
-      "shotsAgainst": 16,
+      "shotsAgainst": 20,
       "saves": 0,
       "dressed": 1
      },
@@ -31005,11 +31160,11 @@
      "gwg": 0,
      "plusMinus": 0,
      "sog": 0,
-     "goalieGp": 44,
-     "ga": 163,
-     "toi": 195249,
-     "gaa": 3.7,
-     "shotsAgainst": 163,
+     "goalieGp": 45,
+     "ga": 167,
+     "toi": 199749,
+     "gaa": 3.71,
+     "shotsAgainst": 167,
      "saves": 0,
      "dressed": 0
     }
@@ -31142,6 +31297,30 @@
     }
    },
    "games": [
+    {
+     "gameId": "31dbe50f-191d-42ec-b8aa-68ca5308945f",
+     "season": "2026-27",
+     "date": "2026-12-18",
+     "opponent": {
+      "id": 35319,
+      "short": "DUK",
+      "name": "EHC Vienna Ducks",
+      "logo": "logos/35319.png"
+     },
+     "home": false,
+     "number": 3,
+     "playoff": false,
+     "result": "W",
+     "score": "7:4",
+     "position": "G",
+     "g": 0,
+     "a": 0,
+     "pim": 0,
+     "goalie": {
+      "ga": 4,
+      "toi": 4500
+     }
+    },
     {
      "gameId": "7779daf7-804d-48d7-b296-eca8889fbaa9",
      "season": "2026-27",
@@ -46503,7 +46682,7 @@
     "RF"
    ],
    "currentNumber": 63,
-   "currentPosition": "F",
+   "currentPosition": "C",
    "seasons": [
     {
      "season": "2026-27",
@@ -46515,11 +46694,11 @@
       "C"
      ],
      "number": 63,
-     "position": "F",
-     "gp": 5,
+     "position": "C",
+     "gp": 6,
      "g": 1,
-     "a": 4,
-     "p": 5,
+     "a": 5,
+     "p": 6,
      "pim": 3,
      "ppg": 0,
      "shg": 0,
@@ -46595,10 +46774,10 @@
     }
    ],
    "career": {
-    "gp": 32,
+    "gp": 33,
     "g": 8,
-    "a": 14,
-    "p": 22,
+    "a": 15,
+    "p": 23,
     "pim": 21,
     "ppg": 0,
     "shg": 0,
@@ -46623,11 +46802,11 @@
        "C"
       ],
       "number": 63,
-      "position": "F",
-      "gp": 5,
+      "position": "C",
+      "gp": 6,
       "g": 1,
-      "a": 4,
-      "p": 5,
+      "a": 5,
+      "p": 6,
       "pim": 3,
       "ppg": 0,
       "shg": 0,
@@ -46698,10 +46877,10 @@
      }
     ],
     "career": {
-     "gp": 21,
+     "gp": 22,
      "g": 8,
-     "a": 12,
-     "p": 20,
+     "a": 13,
+     "p": 21,
      "pim": 21,
      "ppg": 0,
      "shg": 0,
@@ -46794,6 +46973,27 @@
     }
    },
    "games": [
+    {
+     "gameId": "31dbe50f-191d-42ec-b8aa-68ca5308945f",
+     "season": "2026-27",
+     "date": "2026-12-18",
+     "opponent": {
+      "id": 35319,
+      "short": "DUK",
+      "name": "EHC Vienna Ducks",
+      "logo": "logos/35319.png"
+     },
+     "home": false,
+     "number": 63,
+     "playoff": false,
+     "result": "W",
+     "score": "7:4",
+     "position": "C",
+     "g": 0,
+     "a": 1,
+     "pim": 0,
+     "goalie": null
+    },
     {
      "gameId": "2acf4f5f-5f96-427e-b81d-966166f99865",
      "season": "2026-27",
@@ -48332,7 +48532,7 @@
     "LD"
    ],
    "currentNumber": 95,
-   "currentPosition": "F",
+   "currentPosition": "RF",
    "seasons": [
     {
      "season": "2026-27",
@@ -48343,15 +48543,15 @@
       "RF"
      ],
      "number": 95,
-     "position": "F",
-     "gp": 5,
-     "g": 14,
+     "position": "RF",
+     "gp": 6,
+     "g": 17,
      "a": 1,
-     "p": 15,
+     "p": 18,
      "pim": 6,
-     "ppg": 1,
+     "ppg": 2,
      "shg": 3,
-     "gwg": 2,
+     "gwg": 3,
      "plusMinus": 0,
      "sog": 0,
      "goalieGp": 0,
@@ -48453,14 +48653,14 @@
     }
    ],
    "career": {
-    "gp": 50,
-    "g": 75,
+    "gp": 51,
+    "g": 78,
     "a": 32,
-    "p": 107,
+    "p": 110,
     "pim": 32,
-    "ppg": 13,
+    "ppg": 14,
     "shg": 6,
-    "gwg": 11,
+    "gwg": 12,
     "plusMinus": 0,
     "sog": 0,
     "goalieGp": 0,
@@ -48480,15 +48680,15 @@
        "RF"
       ],
       "number": 95,
-      "position": "F",
-      "gp": 5,
-      "g": 14,
+      "position": "RF",
+      "gp": 6,
+      "g": 17,
       "a": 1,
-      "p": 15,
+      "p": 18,
       "pim": 6,
-      "ppg": 1,
+      "ppg": 2,
       "shg": 3,
-      "gwg": 2,
+      "gwg": 3,
       "plusMinus": 0,
       "sog": 0,
       "goalieGp": 0,
@@ -48582,14 +48782,14 @@
      }
     ],
     "career": {
-     "gp": 37,
-     "g": 51,
+     "gp": 38,
+     "g": 54,
      "a": 21,
-     "p": 72,
+     "p": 75,
      "pim": 24,
-     "ppg": 8,
+     "ppg": 9,
      "shg": 5,
-     "gwg": 9,
+     "gwg": 10,
      "plusMinus": 0,
      "sog": 0,
      "goalieGp": 0,
@@ -48704,6 +48904,27 @@
     }
    },
    "games": [
+    {
+     "gameId": "31dbe50f-191d-42ec-b8aa-68ca5308945f",
+     "season": "2026-27",
+     "date": "2026-12-18",
+     "opponent": {
+      "id": 35319,
+      "short": "DUK",
+      "name": "EHC Vienna Ducks",
+      "logo": "logos/35319.png"
+     },
+     "home": false,
+     "number": 95,
+     "playoff": false,
+     "result": "W",
+     "score": "7:4",
+     "position": "RF",
+     "g": 3,
+     "a": 0,
+     "pim": 0,
+     "goalie": null
+    },
     {
      "gameId": "2acf4f5f-5f96-427e-b81d-966166f99865",
      "season": "2026-27",
@@ -49756,6 +49977,90 @@
     }
    ],
    "goals": [
+    {
+     "gameId": "31dbe50f-191d-42ec-b8aa-68ca5308945f",
+     "season": "2026-27",
+     "date": "2026-12-18",
+     "opponent": {
+      "id": 35319,
+      "short": "DUK",
+      "name": "EHC Vienna Ducks",
+      "logo": "logos/35319.png"
+     },
+     "period": "2",
+     "timeLabel": "29:16",
+     "situation": "EQ",
+     "assists": [
+      {
+       "id": 95530,
+       "first": "Philipp",
+       "last": "Suppanz",
+       "number": 52
+      },
+      {
+       "id": 127960,
+       "first": "Robert",
+       "last": "Kona",
+       "number": 90
+      }
+     ],
+     "gwg": false,
+     "playoff": false
+    },
+    {
+     "gameId": "31dbe50f-191d-42ec-b8aa-68ca5308945f",
+     "season": "2026-27",
+     "date": "2026-12-18",
+     "opponent": {
+      "id": 35319,
+      "short": "DUK",
+      "name": "EHC Vienna Ducks",
+      "logo": "logos/35319.png"
+     },
+     "period": "3",
+     "timeLabel": "52:35",
+     "situation": "PP2",
+     "assists": [
+      {
+       "id": 95530,
+       "first": "Philipp",
+       "last": "Suppanz",
+       "number": 52
+      }
+     ],
+     "gwg": true,
+     "playoff": false
+    },
+    {
+     "gameId": "31dbe50f-191d-42ec-b8aa-68ca5308945f",
+     "season": "2026-27",
+     "date": "2026-12-18",
+     "opponent": {
+      "id": 35319,
+      "short": "DUK",
+      "name": "EHC Vienna Ducks",
+      "logo": "logos/35319.png"
+     },
+     "period": "3",
+     "timeLabel": "68:16",
+     "situation": "EQ",
+     "assists": [
+      {
+       "id": 127960,
+       "first": "Robert",
+       "last": "Kona",
+       "number": 90
+      },
+      {
+       "id": 9296,
+       "first": "Andreas",
+       "last": "Isep",
+       "number": 27
+      }
+     ],
+     "gwg": false,
+     "playoff": false
+    },
     {
      "gameId": "2acf4f5f-5f96-427e-b81d-966166f99865",
      "season": "2026-27",
@@ -51588,7 +51893,7 @@
     "LD"
    ],
    "currentNumber": 72,
-   "currentPosition": "F",
+   "currentPosition": "LF",
    "seasons": [
     {
      "season": "2026-27",
@@ -51598,16 +51903,16 @@
      "positions": [
       "RD",
       "LD",
-      "F"
+      "LF"
      ],
      "number": 72,
-     "position": "F",
-     "gp": 5,
-     "g": 0,
+     "position": "LF",
+     "gp": 6,
+     "g": 1,
      "a": 3,
-     "p": 3,
+     "p": 4,
      "pim": 9,
-     "ppg": 0,
+     "ppg": 1,
      "shg": 0,
      "gwg": 0,
      "plusMinus": 0,
@@ -51747,12 +52052,12 @@
     }
    ],
    "career": {
-    "gp": 59,
-    "g": 7,
+    "gp": 60,
+    "g": 8,
     "a": 17,
-    "p": 24,
+    "p": 25,
     "pim": 39,
-    "ppg": 3,
+    "ppg": 4,
     "shg": 0,
     "gwg": 0,
     "plusMinus": 0,
@@ -51773,16 +52078,16 @@
       "positions": [
        "RD",
        "LD",
-       "F"
+       "LF"
       ],
       "number": 72,
-      "position": "F",
-      "gp": 5,
-      "g": 0,
+      "position": "LF",
+      "gp": 6,
+      "g": 1,
       "a": 3,
-      "p": 3,
+      "p": 4,
       "pim": 9,
-      "ppg": 0,
+      "ppg": 1,
       "shg": 0,
       "gwg": 0,
       "plusMinus": 0,
@@ -51909,12 +52214,12 @@
      }
     ],
     "career": {
-     "gp": 43,
-     "g": 4,
+     "gp": 44,
+     "g": 5,
      "a": 15,
-     "p": 19,
+     "p": 20,
      "pim": 33,
-     "ppg": 2,
+     "ppg": 3,
      "shg": 0,
      "gwg": 0,
      "plusMinus": 0,
@@ -52061,6 +52366,27 @@
     }
    },
    "games": [
+    {
+     "gameId": "31dbe50f-191d-42ec-b8aa-68ca5308945f",
+     "season": "2026-27",
+     "date": "2026-12-18",
+     "opponent": {
+      "id": 35319,
+      "short": "DUK",
+      "name": "EHC Vienna Ducks",
+      "logo": "logos/35319.png"
+     },
+     "home": false,
+     "number": 72,
+     "playoff": false,
+     "result": "W",
+     "score": "7:4",
+     "position": "LF",
+     "g": 1,
+     "a": 0,
+     "pim": 0,
+     "goalie": null
+    },
     {
      "gameId": "2acf4f5f-5f96-427e-b81d-966166f99865",
      "season": "2026-27",
@@ -53302,6 +53628,30 @@
     }
    ],
    "goals": [
+    {
+     "gameId": "31dbe50f-191d-42ec-b8aa-68ca5308945f",
+     "season": "2026-27",
+     "date": "2026-12-18",
+     "opponent": {
+      "id": 35319,
+      "short": "DUK",
+      "name": "EHC Vienna Ducks",
+      "logo": "logos/35319.png"
+     },
+     "period": "3",
+     "timeLabel": "63:57",
+     "situation": "PP1",
+     "assists": [
+      {
+       "id": 147829,
+       "first": "Andrei",
+       "last": "Moskalenko",
+       "number": 63
+      }
+     ],
+     "gwg": false,
+     "playoff": false
+    },
     {
      "gameId": "ce189cac-7c72-4ac0-a1bd-8db312b3a553",
      "season": "2025-26",
@@ -55071,7 +55421,7 @@
     "RF"
    ],
    "currentNumber": 11,
-   "currentPosition": "F",
+   "currentPosition": "LF",
    "seasons": [
     {
      "season": "2026-27",
@@ -55082,14 +55432,14 @@
       "LF"
      ],
      "number": 11,
-     "position": "F",
-     "gp": 5,
-     "g": 1,
-     "a": 3,
-     "p": 4,
+     "position": "LF",
+     "gp": 6,
+     "g": 2,
+     "a": 4,
+     "p": 6,
      "pim": 0,
      "ppg": 0,
-     "shg": 0,
+     "shg": 1,
      "gwg": 0,
      "plusMinus": 0,
      "sog": 0,
@@ -55220,13 +55570,13 @@
     }
    ],
    "career": {
-    "gp": 59,
-    "g": 16,
-    "a": 22,
-    "p": 38,
+    "gp": 60,
+    "g": 17,
+    "a": 23,
+    "p": 40,
     "pim": 21,
     "ppg": 1,
-    "shg": 1,
+    "shg": 2,
     "gwg": 1,
     "plusMinus": 0,
     "sog": 0,
@@ -55247,14 +55597,14 @@
        "LF"
       ],
       "number": 11,
-      "position": "F",
-      "gp": 5,
-      "g": 1,
-      "a": 3,
-      "p": 4,
+      "position": "LF",
+      "gp": 6,
+      "g": 2,
+      "a": 4,
+      "p": 6,
       "pim": 0,
       "ppg": 0,
-      "shg": 0,
+      "shg": 1,
       "gwg": 0,
       "plusMinus": 0,
       "sog": 0,
@@ -55376,13 +55726,13 @@
      }
     ],
     "career": {
-     "gp": 43,
-     "g": 15,
-     "a": 18,
-     "p": 33,
+     "gp": 44,
+     "g": 16,
+     "a": 19,
+     "p": 35,
      "pim": 12,
      "ppg": 1,
-     "shg": 1,
+     "shg": 2,
      "gwg": 1,
      "plusMinus": 0,
      "sog": 0,
@@ -55525,6 +55875,27 @@
     }
    },
    "games": [
+    {
+     "gameId": "31dbe50f-191d-42ec-b8aa-68ca5308945f",
+     "season": "2026-27",
+     "date": "2026-12-18",
+     "opponent": {
+      "id": 35319,
+      "short": "DUK",
+      "name": "EHC Vienna Ducks",
+      "logo": "logos/35319.png"
+     },
+     "home": false,
+     "number": 11,
+     "playoff": false,
+     "result": "W",
+     "score": "7:4",
+     "position": "LF",
+     "g": 1,
+     "a": 1,
+     "pim": 0,
+     "goalie": null
+    },
     {
      "gameId": "2acf4f5f-5f96-427e-b81d-966166f99865",
      "season": "2026-27",
@@ -56766,6 +57137,30 @@
     }
    ],
    "goals": [
+    {
+     "gameId": "31dbe50f-191d-42ec-b8aa-68ca5308945f",
+     "season": "2026-27",
+     "date": "2026-12-18",
+     "opponent": {
+      "id": 35319,
+      "short": "DUK",
+      "name": "EHC Vienna Ducks",
+      "logo": "logos/35319.png"
+     },
+     "period": "1",
+     "timeLabel": "09:18",
+     "situation": "SH1",
+     "assists": [
+      {
+       "id": 95530,
+       "first": "Philipp",
+       "last": "Suppanz",
+       "number": 52
+      }
+     ],
+     "gwg": false,
+     "playoff": false
+    },
     {
      "gameId": "ee28cd83-f812-4418-b0da-433232e84b9c",
      "season": "2026-27",
@@ -63351,7 +63746,7 @@
     "RF"
    ],
    "currentNumber": 19,
-   "currentPosition": "D",
+   "currentPosition": "RD",
    "seasons": [
     {
      "season": "2026-27",
@@ -63363,8 +63758,8 @@
       "RD"
      ],
      "number": 19,
-     "position": "D",
-     "gp": 5,
+     "position": "RD",
+     "gp": 6,
      "g": 1,
      "a": 0,
      "p": 1,
@@ -63675,7 +64070,7 @@
     }
    ],
    "career": {
-    "gp": 83,
+    "gp": 84,
     "g": 16,
     "a": 18,
     "p": 34,
@@ -63703,8 +64098,8 @@
        "RD"
       ],
       "number": 19,
-      "position": "D",
-      "gp": 5,
+      "position": "RD",
+      "gp": 6,
       "g": 1,
       "a": 0,
       "p": 1,
@@ -63995,7 +64390,7 @@
      }
     ],
     "career": {
-     "gp": 72,
+     "gp": 73,
      "g": 15,
      "a": 16,
      "p": 31,
@@ -64195,6 +64590,27 @@
     }
    },
    "games": [
+    {
+     "gameId": "31dbe50f-191d-42ec-b8aa-68ca5308945f",
+     "season": "2026-27",
+     "date": "2026-12-18",
+     "opponent": {
+      "id": 35319,
+      "short": "DUK",
+      "name": "EHC Vienna Ducks",
+      "logo": "logos/35319.png"
+     },
+     "home": false,
+     "number": 19,
+     "playoff": false,
+     "result": "W",
+     "score": "7:4",
+     "position": "RD",
+     "g": 0,
+     "a": 0,
+     "pim": 0,
+     "goalie": null
+    },
     {
      "gameId": "2acf4f5f-5f96-427e-b81d-966166f99865",
      "season": "2026-27",
@@ -69495,10 +69911,10 @@
      ],
      "number": 52,
      "position": "D",
-     "gp": 2,
+     "gp": 3,
      "g": 0,
-     "a": 1,
-     "p": 1,
+     "a": 4,
+     "p": 4,
      "pim": 0,
      "ppg": 0,
      "shg": 0,
@@ -69716,10 +70132,10 @@
     }
    ],
    "career": {
-    "gp": 64,
+    "gp": 65,
     "g": 10,
-    "a": 42,
-    "p": 52,
+    "a": 45,
+    "p": 55,
     "pim": 75,
     "ppg": 2,
     "shg": 0,
@@ -69744,10 +70160,10 @@
       ],
       "number": 52,
       "position": "D",
-      "gp": 2,
+      "gp": 3,
       "g": 0,
-      "a": 1,
-      "p": 1,
+      "a": 4,
+      "p": 4,
       "pim": 0,
       "ppg": 0,
       "shg": 0,
@@ -69950,10 +70366,10 @@
      }
     ],
     "career": {
-     "gp": 47,
+     "gp": 48,
      "g": 7,
-     "a": 34,
-     "p": 41,
+     "a": 37,
+     "p": 44,
      "pim": 42,
      "ppg": 1,
      "shg": 0,
@@ -70124,6 +70540,27 @@
     }
    },
    "games": [
+    {
+     "gameId": "31dbe50f-191d-42ec-b8aa-68ca5308945f",
+     "season": "2026-27",
+     "date": "2026-12-18",
+     "opponent": {
+      "id": 35319,
+      "short": "DUK",
+      "name": "EHC Vienna Ducks",
+      "logo": "logos/35319.png"
+     },
+     "home": false,
+     "number": 52,
+     "playoff": false,
+     "result": "W",
+     "score": "7:4",
+     "position": "D",
+     "g": 0,
+     "a": 3,
+     "pim": 0,
+     "goalie": null
+    },
     {
      "gameId": "2acf4f5f-5f96-427e-b81d-966166f99865",
      "season": "2026-27",
@@ -74244,7 +74681,7 @@
     "C"
    ],
    "currentNumber": 74,
-   "currentPosition": "F",
+   "currentPosition": "RF",
    "seasons": [
     {
      "season": "2026-27",
@@ -74255,8 +74692,8 @@
       "RF"
      ],
      "number": 74,
-     "position": "F",
-     "gp": 4,
+     "position": "RF",
+     "gp": 5,
      "g": 0,
      "a": 0,
      "p": 0,
@@ -74534,7 +74971,7 @@
     }
    ],
    "career": {
-    "gp": 85,
+    "gp": 86,
     "g": 18,
     "a": 27,
     "p": 45,
@@ -74561,8 +74998,8 @@
        "RF"
       ],
       "number": 74,
-      "position": "F",
-      "gp": 4,
+      "position": "RF",
+      "gp": 5,
       "g": 0,
       "a": 0,
       "p": 0,
@@ -74819,7 +75256,7 @@
      }
     ],
     "career": {
-     "gp": 72,
+     "gp": 73,
      "g": 16,
      "a": 24,
      "p": 40,
@@ -74994,6 +75431,27 @@
     }
    },
    "games": [
+    {
+     "gameId": "31dbe50f-191d-42ec-b8aa-68ca5308945f",
+     "season": "2026-27",
+     "date": "2026-12-18",
+     "opponent": {
+      "id": 35319,
+      "short": "DUK",
+      "name": "EHC Vienna Ducks",
+      "logo": "logos/35319.png"
+     },
+     "home": false,
+     "number": 74,
+     "playoff": false,
+     "result": "W",
+     "score": "7:4",
+     "position": "RF",
+     "g": 0,
+     "a": 0,
+     "pim": 0,
+     "goalie": null
+    },
     {
      "gameId": "2acf4f5f-5f96-427e-b81d-966166f99865",
      "season": "2026-27",
@@ -77247,7 +77705,7 @@
     "RF"
    ],
    "currentNumber": 28,
-   "currentPosition": "F",
+   "currentPosition": "C",
    "seasons": [
     {
      "season": "2026-27",
@@ -77258,8 +77716,8 @@
       "C"
      ],
      "number": 28,
-     "position": "F",
-     "gp": 5,
+     "position": "C",
+     "gp": 6,
      "g": 0,
      "a": 1,
      "p": 1,
@@ -77395,7 +77853,7 @@
     }
    ],
    "career": {
-    "gp": 41,
+    "gp": 42,
     "g": 10,
     "a": 13,
     "p": 23,
@@ -77422,8 +77880,8 @@
        "C"
       ],
       "number": 28,
-      "position": "F",
-      "gp": 5,
+      "position": "C",
+      "gp": 6,
       "g": 0,
       "a": 1,
       "p": 1,
@@ -77550,7 +78008,7 @@
      }
     ],
     "career": {
-     "gp": 28,
+     "gp": 29,
      "g": 8,
      "a": 7,
      "p": 15,
@@ -77673,6 +78131,27 @@
     }
    },
    "games": [
+    {
+     "gameId": "31dbe50f-191d-42ec-b8aa-68ca5308945f",
+     "season": "2026-27",
+     "date": "2026-12-18",
+     "opponent": {
+      "id": 35319,
+      "short": "DUK",
+      "name": "EHC Vienna Ducks",
+      "logo": "logos/35319.png"
+     },
+     "home": false,
+     "number": 28,
+     "playoff": false,
+     "result": "W",
+     "score": "7:4",
+     "position": "C",
+     "g": 0,
+     "a": 0,
+     "pim": 0,
+     "goalie": null
+    },
     {
      "gameId": "2acf4f5f-5f96-427e-b81d-966166f99865",
      "season": "2026-27",
@@ -80453,14 +80932,14 @@
    "rank": 2
   },
   "allTime": {
-   "gp": 127,
-   "w": 73,
+   "gp": 128,
+   "w": 74,
    "l": 42,
    "otw": 0,
    "otl": 0,
    "ties": 12,
-   "gf": 590,
-   "ga": 451
+   "gf": 597,
+   "ga": 455
   }
  },
  "columnAvailability": {

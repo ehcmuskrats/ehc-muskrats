@@ -1,5 +1,5 @@
 // Game-night gate for the deploy workflow: should a game watcher start now?
-// Yes from 1 hour before face-off until 3 hours after, for our game whose final report isn't stored yet.
+// Yes from 1 hour before face-off until 4 hours after, for our game whose final report isn't stored yet.
 // GitHub runs scheduled workflows late and skips many slots, so the window is wide: any one slot that
 // does run starts the watcher (sync-data.ts --watch-game), which then waits and checks wehv.at itself.
 //
@@ -11,7 +11,7 @@ import { readFileSync, readdirSync, existsSync, appendFileSync } from 'node:fs';
 import { isOurTeam } from '../src/config/team.ts';
 
 const BEFORE = 60 * 60_000;
-const AFTER = 180 * 60_000;
+const AFTER = 240 * 60_000;
 const now = Number(process.env.GAME_WINDOW_NOW ?? Date.now());
 
 const newest = readdirSync('data/seasons')

@@ -1,7 +1,27 @@
 {
- "fetchedAt": "2026-12-19T02:58:30.015Z",
+ "fetchedAt": "2026-12-19T11:17:23.461Z",
  "channelId": "UCojaNKQ53iGc_0SJsc4aXgw",
  "items": [
+  {
+   "video": {
+    "id": "OFuF83eO5_I",
+    "title": "EHC Muskrats vs EHC Vienna Ducks (J4L 26/27)",
+    "publishedAt": "2026-12-19T10:29:22Z",
+    "thumbnail": "https://i.ytimg.com/vi/OFuF83eO5_I/hqdefault.jpg"
+   },
+   "parsed": {
+    "opponent": "EHC Vienna Ducks",
+    "round": null,
+    "gameNumber": null,
+    "date": null,
+    "season": "2026-27",
+    "isGame": true
+   },
+   "season": "2026-27",
+   "gameId": "31dbe50f-191d-42ec-b8aa-68ca5308945f",
+   "status": "matched",
+   "note": null
+  },
   {
    "video": {
     "id": "HnKs8kUef1A",
