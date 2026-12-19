@@ -1,6 +1,7 @@
 ---
 // Season picker for static pages: a <select> that navigates on change, with plain links as no-JS fallback.
 import { type Lang, t, href } from '../i18n/index.ts';
+import { currentSeasonId } from '../lib/data.ts';
 import type { SeasonId } from '../types/models.ts';
 interface Props {
   lang: Lang;
@@ -12,6 +13,7 @@ interface Props {
 }
 const { lang, section, seasons, current, extra = [] } = Astro.props;
 const id = `season-${section}`;
+const seasonHref = (s: SeasonId) => href(lang, s === currentSeasonId ? `${section}/` : `${section}/${s}/`);
 ---
 
 <div class="season-picker">
@@ -26,7 +28,7 @@ const id = `season-${section}`;
     }
     {
       seasons.map((s) => (
-        <option value={href(lang, `${section}/${s}/`)} selected={s === current}>
+        <option value={seasonHref(s)} selected={s === current}>
           {t(lang, 'common.season')} {s.replace('-', '/')}
         </option>
       ))
@@ -37,7 +39,7 @@ const id = `season-${section}`;
       {
         seasons.map((s) => (
           <li>
-            <a href={href(lang, `${section}/${s}/`)}>{s.replace('-', '/')}</a>
+            <a href={seasonHref(s)}>{s.replace('-', '/')}</a>
           </li>
         ))
       }

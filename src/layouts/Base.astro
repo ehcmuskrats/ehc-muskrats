@@ -31,7 +31,9 @@ const fullTitle = title
   : `${TEAM.displayName} · ${lang === 'de' ? 'Eishockey in Wien' : 'Ice hockey in Vienna'} · ${TEAM.leagueName}`;
 const desc = description ?? t('site.tagline');
 const other = otherLang(lang);
-const canonical = new URL(href(lang, path), Astro.site).toString();
+// The current season exists twice (e.g. roster/ and roster/2026-27/); the short address is the one for search engines.
+const canonicalPath = path.replace(/^(roster|schedule|standings|stats)\/([^/]+)\/$/, (m, section, sid) => (sid === currentSeasonId ? `${section}/` : m));
+const canonical = new URL(href(lang, canonicalPath), Astro.site).toString();
 // Breadcrumbs for search results: Home › section › this page (game and player pages sit under Schedule / Roster).
 const SECTIONS: Record<string, [string, string]> = {
   schedule: ['schedule/', 'nav.schedule'],
@@ -53,7 +55,7 @@ const crumbs: [string, string][] = [[t('nav.home'), abs('')]];
 if (seg && SECTIONS[seg]) {
   const [p, key] = SECTIONS[seg];
   crumbs.push([t(key), abs(p)]);
-  if (abs(path) !== abs(p) && title) crumbs.push([title, canonical]);
+  if (abs(canonicalPath) !== abs(p) && title) crumbs.push([title, canonical]);
 } else if (seg && title) crumbs.push([title, canonical]);
 const breadcrumbLd =
   crumbs.length > 1
@@ -132,10 +134,21 @@ const moreActive = secondary.some(([, key]) => key === active);
         };
       })();
     </script>
+    {lang === 'de' && path === '' && (
+      <script is:inline define:vars={{ en: href('en') }}>
+        // Set by the front page (src/pages/index.astro) for visitors whose browser is in English.
+        try {
+          if (sessionStorage.getItem('start-lang') === 'en') {
+            sessionStorage.removeItem('start-lang');
+            location.replace(en);
+          }
+        } catch (e) {}
+      </script>
+    )}
     <link rel="canonical" href={canonical} />
     <link rel="alternate" hreflang={lang} href={canonical} />
-    <link rel="alternate" hreflang={other} href={new URL(href(other, path), Astro.site).toString()} />
-    <link rel="alternate" hreflang="x-default" href={new URL(href('de', path), Astro.site).toString()} />
+    <link rel="alternate" hreflang={other} href={new URL(href(other, canonicalPath), Astro.site).toString()} />
+    <link rel="alternate" hreflang="x-default" href={new URL(href('de', canonicalPath), Astro.site).toString()} />
     {noindex && <meta name="robots" content="noindex, follow" />}
     <link rel="icon" type="image/svg+xml" href={url('logo.svg')} />
     <link rel="icon" type="image/png" sizes="512x512" href={url('logo.png')} />

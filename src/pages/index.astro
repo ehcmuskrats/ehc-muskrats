@@ -35,9 +35,12 @@ const en = href('en');
     <link rel="alternate" hreflang="en" href={new URL(en, Astro.site).toString()} />
     <link rel="alternate" hreflang="x-default" href={new URL(de, Astro.site).toString()} />
     <meta name="description" content="EHC Muskrats, Amateur-Eishockey in Wien, Wiener Landesliga 4. Amateur ice hockey in Vienna." />
-    <script is:inline define:vars={{ de, en }}>
+    <script is:inline define:vars={{ de }}>
       var l = (navigator.languages || [navigator.language || 'de'])[0] || 'de';
-      location.replace(/^de/i.test(l) ? de : /^en/i.test(l) ? en : de);
+      // Always go to /de/, which sends English browsers on to /en/. Redirecting straight to /en/ from here made
+      // Google (its crawler browses in English) treat this page and /en/ as duplicates and drop /en/ from search.
+      try { if (/^en/i.test(l)) sessionStorage.setItem('start-lang', 'en'); } catch (e) {}
+      location.replace(de);
     </script>
   </head>
   <body>

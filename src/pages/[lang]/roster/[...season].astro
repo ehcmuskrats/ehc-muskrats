@@ -19,7 +19,7 @@ const t = useT(lang);
 
 // Player links carry the season when it isn't the current one, so the profile opens in that season.
 const playerHref = (slug: string) =>
-  href(lang, `players/${slug}/${seasonId !== currentSeasonId ? `?${lang === 'de' ? 'saison' : 'season'}=${seasonId}` : ''}`);
+  href(lang, `players/${slug}/${seasonId !== currentSeasonId ? `#${lang === 'de' ? 'saison' : 'season'}=${seasonId}` : ''}`);
 
 type Row = { p: PlayerProfile; l: PlayerSeasonLine };
 const rows: Row[] = derived.players

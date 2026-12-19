@@ -42,7 +42,7 @@ const roundShort: Record<string, [string, string]> = {
   third: ['P3', '3rd'],
   other: ['PO', 'PO'],
 };
-const playerHref = (slug: string) => href(lang, `players/${slug}/`) + (h?.inProgress ? '' : `?saison=${season}`);
+const playerHref = (slug: string) => href(lang, `players/${slug}/`) + (h?.inProgress ? '' : `#saison=${season}`);
 ---
 
 {
