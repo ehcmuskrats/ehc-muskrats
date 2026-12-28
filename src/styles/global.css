@@ -128,6 +128,7 @@
   --bg-rgb: 247, 241, 233;
   --bar-rgb: 255, 252, 246;
   --chip-bg: rgba(255, 253, 249, 0.8);
+  --scroll-shadow: rgba(80, 60, 20, 0.16);
   --ours-sticky: #f6ead0;
   --glow-blue: 0 0 0 1px rgba(var(--fg-rgb), 0.16), 0 10px 28px -14px rgba(80, 60, 20, 0.35);
 }
@@ -162,6 +163,7 @@
   --bg-rgb: 247, 241, 233;
   --bar-rgb: 255, 252, 246;
   --chip-bg: rgba(255, 253, 249, 0.8);
+  --scroll-shadow: rgba(80, 60, 20, 0.16);
   --ours-sticky: #f6ead0;
     --glow-blue: 0 0 0 1px rgba(var(--fg-rgb), 0.16), 0 10px 28px -14px rgba(80, 60, 20, 0.35);
   }
@@ -559,8 +561,8 @@ select option {
   background:
     linear-gradient(90deg, var(--bg) 40%, transparent) left / 40px 100% no-repeat local,
     linear-gradient(270deg, var(--bg) 40%, transparent) right / 40px 100% no-repeat local,
-    radial-gradient(farthest-side at 0 50%, rgba(0, 0, 0, 0.6), transparent) left / 14px 100% no-repeat scroll,
-    radial-gradient(farthest-side at 100% 50%, rgba(0, 0, 0, 0.6), transparent) right / 14px 100% no-repeat scroll;
+    radial-gradient(farthest-side at 0 50%, var(--scroll-shadow, rgba(0, 0, 0, 0.6)), transparent) left / 14px 100% no-repeat scroll,
+    radial-gradient(farthest-side at 100% 50%, var(--scroll-shadow, rgba(0, 0, 0, 0.6)), transparent) right / 14px 100% no-repeat scroll;
   max-width: 100%;
 }
 table {
