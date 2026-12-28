@@ -2,7 +2,7 @@
 import Base from '../../layouts/Base.astro';
 import { roundName } from '../../i18n/rounds.ts';
 import Team from '../../components/Team.astro';
-import HemStripes from '../../components/HemStripes.astro';
+import StripeBar from '../../components/StripeBar.astro';
 import ScoreBug from '../../components/ScoreBug.astro';
 import VideoEmbed from '../../components/VideoEmbed.astro';
 import DataCredit from '../../components/DataCredit.astro';
@@ -125,7 +125,7 @@ import { rowHref } from '../../lib/teams.ts';
         )}
       </div>
     </div>
-    <HemStripes />
+    <StripeBar />
   </section>
 
   <!-- WELCOME: free entry + join (below the hero) -->
@@ -392,7 +392,7 @@ import { rowHref } from '../../lib/teams.ts';
     margin-top: 1.8rem;
   }
   .welcome h2 {
-    margin: 0 0 0.7rem;
+    margin: 0 0 0.2rem;
     font-size: clamp(2.1rem, 9.5vw, 3rem);
     line-height: 0.95;
   }
@@ -402,7 +402,7 @@ import { rowHref } from '../../lib/teams.ts';
     align-items: center;
     gap: 0.15rem 1rem;
     padding: 0.85rem 0;
-    border-top: 2px solid var(--line-strong);
+    border-bottom: 2px solid var(--line-strong);
     color: var(--text);
   }
   .wl-t {
@@ -445,7 +445,7 @@ import { rowHref } from '../../lib/teams.ts';
   .hero {
     position: relative;
     margin: 0 calc(-1 * var(--gutter));
-    padding: 1.2rem var(--gutter) 44px;
+    padding: 1.2rem var(--gutter) 1.6rem;
     overflow: hidden;
     color: var(--text);
     background: linear-gradient(165deg, var(--hero-a) 0%, var(--hero-b) 60%, var(--bg) 100%);
@@ -952,9 +952,10 @@ import { rowHref } from '../../lib/teams.ts';
     margin-top: 2.5rem;
     padding: 1.5rem 1.25rem;
     border-radius: var(--radius);
-    /* The blue away jersey: blue body, then the hem's thin orange, thin white and wide orange. */
-    background: var(--brand-blue);
-    color: #fff;
+    background:
+      linear-gradient(120deg, rgba(var(--accent-rgb), 0.25), transparent 55%),
+      linear-gradient(160deg, var(--panel-hi), var(--panel));
+    box-shadow: var(--highlight);
     display: grid;
     gap: 1rem;
     position: relative;
@@ -963,21 +964,33 @@ import { rowHref } from '../../lib/teams.ts';
   .join-band::after {
     content: '';
     position: absolute;
-    right: -40px;
+    right: -4px;
     top: 0;
     bottom: 0;
-    width: 104px;
-    background: linear-gradient(to right, var(--orange) 0 9px, #fff 9px 18px, var(--orange) 18px);
-    transform: skewX(-14deg);
+    width: 90px;
+    /* The sleeve of our blue away jersey, from the photo: blue, wide orange, white, orange, black, orange, blue. */
+    background: linear-gradient(
+      to right,
+      var(--brand-blue) 0 16%,
+      var(--orange) 16% 46%,
+      #fff 46% 54%,
+      var(--orange) 54% 62%,
+      #000 62% 72%,
+      var(--orange) 72% 84%,
+      var(--brand-blue) 84%
+    );
+    transform: skewX(-20deg);
+    opacity: 0.35;
   }
   .join-band > div {
-    padding-right: 68px;
+    padding-right: 76px; /* keeps the text off the stripes */
   }
   .join-band h2 {
     margin: 0.7rem 0 0.4rem;
   }
   .join-band p {
     margin: 0;
+    color: var(--muted);
     max-width: 52ch;
   }
   .join-band .btn {

@@ -1,0 +1,18 @@
+---
+// The stripe bar under the heroes: exactly the one under the menu (.band in Base.astro).
+// The parent needs position: relative.
+---
+
+<div class="stripe-bar" aria-hidden="true"></div>
+
+<style>
+  .stripe-bar {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 4px;
+    background: var(--stripes-h);
+    opacity: 0.9;
+  }
+</style>

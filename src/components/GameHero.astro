@@ -8,7 +8,7 @@ import { games, teamName } from '../lib/data.ts';
 import { rowHref } from '../lib/teams.ts';
 import { isOurTeam } from '../config/team.ts';
 import Team from './Team.astro';
-import HemStripes from './HemStripes.astro';
+import StripeBar from './StripeBar.astro';
 import type { GameSummary } from '../types/models.ts';
 
 interface Props {
@@ -117,7 +117,7 @@ const status = g.status === 'final' ? t('common.final') : g.status === 'live' ? 
       }
     </div>
   </div>
-  <HemStripes />
+  <StripeBar />
 </section>
 
 <style>
@@ -126,7 +126,7 @@ const status = g.status === 'final' ? t('common.final') : g.status === 'live' ? 
     --soft: #b9c5ec; /* ≈ 8:1 on the navy */
     position: relative;
     margin: 0 calc(-1 * var(--gutter));
-    padding: 0.7rem var(--gutter) 46px;
+    padding: 0.7rem var(--gutter) 1.7rem;
     background: linear-gradient(180deg, #111c46, var(--navy) 55%);
     color: #fff;
     overflow: hidden;
