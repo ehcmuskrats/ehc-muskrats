@@ -1,11 +1,12 @@
 ---
-// Game page hero: a solid navy scoreboard with one row per team (logo, code, goals per period, big score)
-// and that team's goal scorers right below. Inspired by the IIHF game pages, in our own colours.
-// The navy is the same in both themes, so everything in here uses fixed colours.
-import { type Lang, useT, href, formatDate } from '../i18n/index.ts';
+// Game page hero: one row per team (logo, code, goals per period, big score) and that team's goal scorers
+// right below, on black or white depending on the theme. Triangles in the two teams' colours sweep in from the
+// corners (public/hero/triangles.svg, used as a mask). Inspired by the IIHF game pages.
+import { type Lang, useT, href, url, formatDate } from '../i18n/index.ts';
 import { roundName } from '../i18n/rounds.ts';
 import { games, teamName } from '../lib/data.ts';
 import { rowHref } from '../lib/teams.ts';
+import { teamColor } from '../lib/team-colors.ts';
 import { isOurTeam } from '../config/team.ts';
 import Team from './Team.astro';
 import StripeBar from './StripeBar.astro';
@@ -54,7 +55,13 @@ const rows = (['home', 'away'] as const).map((s) => {
 const status = g.status === 'final' ? t('common.final') : g.status === 'live' ? t('common.live') : g.date ? '' : t('common.dateTbc');
 ---
 
-<section class="gh" aria-label={t('game.title')}>
+<section
+  class="gh"
+  aria-label={t('game.title')}
+  style={`--home:${teamColor(g.home)};--away:${teamColor(g.away)};--tri:url(${url('hero/triangles.svg')})`}
+>
+  <div class="sweep h" aria-hidden="true"></div>
+  <div class="sweep a" aria-hidden="true"></div>
   <div class="in">
     <a class="back" href={href(lang, `schedule/${g.season}/`)}>← {t('nav.schedule')} {g.season.replace('-', '/')}</a>
     {
@@ -122,14 +129,54 @@ const status = g.status === 'final' ? t('common.final') : g.status === 'live' ? 
 
 <style>
   .gh {
-    --navy: #16255a;
-    --soft: #b9c5ec; /* ≈ 8:1 on the navy */
+    --gh-bg: var(--bg);
+    --soft: var(--muted);
+    --sweep-w: 420px;
     position: relative;
     margin: 0 calc(-1 * var(--gutter));
-    padding: 0.7rem var(--gutter) 1.7rem;
-    background: linear-gradient(180deg, #111c46, var(--navy) 55%);
-    color: #fff;
+    padding: 0.7rem var(--gutter) 128px;
+    background: var(--gh-bg);
+    color: var(--text);
     overflow: hidden;
+  }
+  :global(html[data-theme='light']) .gh {
+    --gh-bg: var(--panel);
+  }
+  /* Each sweep is a corner box: a soft fade of the team colour, and the triangles on top (::before).
+     Phones: home team from the top right, away team from the bottom left, like the order of the rows. */
+  .sweep {
+    position: absolute;
+    width: var(--sweep-w);
+    aspect-ratio: 420 / 132;
+    pointer-events: none;
+  }
+  .sweep.h {
+    --c: var(--home);
+    top: 0;
+    right: 0;
+    transform: scale(-1, -1);
+    width: 340px; /* stays clear of the back link */
+  }
+  .sweep.a {
+    --c: var(--away);
+    bottom: 0;
+    left: 0;
+  }
+  .sweep::before,
+  .sweep::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+  }
+  .sweep::before {
+    background: var(--c);
+    -webkit-mask: var(--tri) 0 100% / 100% 100% no-repeat;
+    mask: var(--tri) 0 100% / 100% 100% no-repeat;
+  }
+  .sweep::after {
+    inset: -60% 0 0;
+    background: radial-gradient(75% 100% at 0 100%, var(--c), transparent 80%);
+    opacity: 0.4;
   }
   @media (min-width: 1180px) {
     .gh {
@@ -149,7 +196,7 @@ const status = g.status === 'final' ? t('common.final') : g.status === 'live' ? 
     padding: 0.4rem 0;
   }
   .back:hover {
-    color: #fff;
+    color: var(--text);
   }
   .status {
     margin: 0.5rem 0 0.7rem;
@@ -201,7 +248,7 @@ const status = g.status === 'final' ? t('common.final') : g.status === 'live' ? 
     letter-spacing: 0.01em;
   }
   .tm.us .code {
-    color: var(--orange);
+    color: var(--accent-text);
   }
   .full {
     margin-top: 0.3rem;
@@ -211,11 +258,11 @@ const status = g.status === 'final' ? t('common.final') : g.status === 'live' ? 
   }
   a.full {
     text-decoration: underline;
-    text-decoration-color: rgba(255, 255, 255, 0.3);
+    text-decoration-color: rgba(var(--fg-rgb), 0.3);
     text-underline-offset: 3px;
   }
   a.full:hover {
-    color: #fff;
+    color: var(--text);
   }
   .line {
     list-style: none;
@@ -224,8 +271,11 @@ const status = g.status === 'final' ? t('common.final') : g.status === 'live' ? 
     margin: 0.5rem 0 0;
     padding: 0.4rem 0 0;
     min-width: 5.5rem;
-    border-top: 2px solid rgba(255, 255, 255, 0.35);
+    border-top: 2px solid var(--home);
     font: 800 1.15rem/1 var(--display);
+  }
+  .away .line {
+    border-color: var(--away);
   }
   .tm.us .line {
     border-color: var(--orange);
@@ -236,7 +286,7 @@ const status = g.status === 'final' ? t('common.final') : g.status === 'live' ? 
   }
   .lost .score {
     color: var(--soft);
-    opacity: 0.75;
+    opacity: 0.6;
   }
   .scorers {
     list-style: none;
@@ -258,6 +308,24 @@ const status = g.status === 'final' ? t('common.final') : g.status === 'live' ? 
 
   /* Wide screens: the teams face each other, scores in the middle. */
   @media (min-width: 820px) {
+    .gh {
+      --sweep-w: min(46%, 560px);
+      padding-bottom: 124px;
+    }
+    /* Each team's colour comes up from its own bottom corner. */
+    .sweep.h {
+      top: auto;
+      right: auto;
+      bottom: 0;
+      left: 0;
+      transform: none;
+      width: var(--sweep-w);
+    }
+    .sweep.a {
+      left: auto;
+      right: 0;
+      transform: scaleX(-1);
+    }
     .teams {
       grid-template-columns: 1fr 1fr;
       gap: 4.5rem;
@@ -270,7 +338,7 @@ const status = g.status === 'final' ? t('common.final') : g.status === 'live' ? 
       left: 50%;
       top: 0.4rem;
       height: 6rem;
-      border-left: 2px solid rgba(255, 255, 255, 0.2);
+      border-left: 2px solid rgba(var(--fg-rgb), 0.2);
     }
     .row {
       gap: 1.3rem;
