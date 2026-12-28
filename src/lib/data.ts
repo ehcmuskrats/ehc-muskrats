@@ -44,6 +44,10 @@ const staffFixes: Record<string, string> = {
   'Irhuesogie Cedric': 'Cedric Irhuesogie',
   'Anddreas Isep': 'Andreas Isep',
 };
+// Teams the league listed under another name for a while. They count as one team everywhere on the site.
+const teamFixes: Record<string, { name: string; short: string }> = {
+  'EHC Vienna Rangers 2': { name: 'EHC Vienna Rangers', short: 'RAN' }, // 2019/20 and 2021/22
+};
 const nameFixes = Object.values(aliasesFile)[0]?.names ?? {};
 function applyDisplayFixes<T>(root: T): T {
   const seen = new Set<object>();
@@ -53,6 +57,7 @@ function applyDisplayFixes<T>(root: T): T {
     if (Array.isArray(o)) return o.forEach(walk);
     // Our own team always shows the official club logo (WEHV serves an older one).
     if (typeof o.id === 'number' && 'logo' in o && typeof o.name === 'string' && isOurTeam(o)) o.logo = 'logo.svg';
+    if (typeof o.name === 'string' && 'short' in o && teamFixes[o.name]) Object.assign(o, teamFixes[o.name]);
     if (typeof o.id === 'number' && typeof o.last === 'string' && 'first' in o) {
       const fix = nameFixes[String(o.id)];
       if (fix) {

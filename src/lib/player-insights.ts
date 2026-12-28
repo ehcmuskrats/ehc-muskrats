@@ -156,7 +156,7 @@ export function playerInsights(p: PlayerProfile, lang: Lang, sid?: string) {
   const next = isLatest ? nextOpponentGame() : undefined;
   if (next) {
     const opp = opponent(next);
-    const vs = (isGoalie ? careerGoalieLog : careerSkaterLog).filter((g) => g.opponent.id === opp.id);
+    const vs = (isGoalie ? careerGoalieLog : careerSkaterLog).filter((g) => teamName(g.opponent) === teamName(opp));
     const detail = vs.length
       ? isGoalie
         ? `${vs.length} GP · ${vs.reduce((n, g) => n + g.goalie!.ga, 0)} GA`
@@ -175,13 +175,13 @@ export function playerInsights(p: PlayerProfile, lang: Lang, sid?: string) {
   // ---------- fun facts ----------
   const facts: Fact[] = [];
   const goals = p.goals;
-  const byOpp = new Map<number, { team: TeamRef; g: number; pts: number; gp: number }>();
+  const byOpp = new Map<string, { team: TeamRef; g: number; pts: number; gp: number }>();
   for (const g of careerSkaterLog) {
-    const e = byOpp.get(g.opponent.id) ?? { team: g.opponent, g: 0, pts: 0, gp: 0 };
+    const e = byOpp.get(teamName(g.opponent)) ?? { team: g.opponent, g: 0, pts: 0, gp: 0 };
     e.g += g.g;
     e.pts += pts(g);
     e.gp++;
-    byOpp.set(g.opponent.id, e);
+    byOpp.set(teamName(g.opponent), e);
   }
   const oppList = [...byOpp.values()];
   const favGoals = [...oppList].sort((a, b) => b.g - a.g || a.gp - b.gp)[0];
@@ -197,7 +197,7 @@ export function playerInsights(p: PlayerProfile, lang: Lang, sid?: string) {
     });
   }
   const bestPpg = oppList.filter((o) => o.gp >= 3).sort((a, b) => b.pts / b.gp - a.pts / a.gp)[0];
-  if (bestPpg && bestPpg.team.id !== favGoals?.team.id && bestPpg.pts / bestPpg.gp >= 1) {
+  if (bestPpg && bestPpg !== favGoals && bestPpg.pts / bestPpg.gp >= 1) {
     facts.push({
       weight: 6,
       icon: 'star',
