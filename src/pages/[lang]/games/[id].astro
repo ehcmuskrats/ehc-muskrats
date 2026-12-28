@@ -84,6 +84,8 @@ const metaDesc = hasScore
   : lang === 'de'
     ? `${teamName(g.home)} – ${teamName(g.away)} am ${formatDate(lang, g.date, { weekday: true })}${g.time ? `, ${g.time}` : ''} (${venueName}). Vorschau, Anfahrt und Kalender. Eintritt frei.`
     : `${teamName(g.home)} vs ${teamName(g.away)} on ${formatDate(lang, g.date, { weekday: true })}${g.time ? `, ${g.time}` : ''} (${venueName}). Preview, directions and calendar. Free entry.`;
+// Page title: with the date, so two games with the same score differ, and written differently in German and English.
+const seoTitle = `${teamName(g.home)} ${lang === 'de' ? '–' : 'vs'} ${teamName(g.away)}${hasScore ? ` ${g.homeScore}${lang === 'de' ? ':' : '–'}${g.awayScore}` : ''} (${formatDate(lang, g.date)})`;
 const ld = [gameLd(g, Astro.site, href(lang, `games/${g.id}/`), href(lang), lang)];
 const sections = game
   ? [
@@ -96,7 +98,7 @@ const sections = game
   : [];
 ---
 
-<Base lang={lang} title={title} description={metaDesc} jsonLd={ld} path={`games/${g.id}/`} active="nav.schedule" leagueData>
+<Base lang={lang} title={title} seoTitle={seoTitle} description={metaDesc} jsonLd={ld} path={`games/${g.id}/`} active="nav.schedule" leagueData>
   <h1 class="visually-hidden">{title}</h1>
   <GameHero lang={lang} game={g} />
 

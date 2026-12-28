@@ -136,13 +136,13 @@ const tabs = [
 
 <Base
   lang={lang}
-  title={allTime ? t('stats.allTime') : `${t('stats.title')} ${seasonId.replace('-', '/')}`}
+  title={allTime ? t('stats.allTime') : `${t('stats.title')} ${seasonId.replace('-', '/')}${phase !== 'all' ? ` ${phaseLabel[phase]}` : ''}`}
   path={Astro.params.season ? `stats/${Astro.params.season}/` : 'stats/'}
   active="nav.stats"
   leagueData
   description={lang === 'de'
-    ? `${allTime ? 'Ewige Bestenliste' : `Statistiken ${seasonId.replace('-', '/')}`} der EHC Muskrats in der Wiener Landesliga 4: Scorer, Torschützen, Goalies und Strafminuten.`
-    : `EHC Muskrats ${allTime ? 'all-time leaders' : `stats ${seasonId.replace('-', '/')}`} in the Wiener Landesliga 4: points, goals, goalies and penalty minutes.`}
+    ? `${allTime ? 'Ewige Bestenliste' : `Statistiken ${seasonId.replace('-', '/')}${phase !== 'all' ? ` (${phaseLabel[phase]})` : ''}`} der EHC Muskrats in der Wiener Landesliga 4: Scorer, Torschützen, Goalies und Strafminuten.`
+    : `EHC Muskrats ${allTime ? 'all-time leaders' : `stats ${seasonId.replace('-', '/')}${phase !== 'all' ? ` (${phaseLabel[phase]})` : ''}`} in the Wiener Landesliga 4: points, goals, goalies and penalty minutes.`}
 >
   <header class="page-head">
     <span class="tag">

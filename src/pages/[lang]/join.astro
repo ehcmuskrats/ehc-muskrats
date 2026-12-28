@@ -112,6 +112,7 @@ const faq = de
   ? [
       ['Wer kann bei den EHC Muskrats mitspielen?', 'Alle ab 15 Jahren, egal welches Geschlecht, die eislaufen können. Auch Einsteigerinnen und Einsteiger sind willkommen. Wir sind ein Amateur-Eishockeyteam in der Wiener Landesliga 4.'],
       ['Wie gut muss ich sein?', 'Eislaufen musst du können, das ist die einzige Voraussetzung. Hockey-Erfahrung ist ein Plus, aber kein Muss. Wir spielen in der Einstiegsliga des WEHV, und im Training lernst du dazu und verbesserst deine Skills.'],
+      ['Kann ich als Erwachsener in Wien mit Eishockey anfangen?', 'Ja. Bei uns sind auch erwachsene Anfängerinnen und Anfänger willkommen, solange sie eislaufen können. Am besten kommst du zu einem gratis Training vorbei und schaust, ob es dir taugt.'],
       ['Wird mit Bodycheck gespielt?', 'Nein. Die Wiener Landesliga 4 ist eine Non-Contact-Liga. Bodychecks sind also nicht erlaubt, anders als im klassischen Eishockey.'],
       ['Kann ich zuerst ein Probetraining machen?', 'Ja, das erste Training ist immer gratis. Schreib uns eine E-Mail oder auf Facebook und wir sagen dir, wann und in welcher Halle trainiert wird.'],
       ['Welche Ausrüstung brauche ich?', 'Du brauchst deine eigene, komplette Eishockey-Ausrüstung mit Schlittschuhen, Helm, Schützern, Handschuhen und Schläger. Das Teamtrikot kaufst du beim Verein.'],
@@ -127,6 +128,7 @@ const faq = de
   : [
       ['Who can play for EHC Muskrats?', 'Anyone aged 15 or over, of any gender, who can skate. Beginners are welcome too. We are an amateur ice hockey team in the Wiener Landesliga 4 in Vienna.'],
       ['How good do I need to be?', "Being able to skate is the only requirement. Hockey experience is a plus but not a must. We play in the WEHV's entry-level league, and you'll learn and sharpen your skills in practice."],
+      ['Can I start playing ice hockey in Vienna as an adult?', 'Yes. Adult beginners are welcome as long as they can skate. The easiest way to find out if you like it is to come to a free first practice.'],
       ['Is there body checking?', 'No. The Wiener Landesliga 4 is a non-contact league, so body checking is not allowed, unlike in regular ice hockey.'],
       ['Can I try a practice first?', "Yes, your first practice is always free. Send us an email or a message on Facebook and we'll tell you when and on which rink we practice."],
       ['What equipment do I need?', 'You need your own full ice hockey gear, meaning skates, helmet, pads, gloves and a stick. The team jersey is bought from the club.'],
@@ -144,10 +146,10 @@ const ld = [faqLd(faq.map(([q, a]) => ({ q, a })))];
 
 <Base
   lang={lang}
-  title={de ? 'Mitspielen · Eishockey spielen in Wien' : 'Join us · Play ice hockey in Vienna'}
+  title={de ? 'Eishockey spielen in Wien, auch für Anfänger' : 'Play ice hockey in Vienna, beginners welcome'}
   description={de
-    ? 'Eishockey spielen in Wien. Die EHC Muskrats (Wiener Landesliga 4) suchen Spielerinnen und Spieler ab 15, alle Geschlechter, auch Einsteiger. Non-Contact, erstes Training gratis, montags in der neuro.io arena.'
-    : 'Play ice hockey in Vienna. EHC Muskrats (Wiener Landesliga 4) welcome new players aged 15+, any gender, beginners too. Non-contact, first practice free, Monday evenings at the neuro.io arena.'}
+    ? 'Eishockey in Wien für Erwachsene und Jugendliche ab 15, auch für Anfänger. Ohne Bodycheck, alle Geschlechter, erstes Training gratis.'
+    : 'Amateur ice hockey in Vienna for adults and teens from 15, beginners included. No body checking, any gender, English spoken, first practice free.'}
   path="join/"
   active="nav.join"
   jsonLd={ld}
@@ -159,8 +161,8 @@ const ld = [faqLd(faq.map(([q, a]) => ({ q, a })))];
     <h1>{de ? 'Eishockey spielen in Wien' : 'Play ice hockey in Vienna'}</h1>
     <p class="lead">
       {de
-        ? 'Die EHC Muskrats sind ein Amateur-Eishockeyteam aus Wien in der Wiener Landesliga 4. Neue Spielerinnen und Spieler ab 15 sind jederzeit willkommen, das erste Training ist gratis.'
-        : 'EHC Muskrats is an amateur ice hockey team from Vienna in the Wiener Landesliga 4. New players aged 15 and over are welcome any time, and your first practice is free.'}
+        ? 'Die EHC Muskrats sind ein Amateur-Eishockeyteam aus Wien in der Wiener Landesliga 4. Erwachsene und Jugendliche ab 15 sind jederzeit willkommen, auch Anfänger. Das erste Training ist gratis.'
+        : 'EHC Muskrats is an amateur ice hockey team from Vienna in the Wiener Landesliga 4. Adults and teens from 15 are welcome any time, beginners too, and your first practice is free.'}
     </p>
     <div class="cta">
       {hasForm ? (

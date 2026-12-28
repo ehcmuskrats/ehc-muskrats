@@ -11,6 +11,8 @@ import { teamLd, websiteLd, graph } from '../lib/seo.ts';
 interface Props {
   lang: Lang;
   title?: string;
+  /** Full <title> as is, without the club name added (when it is already in there). */
+  seoTitle?: string;
   description?: string;
   /** Path of the same page without the language prefix, for the language switch, e.g. "schedule/2025-26/". */
   path: string;
@@ -26,11 +28,13 @@ interface Props {
   /** Open Graph type: "website" (default) or "article". */
   ogType?: 'website' | 'article';
 }
-const { lang, title, description, path, leagueData = false, active, overHero = false, jsonLd = [], noindex = false, ogType = 'website' } = Astro.props;
+const { lang, title, seoTitle, description, path, leagueData = false, active, overHero = false, jsonLd = [], noindex = false, ogType = 'website' } = Astro.props;
 const t = useT(lang);
-const fullTitle = title
-  ? `${title} · ${TEAM.displayName}`
-  : `${TEAM.displayName} · ${lang === 'de' ? 'Eishockey in Wien' : 'Ice hockey in Vienna'} · ${TEAM.leagueName}`;
+// Google cuts titles off at about 60 to 65 characters, so a long headline goes without the club name.
+const withClub = `${title} · ${TEAM.displayName}`;
+const fullTitle = seoTitle ?? (title && withClub.length > 65 ? title : undefined) ?? (title
+  ? withClub
+  : `${TEAM.displayName} · ${lang === 'de' ? 'Eishockey in Wien' : 'Ice hockey in Vienna'} · ${TEAM.leagueName}`);
 const desc = description ?? t('site.tagline');
 const other = otherLang(lang);
 // The current season exists twice (e.g. roster/ and roster/2026-27/); the short address is the one for search engines.
