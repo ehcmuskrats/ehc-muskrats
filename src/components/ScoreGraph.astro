@@ -61,7 +61,7 @@ const uid = `sg-${game.id.slice(0, 8)}`;
   </div>
   <div class="panel sg" data-sg>
     <div class="who">
-      <span><Team team={game[us]} logoOnly size={22} /></span>
+      <span><Team team={game[us]} logoOnly size={28} /></span>
     </div>
     {drawings.map(({ key, W, H, L, R, T, B, x, y, path, area }) => (
     <svg class={key} viewBox={`0 0 ${W} ${H}`} role="img" aria-label={alt}>
@@ -92,7 +92,7 @@ const uid = `sg-${game.id.slice(0, 8)}`;
     </svg>
     ))}
     <div class="who">
-      <span><Team team={game[them]} logoOnly size={22} /></span>
+      <span><Team team={game[them]} logoOnly size={28} /></span>
       {bars.length > 0 && (
         <span class="legend"><i class="us"></i>Power Play {code(us)} <i class="them"></i>Power Play {code(them)}</span>
       )}
