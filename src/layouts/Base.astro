@@ -594,14 +594,15 @@ const moreActive = secondary.some(([, key]) => key === active);
     .desk-nav .dd-menu a::after {
       display: none;
     }
-    .desk-nav .dd-main {
-      flex-wrap: wrap;
-      row-gap: 0.15rem;
-      padding-top: 0.5rem;
-      padding-bottom: 0.5rem;
+    .desk-nav .dd-menu .dd-main {
+      flex-direction: column;
+      align-items: flex-start;
+      justify-content: center;
+      gap: 0.2rem;
+      height: auto;
+      padding: 0.55rem 0.6rem;
     }
     .dd-main span {
-      flex-basis: 100%;
       font: 500 0.75rem/1.2 var(--font);
       letter-spacing: 0;
       text-transform: none;

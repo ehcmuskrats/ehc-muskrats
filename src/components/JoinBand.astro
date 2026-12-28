@@ -1,0 +1,83 @@
+---
+// "Want to play?" band with the jersey sleeve stripes. Used on the home page and in the Vienna hockey guide.
+import { type Lang, href, t } from '../i18n/index.ts';
+interface Props {
+  lang: Lang;
+  title: string;
+  text: string;
+  button: string;
+}
+const { lang, title, text, button } = Astro.props;
+---
+
+<section class="join-band" aria-labelledby="h-join">
+  <div>
+    <span class="tag">{t(lang, 'nav.join')}</span>
+    <h2 id="h-join">{title}</h2>
+    <p>{text}</p>
+  </div>
+  <a class="btn btn-accent" href={href(lang, 'join/')}>{button} →</a>
+</section>
+
+<style>
+  .join-band {
+    margin-top: 2.5rem;
+    padding: 1.5rem 1.25rem;
+    border-radius: var(--radius);
+    background:
+      linear-gradient(120deg, rgba(var(--accent-rgb), 0.25), transparent 55%),
+      linear-gradient(160deg, var(--panel-hi), var(--panel));
+    box-shadow: var(--highlight);
+    display: grid;
+    gap: 1rem;
+    position: relative;
+    overflow: hidden;
+  }
+  .join-band::after {
+    content: '';
+    position: absolute;
+    right: -4px;
+    top: 0;
+    bottom: 0;
+    width: 90px;
+    /* The sleeve of our blue away jersey, from the photo: blue, wide orange, white, orange, black, orange, blue. */
+    background: linear-gradient(
+      to right,
+      var(--brand-blue) 0 16%,
+      var(--orange) 16% 46%,
+      #fff 46% 54%,
+      var(--orange) 54% 62%,
+      #000 62% 72%,
+      var(--orange) 72% 84%,
+      var(--brand-blue) 84%
+    );
+    transform: skewX(-20deg);
+    opacity: 0.35;
+  }
+  .join-band > div {
+    padding-right: 76px; /* keeps the text off the stripes */
+  }
+  .join-band h2 {
+    margin: 0.7rem 0 0.4rem;
+  }
+  .join-band p {
+    margin: 0;
+    color: var(--muted);
+    max-width: 52ch;
+  }
+  .join-band .btn {
+    justify-self: start;
+    position: relative;
+    z-index: 1;
+  }
+  @media (min-width: 720px) {
+    .join-band {
+      grid-template-columns: 1fr auto;
+      align-items: center;
+      padding: 2rem 2.5rem;
+    }
+    .join-band .btn {
+      margin-right: 84px;
+    }
+  }
+</style>
