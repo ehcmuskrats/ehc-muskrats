@@ -51,7 +51,8 @@ function isBlueish(hex: string): boolean {
 /** Chart colours for one of our games: the opponent in its colour, we in blue, or in orange when the opponent is blue. */
 export function gameColors(opponent: TeamRef): string {
   const them = colors(opponent).main;
-  return `--us:${isBlueish(them) ? 'var(--orange)' : 'var(--blue)'};--them:${them}`;
+  // Orange stays solid in the graph: see-through on black it turns brown.
+  return `--us:${isBlueish(them) ? 'var(--orange);--us-fill:0.92' : 'var(--blue)'};--them:${them}`;
 }
 
 /** Inline style that turns every jersey stripe inside the element into this team's stripes. */

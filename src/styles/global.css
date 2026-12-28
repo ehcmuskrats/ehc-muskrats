@@ -437,11 +437,6 @@ p {
 .tri-head > :not(.tri):not(.stripe-bar) {
   position: relative;
 }
-.tri-head > .back {
-  display: block;
-  width: fit-content;
-  margin-bottom: 0.6rem;
-}
 @media (min-width: 1180px) {
   .page-head.tri-head {
     margin-inline: calc(50% - 50vw);

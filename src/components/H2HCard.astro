@@ -78,7 +78,7 @@ const tag = label.replace(/^20/, '').replace('/20', '/');
   </div>
   <p class="split-cap">
     {de ? 'Siege im direkten Duell · alle Saisonen' : 'Head-to-head wins · all seasons'}
-    {all.t > 0 && <span class="dim">{de ? ` · ${all.t} Unentschieden` : ` · ${all.t} ties`}</span>}
+    {all.t > 0 && <span class="dim">{de ? ` · ${all.t} Unentschieden` : ` · ${all.t} ${all.t === 1 ? 'tie' : 'ties'}`}</span>}
   </p>
 
   <div class="row stat">
