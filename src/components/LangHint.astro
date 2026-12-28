@@ -1,0 +1,95 @@
+---
+// Slim offer on German pages for visitors whose browser isn't in German: "This page is in English too".
+// An offer, not a redirect: Google advises against jumping by browser language, and it once cost /en/ its place in search.
+import { href } from '../i18n/index.ts';
+interface Props {
+  /** Page path without the language prefix. */
+  path: string;
+}
+const { path } = Astro.props;
+---
+
+<div class="lang-hint" lang="en" data-lang-hint data-nosnippet hidden>
+  <a href={href('en', path)} hreflang="en">View this page in English</a>
+  <button type="button" aria-label="Close">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg>
+  </button>
+</div>
+
+<script>
+  const box = document.querySelector<HTMLElement>('[data-lang-hint]');
+  if (box) {
+    const KEY = 'lang-hint';
+    const off = () => {
+      try {
+        localStorage.setItem(KEY, 'off');
+      } catch {}
+    };
+    let hide = false;
+    try {
+      hide = localStorage.getItem(KEY) === 'off';
+    } catch {}
+    // Someone who came over from one of our English pages picked German on purpose.
+    if (document.referrer.startsWith(`${location.origin}/`) && /\/en\//.test(new URL(document.referrer).pathname)) {
+      hide = true;
+      off();
+    }
+    if (!hide && !(navigator.languages ?? [navigator.language]).some((l) => /^de/i.test(l))) box.hidden = false;
+    box.querySelector('button')?.addEventListener('click', () => {
+      box.hidden = true;
+      off();
+    });
+  }
+</script>
+
+<style>
+  .lang-hint {
+    position: fixed;
+    z-index: 30;
+    left: 50%;
+    bottom: calc(var(--tabbar-h) + var(--safe-bottom) + 12px);
+    transform: translateX(-50%);
+    display: flex;
+    align-items: center;
+    background: var(--brand-blue);
+    color: #fff;
+    white-space: nowrap;
+  }
+  .lang-hint[hidden] {
+    display: none;
+  }
+  .lang-hint a {
+    padding: 0.75rem 0 0.75rem 1.1rem;
+    color: #fff;
+    font: 800 1.05rem/1.2 var(--display);
+    letter-spacing: 0.03em;
+    text-decoration: none;
+  }
+  .lang-hint a:hover {
+    text-decoration: underline;
+  }
+  .lang-hint button {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: #fff;
+    cursor: pointer;
+  }
+  .lang-hint svg {
+    width: 18px;
+    height: 18px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2.4;
+    stroke-linecap: round;
+  }
+  @media (min-width: 960px) {
+    .lang-hint {
+      bottom: 20px;
+    }
+  }
+</style>

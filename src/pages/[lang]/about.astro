@@ -8,7 +8,7 @@ import { roundName } from '../../i18n/rounds.ts';
 import { type Lang, langPaths, useT, href, url } from '../../i18n/index.ts';
 import { SITE } from '../../config/site.ts';
 import { TEAM } from '../../config/team.ts';
-import { derived, currentSeasonId } from '../../lib/data.ts';
+import { seasonPath, derived, currentSeasonId } from '../../lib/data.ts';
 // Countries on this season's roster (WEHV only has players from 2015/16 on, so no all-time count).
 const nations = new Set(
   derived.players.filter((p) => p.seasons.some((s) => s.season === currentSeasonId)).map((p) => p.nation).filter(Boolean),
@@ -128,7 +128,7 @@ const cards = [
       {
         hist.map((h) => (
           <li class:list={{ champ: h.playoffs === 'champion' }}>
-            <a href={href(lang, `schedule/${h.season}/`)}>
+            <a href={href(lang, seasonPath('schedule', h.season))}>
               <span class="yr tnum">{h.label}</span>
               <span class="body">
                 <span class="out">{outcome(h)}</span>

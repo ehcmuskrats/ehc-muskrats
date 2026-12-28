@@ -4,7 +4,7 @@
 // corners (public/hero/triangles.svg, used as a mask). Inspired by the IIHF game pages.
 import { type Lang, useT, href, url, formatDate } from '../i18n/index.ts';
 import { roundName } from '../i18n/rounds.ts';
-import { games, teamName } from '../lib/data.ts';
+import { seasonPath, games, teamName } from '../lib/data.ts';
 import { rowHref } from '../lib/teams.ts';
 import { teamColor, teamStripes } from '../lib/team-colors.ts';
 import { isOurTeam } from '../config/team.ts';
@@ -63,7 +63,7 @@ const status = g.status === 'final' ? t('common.final') : g.status === 'live' ? 
   <div class="sweep h" aria-hidden="true"></div>
   <div class="sweep a" aria-hidden="true"></div>
   <div class="in">
-    <a class="back" href={href(lang, `schedule/${g.season}/`)}>← {t('nav.schedule')} {g.season.replace('-', '/')}</a>
+    <a class="back" href={href(lang, seasonPath('schedule', g.season))}>← {t('nav.schedule')} {g.season.replace('-', '/')}</a>
     {
       status && (
         <p class="status">

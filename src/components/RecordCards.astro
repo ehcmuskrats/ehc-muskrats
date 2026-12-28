@@ -6,7 +6,7 @@ import { roundName } from '../i18n/rounds.ts';
 import Team from './Team.astro';
 import { type Lang, href, formatDate } from '../i18n/index.ts';
 import { abbr } from '../i18n/abbr.ts';
-import { ourSeasons } from '../lib/data.ts';
+import { seasonPath, ourSeasons } from '../lib/data.ts';
 import type { FunRecord } from '../lib/fun-facts.ts';
 import type { TeamRecordCard } from '../types/models.ts';
 
@@ -76,7 +76,7 @@ function lead(c: TeamRecordCard): string {
 }
 
 const link = (c: TeamRecordCard) =>
-  c.gameId ? href(lang, `games/${c.gameId}/`) : c.kind === 'bestSeason' && c.season ? href(lang, `standings/${c.season}/`) : null;
+  c.gameId ? href(lang, `games/${c.gameId}/`) : c.kind === 'bestSeason' && c.season ? href(lang, seasonPath('standings', c.season)) : null;
 ---
 
 {

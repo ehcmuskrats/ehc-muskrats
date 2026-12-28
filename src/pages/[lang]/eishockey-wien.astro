@@ -1,0 +1,466 @@
+---
+// Guide "Eishockey spielen in Wien / Play ice hockey in Vienna": how to start, leagues, teams, rinks and costs in the city.
+// Everything about other clubs and rinks comes from their own websites (see `sources`). Check it before each season,
+// then update CHECKED here and the page's date in astro.config.mjs.
+import Base from '../../layouts/Base.astro';
+import { type Lang, langPaths, href, formatDate } from '../../i18n/index.ts';
+import { SITE } from '../../config/site.ts';
+import { TEAM, isOurTeam } from '../../config/team.ts';
+import { faqLd } from '../../lib/seo.ts';
+import { season as getSeason, currentSeasonId, teamName } from '../../lib/data.ts';
+import { teamHref, slug } from '../../lib/teams.ts';
+
+const CHECKED = '2026-12-28';
+
+export const getStaticPaths = langPaths;
+const lang = Astro.params.lang as Lang;
+const de = lang === 'de';
+const fee = SITE.membership.feeEur.toLocaleString(de ? 'de-AT' : 'en-CA');
+const season = SITE.membership.season;
+
+const steps: [string, string][] = de
+  ? [
+      ['Lern eislaufen', 'Das ist die wichtigste Voraussetzung. Kurse für Erwachsene gibt es zum Beispiel in der neuro.io arena und beim Wiener Eislauf-Verein am Heumarkt.'],
+      ['Probier Eishockey aus', 'Wenn du noch nie einen Schläger in der Hand hattest, schau dir NiceHockey an. Die Trainings sind für absolute Anfänger ab 18 und du kannst Ausrüstung ausborgen. Sie finden in Krems, St. Pölten und Amstetten statt.'],
+      ['Besorg dir Ausrüstung', 'Du brauchst Schlittschuhe, Helm, Schützer, Hose, Handschuhe und Schläger. Im Hockey Store in Halle 3 der neuro.io arena kannst du alles kaufen und auch ausleihen.'],
+      ['Such dir ein Team', 'Schreib zwei, drei Vereinen und frag nach einem Probetraining. Sag ehrlich, wie gut du eisläufst und ob du schon gespielt hast. Dann findet sich schnell das passende Niveau.'],
+    ]
+  : [
+      ['Learn to skate', 'This matters more than anything else. There are courses for adults at the neuro.io arena and at the Wiener Eislauf-Verein on Heumarkt, for example.'],
+      ['Give hockey a try', 'If you have never held a stick, have a look at NiceHockey. Their sessions are for complete beginners aged 18 and over, and you can borrow gear. They run in Krems, St. Pölten and Amstetten, outside Vienna.'],
+      ['Get your gear', 'You need skates, a helmet, pads, pants, gloves and a stick. The Hockey Store in Halle 3 of the neuro.io arena sells all of it and rents it out too.'],
+      ['Find a team', 'Message two or three clubs and ask for a tryout practice. Be honest about how well you skate and whether you have played before, and you will soon find the right level.'],
+    ];
+
+// Club websites for the teams in our league, by team slug. Names and order come from this season's standings.
+const sites: Record<string, string> = {
+  'vienna-international-hockey-club': 'https://www.facebook.com/ViennaInternationalHockeyClub/',
+  'teifl-2': 'https://wiener-teifl.jimdofree.com/',
+  'ehc-vienna-ducks': 'https://www.facebook.com/people/EHC-Vienna-Ducks-Hockey-Team/100057477938683/',
+  'ehc-vienna-rangers': 'https://www.facebook.com/Viennarangers/',
+  'ec-carinthian-seahawks': 'https://www.facebook.com/carinthianseahawks/',
+  'ehc-donaufeld-dragons': 'https://www.donaufeld-dragons.at/pages/news.php',
+  'wiener-sport-club-2': 'https://wienersportclub.com/',
+  'hc-transistor-josifgrad': 'https://www.transistorjosifgrad.com/',
+};
+interface Club {
+  name: string;
+  site?: string;
+  page?: string | null;
+  us?: boolean;
+}
+const wll4: Club[] = (getSeason(currentSeasonId)?.standings[0]?.rows ?? [])
+  .map((r) => ({ name: teamName(r.team), site: sites[slug(r.team.name)], page: teamHref(r.team), us: isOurTeam(r.team) }))
+  .sort((a, b) => Number(b.us) - Number(a.us) || a.name.localeCompare(b.name));
+const wll3: Club[] = [
+  { name: 'Austrian Angels', site: 'https://www.austrianangels.at/' },
+  { name: 'EHC Vienna Vipers', site: 'https://www.vienna-vipers.at/' },
+  { name: 'EHC Vienna Wolves', site: 'https://ehc-wolves.at/mitmachen/' },
+  { name: 'EHC Vienna Wookies', site: 'https://viennawookies.at/' },
+  { name: 'EHV SunBLOCKERs', site: 'https://www.sunblockers.at/' },
+  { name: 'Vienna University Totonka', site: 'https://www.totonka.at/' },
+];
+const vew: Club[] = [
+  { name: 'EC TÜV AUSTRIA Marshals', site: 'https://ec-tuev-marshals.at/mitglied-werden/' },
+  { name: 'EHC Vienna Wookies', site: 'https://viennawookies.at/' },
+  { name: 'EHV Vienna Eagles', site: 'https://www.vienna-eagles.eu/' },
+  { name: 'Wiener Sport-Club', site: 'https://wienersportclub.com/' },
+];
+
+const leagues: { name: string; text: string; clubs: Club[]; url: string; link: string }[] = [
+  {
+    name: 'Wiener Landesliga 4',
+    text: de
+      ? 'Die Einstiegsliga des Wiener Eishockeyverbands (WEHV). Gespielt wird ohne Bodycheck. Hier spielen auch wir, die EHC Muskrats.'
+      : 'The entry-level league of the Vienna ice hockey association (WEHV). There is no body checking. This is where we play, the EHC Muskrats.',
+    clubs: wll4,
+    url: TEAM.leagueUrl,
+    link: de ? 'Liga beim WEHV' : 'League at the WEHV',
+  },
+  {
+    name: 'Wiener Landesliga 3 und 2',
+    text: de
+      ? 'Die Stufen darüber, ebenfalls beim WEHV. Wer hier mitspielen will, sollte schon Eishockeyerfahrung haben. In der Landesliga 3 spielen zum Beispiel diese Teams.'
+      : 'The next levels up, also run by the WEHV. You should have some hockey experience to play here. These are some of the teams in the Landesliga 3.',
+    clubs: wll3,
+    url: 'https://www.wehv.at/de/vereine/',
+    link: de ? 'Alle Vereine beim WEHV' : 'All clubs at the WEHV',
+  },
+  {
+    name: 'VEW',
+    text: de
+      ? 'Die Verbandsunabhängige Eishockeyliga Wien ist eine Hobbyliga außerhalb des Verbands mit den Divisionen A, B und C. Viele Teams spielen hier und beim WEHV. Dabei sind zum Beispiel diese.'
+      : 'The Verbandsunabhängige Eishockeyliga Wien is a recreational league outside the association, with divisions A, B and C. Some teams play both here and in the WEHV. These are a few of them.',
+    clubs: vew,
+    url: 'https://www.ve-w.at/',
+    link: de ? 'Website der VEW' : 'VEW website',
+  },
+];
+if (!de) leagues[1].name = 'Wiener Landesliga 3 and 2';
+
+const rinks: { name: string; address: string; text: string; url: string }[] = [
+  {
+    name: 'neuro.io arena',
+    address: 'Attemsgasse 1, 1220 Wien · U1 Kagran',
+    text: de
+      ? 'Drei Hallen unter einem Dach und das größte Eissportzentrum Österreichs. Heimat der Vienna Capitals, und wir trainieren und spielen auch hier. Es gibt Eislaufkurse, einen Hockeyshop mit Verleih und Eiszeiten zum Mieten.'
+      : 'Three rinks under one roof and the biggest ice sports centre in Austria. Home of the Vienna Capitals, and we practice and play here too. You will find skating courses, a hockey shop with rentals and ice time to book.',
+    url: 'https://neuroarena.at/',
+  },
+  {
+    name: 'Eisring Süd',
+    address: 'Windtenstraße 2, 1100 Wien',
+    text: de
+      ? 'Eishalle und Freifläche in Favoriten. Hier werden auch Ligaspiele gespielt. Es gibt Eislaufkurse und Verleih, und du kannst Eis mieten.'
+      : 'An indoor rink and an outdoor one in the 10th district. League games are played here as well. There are skating courses and rentals, and you can book ice.',
+    url: 'https://www.eisringsued.at/',
+  },
+  {
+    name: 'Kunsteisbahn Engelmann',
+    address: 'Syringgasse 6–14, 1170 Wien',
+    text: de
+      ? 'Eislaufen am Dach in Hernals. Eine abgesperrte Fläche für Eishockey kannst du online reservieren.'
+      : 'A rooftop rink in Hernals. You can reserve a closed-off section for hockey online.',
+    url: 'https://www.engelmann.co.at/eishockey-reservierung-eversports',
+  },
+  {
+    name: 'Wiener Eislauf-Verein',
+    address: 'Lothringerstraße 22, 1030 Wien',
+    text: de
+      ? 'Der Klassiker am Heumarkt, unter freiem Himmel und seit 1867. Mit Eislaufkursen für Erwachsene und den WEV Kids für den Nachwuchs.'
+      : 'The classic on Heumarkt, out in the open and around since 1867. It has skating courses for adults and the WEV Kids program for children.',
+    url: 'https://www.wev1867.at/',
+  },
+];
+
+const costs: [string, string][] = de
+  ? [
+      ['Eine Saison im Team', `Bei uns kostet die Saison ${season} EUR ${fee}. Darin sind Eiszeit, Ligaspiele und die Anmeldung beim WEHV enthalten. Andere Vereine haben eigene Beiträge, frag am besten direkt nach.`],
+      ['Eislaufkurs', 'In der neuro.io arena kosten acht Einheiten zu 45 Minuten EUR 200, Eintritt inklusive.'],
+      ['Eis mieten mit Freunden', '50 Minuten in der neuro.io arena kosten EUR 216 mit einer Garderobe. Zu achtzehnt sind das EUR 12 pro Person.'],
+    ]
+  : [
+      ['A season with a team', `With us the ${season} season costs EUR ${fee}. That covers ice time, league games and your WEHV registration. Other clubs set their own fees, so ask them directly.`],
+      ['Skating course', 'At the neuro.io arena, eight lessons of 45 minutes cost EUR 200, admission included.'],
+      ['Renting ice with friends', '50 minutes at the neuro.io arena cost EUR 216 with one dressing room. Split between 18 people, that is EUR 12 each.'],
+    ];
+
+const faq: [string, string][] = de
+  ? [
+      ['Wo kann ich in Wien Eishockey spielen?', 'In einem Verein, in einer Hobbyliga oder mit Freunden auf gemietetem Eis. Gespielt wird vor allem in der neuro.io arena in Kagran und am Eisring Süd in Favoriten. Auf der Kunsteisbahn Engelmann kannst du eine Fläche für Eishockey reservieren.'],
+      ['Kann ich als Erwachsener noch anfangen?', 'Ja. Du solltest zuerst eislaufen können, alles andere lernst du mit der Zeit. Die Wiener Landesliga 4 ist die Einstiegsliga des Verbands, und bei den EHC Muskrats sind auch Anfängerinnen und Anfänger willkommen.'],
+      ['Muss ich Bodychecks einstecken?', 'Nicht in der Wiener Landesliga 4, dort wird ohne Bodycheck gespielt. Frag bei anderen Ligen am besten beim Verein nach.'],
+      ['Kann ich Ausrüstung ausborgen?', 'Ja, der Hockey Store in Halle 3 der neuro.io arena verleiht Schlittschuhe, Protektoren und Schläger. Wenn du regelmäßig spielst, zahlt sich eine eigene Ausrüstung aus.'],
+      ['Gibt es Eishockey für Frauen in Wien?', 'Ja. Bei den EHC Muskrats spielen alle Geschlechter gemeinsam, und bei den Vienna Capitals gibt es mit den Women Capitals ein eigenes Frauenteam.'],
+      ['Wo können Kinder anfangen?', 'Bei den Junior Capitals und beim Nachwuchszentrum ENZ-O in der neuro.io arena oder bei den WEV Kids am Heumarkt. Bei uns kann man ab 15 mitspielen.'],
+    ]
+  : [
+      ['Where can I play ice hockey in Vienna?', 'With a club, in a recreational league or with friends on rented ice. Most hockey is played at the neuro.io arena in Kagran and at Eisring Süd in Favoriten. At the Engelmann rink you can reserve a section for hockey.'],
+      ['Can I still start as an adult?', 'Yes. Learn to skate first, and the rest comes with time. The Wiener Landesliga 4 is the entry-level league of the association, and beginners are welcome at EHC Muskrats.'],
+      ['Will I get body checked?', 'Not in the Wiener Landesliga 4, which is played without body checking. For other leagues, ask the club.'],
+      ['Can I borrow equipment?', 'Yes, the Hockey Store in Halle 3 of the neuro.io arena rents out skates, protective gear and sticks. If you play regularly, your own gear is worth it.'],
+      ['Is there hockey for women in Vienna?', "Yes. All genders play together at EHC Muskrats, and the Vienna Capitals have their own women's team, the Women Capitals."],
+      ['Where can kids start?', 'With the Junior Capitals or the ENZ-O youth centre at the neuro.io arena, or with the WEV Kids on Heumarkt. You can play with us from age 15.'],
+    ];
+
+const kids: [string, string, string][] = [
+  ['Junior Capitals', 'neuro.io arena, 1220 Wien', 'https://www.junior-capitals.at/'],
+  ['ENZ-O', 'neuro.io arena, 1220 Wien', 'https://www.enz-o.at/'],
+  ['WEV Kids', 'Heumarkt, 1030 Wien', 'https://www.wev1867.at/eishockey/wev-kids'],
+];
+
+const sources: [string, string][] = [
+  ['WEHV', 'https://www.wehv.at/'],
+  ['VEW', 'https://www.ve-w.at/'],
+  ['neuro.io arena', 'https://neuroarena.at/eiszeiten-buchen/'],
+  ['Eisring Süd', 'https://www.eisringsued.at/'],
+  ['Engelmann', 'https://www.engelmann.co.at/'],
+  ['Wiener Eislauf-Verein', 'https://www.wev1867.at/'],
+  ['NiceHockey', 'https://nicehockey.at/'],
+];
+
+const title = de ? 'Eishockey spielen in Wien, Teams, Ligen und Hallen' : 'Play ice hockey in Vienna, teams, leagues and rinks';
+const description = de
+  ? 'So fängst du in Wien mit Eishockey an. Teams und Hobbyligen, Eishallen, Kurse, Ausrüstung und Kosten im Überblick, auch für erwachsene Anfänger.'
+  : 'How to start playing ice hockey in Vienna. Teams and recreational leagues, rinks, courses, gear and costs in one place, for adult beginners too.';
+const pageUrl = new URL(href(lang, 'eishockey-wien/'), Astro.site).toString();
+const club = { '@id': `${new URL(href(lang), Astro.site)}#team` };
+const ld = [
+  {
+    '@type': 'Article',
+    headline: title,
+    description,
+    url: pageUrl,
+    mainEntityOfPage: pageUrl,
+    datePublished: '2026-12-28',
+    dateModified: CHECKED,
+    inLanguage: de ? 'de-AT' : 'en',
+    image: new URL('og-image.png', Astro.site).toString(),
+    author: club,
+    publisher: club,
+  },
+  faqLd(faq.map(([q, a]) => ({ q, a }))),
+];
+---
+
+<Base lang={lang} title={title} description={description} path="eishockey-wien/" active="nav.join" jsonLd={ld} ogType="article">
+  <header class="intro">
+    <h1>{de ? 'Eishockey spielen in Wien' : 'Play ice hockey in Vienna'}</h1>
+    <p class="lead">
+      {de
+        ? 'In Wien kannst du in jedem Alter mit Eishockey anfangen. Es gibt Hobbyteams für jedes Niveau, mehrere Ligen und Eisbahnen, auf denen du spielen oder eislaufen lernen kannst. Hier findest du alles auf einer Seite.'
+        : 'You can take up ice hockey in Vienna at any age. There are amateur teams at every level, several leagues, and rinks where you can play or learn to skate. Here it all is on one page.'}
+    </p>
+    <ul class="jump">
+      <li><a href="#start">{de ? 'So fängst du an' : 'How to start'}</a></li>
+      <li><a href="#teams">{de ? 'Ligen und Teams' : 'Leagues and teams'}</a></li>
+      <li><a href="#hallen">{de ? 'Eishallen' : 'Rinks'}</a></li>
+      <li><a href="#kosten">{de ? 'Kosten' : 'Costs'}</a></li>
+      <li><a href="#kinder">{de ? 'Kinder' : 'Kids'}</a></li>
+    </ul>
+  </header>
+
+  <section id="start" aria-labelledby="h-start">
+    <div class="sec-head"><h2 id="h-start">{de ? 'So fängst du an' : 'How to start'}</h2></div>
+    <ol class="steps">
+      {
+        steps.map(([k, v], i) => (
+          <li>
+            <span class="num" aria-hidden="true">{i + 1}</span>
+            <div>
+              <h3>{k}</h3>
+              <p>{v}</p>
+            </div>
+          </li>
+        ))
+      }
+    </ol>
+    <p class="small links">
+      <a href="https://neuroarena.at/kurse/" rel="noopener">{de ? 'Kurse in der neuro.io arena' : 'Courses at the neuro.io arena'}</a>
+      <a href="https://www.wev1867.at/eislaufen/erwachsenenkurse" rel="noopener">{de ? 'Erwachsenenkurse am Heumarkt' : 'Adult courses on Heumarkt'}</a>
+      <a href="https://nicehockey.at/" rel="noopener">NiceHockey</a>
+      <a href="https://hockeyshop70.at/shop/" rel="noopener">Hockey Store</a>
+    </p>
+  </section>
+
+  <section class="us" aria-labelledby="h-us">
+    <h2 id="h-us">{de ? 'Spiel bei uns mit' : 'Come play with us'}</h2>
+    <p>
+      {de
+        ? 'Wir sind die EHC Muskrats, ein Hobbyteam aus Wien. Bei uns spielst du ab 15, ohne Bodycheck und auf Deutsch oder Englisch. Eislaufen musst du können. Dein erstes Training ist gratis.'
+        : 'We are EHC Muskrats, an amateur team from Vienna. You can join from age 15, there is no body checking, and we speak German and English. You need to be able to skate. Your first practice is free.'}
+    </p>
+    <a class="btn btn-accent" href={href(lang, 'join/')}>{de ? 'Gratis Probetraining' : 'Free first practice'} →</a>
+  </section>
+
+  <section id="teams" aria-labelledby="h-teams">
+    <div class="sec-head"><h2 id="h-teams">{de ? 'Ligen und Teams in Wien' : 'Leagues and teams in Vienna'}</h2></div>
+    {
+      leagues.map((l) => (
+        <div class="league">
+          <h3>{l.name}</h3>
+          <p>{l.text}</p>
+          <ul class="clubs">
+            {l.clubs.map((c) => (
+              <li>
+                {c.us ? (
+                  <a href={href(lang, 'join/')}><strong>{c.name}</strong></a>
+                ) : c.site ? (
+                  <a href={c.site} rel="noopener">{c.name}</a>
+                ) : (
+                  <span>{c.name}</span>
+                )}
+                {c.page && <a class="small dim" href={href(lang, c.page)}>{de ? 'Duelle mit uns' : 'Games vs us'}</a>}
+              </li>
+            ))}
+          </ul>
+          <p class="small links"><a href={l.url} rel="noopener">{l.link}</a></p>
+        </div>
+      ))
+    }
+  </section>
+
+  <section id="hallen" aria-labelledby="h-hallen">
+    <div class="sec-head"><h2 id="h-hallen">{de ? 'Eishallen und Eislaufplätze' : 'Rinks'}</h2></div>
+    <ul class="plain">
+      {
+        rinks.map((r) => (
+          <li>
+            <h3><a href={r.url} rel="noopener">{r.name}</a></h3>
+            <p class="small dim">{r.address}</p>
+            <p>{r.text}</p>
+          </li>
+        ))
+      }
+    </ul>
+    <p class="small dim">
+      {de ? 'Die Halle C der Wiener Stadthalle ist laut Stadt Wien derzeit geschlossen.' : 'Hall C of the Wiener Stadthalle is currently closed, according to the City of Vienna.'}
+    </p>
+  </section>
+
+  <section id="kosten" aria-labelledby="h-kosten">
+    <div class="sec-head"><h2 id="h-kosten">{de ? 'Was kostet Eishockey in Wien?' : 'What does hockey in Vienna cost?'}</h2></div>
+    <ul class="plain">
+      {
+        costs.map(([k, v]) => (
+          <li>
+            <h3>{k}</h3>
+            <p>{v}</p>
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+
+  <section id="kinder" aria-labelledby="h-kinder">
+    <div class="sec-head"><h2 id="h-kinder">{de ? 'Eishockey für Kinder' : 'Hockey for kids'}</h2></div>
+    <ul class="clubs">
+      {
+        kids.map(([name, where, u]) => (
+          <li>
+            <a href={u} rel="noopener">{name}</a>
+            <span class="small dim">{where}</span>
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+
+  <section aria-labelledby="h-faq">
+    <div class="sec-head"><h2 id="h-faq">{de ? 'Häufige Fragen' : 'FAQ'}</h2></div>
+    <ul class="plain">
+      {
+        faq.map(([q, a]) => (
+          <li>
+            <h3>{q}</h3>
+            <p>{a}</p>
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+
+  <p class="small dim src">
+    {de ? `Stand ${formatDate(lang, CHECKED)}. Angaben laut` : `As of ${formatDate(lang, CHECKED)}. Based on`}{' '}
+    {sources.map(([n, u], i) => (<>{i > 0 && ', '}<a href={u} rel="noopener">{n}</a></>))}.{' '}
+    {de ? 'Preise und Termine können sich ändern. Fehlt dein Team?' : 'Prices and dates can change. Is your team missing?'}{' '}
+    <a href={`${href(lang, 'join/')}#anfrage`}>{de ? 'Schreib uns' : 'Let us know'}</a>.
+  </p>
+</Base>
+
+<style>
+  .intro {
+    padding-top: 1.75rem;
+  }
+  .lead {
+    max-width: 62ch;
+    margin: 0.6rem 0 1.1rem;
+    color: var(--muted);
+    font-size: 1.05rem;
+    line-height: 1.55;
+  }
+  .jump {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 1.3rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .jump a,
+  .links a {
+    display: inline-block;
+    padding: 0.55rem 0;
+    font-weight: 700;
+  }
+  section {
+    scroll-margin-top: 80px;
+  }
+  h3 {
+    margin: 0;
+    font: 800 1.15rem/1.2 var(--display);
+    letter-spacing: 0.03em;
+  }
+  section p {
+    max-width: 68ch;
+    margin: 0.3rem 0 0;
+    line-height: 1.55;
+  }
+  .steps,
+  .plain,
+  .clubs {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .steps li,
+  .plain li {
+    padding: 0.95rem 0;
+    border-top: 1px solid var(--line-strong);
+  }
+  .steps li {
+    display: flex;
+    gap: 0.9rem;
+    align-items: flex-start;
+  }
+  .num {
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: 2rem;
+    height: 2rem;
+    border-radius: 50%;
+    background: var(--orange);
+    color: var(--on-accent);
+    font: 800 1.1rem/1 var(--display);
+  }
+  .links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 1.3rem;
+  }
+  .league {
+    padding: 1.1rem 0 0.6rem;
+    border-top: 1px solid var(--line-strong);
+  }
+  .clubs {
+    display: grid;
+    gap: 0 28px;
+    margin-top: 0.6rem;
+  }
+  @media (min-width: 720px) {
+    .clubs {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+  .clubs li {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    border-top: 1px solid var(--line);
+  }
+  .clubs li > * {
+    padding: 0.7rem 0;
+  }
+  .clubs li > .small {
+    flex: none;
+  }
+  .us {
+    margin-top: 2rem;
+    padding: 1.5rem var(--gutter);
+    background: var(--brand-blue);
+    color: #fff;
+  }
+  .us h2 {
+    margin: 0;
+    color: #fff;
+  }
+  .us .btn {
+    margin-top: 1rem;
+  }
+  .src {
+    margin-top: 2rem;
+    line-height: 1.6;
+  }
+</style>

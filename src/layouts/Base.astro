@@ -6,6 +6,7 @@ import { syncStatus, season as getSeason, currentSeasonId, teamName } from '../l
 import { teamHref } from '../lib/teams.ts';
 import Team from '../components/Team.astro';
 import GameDayBar from '../components/GameDayBar.astro';
+import LangHint from '../components/LangHint.astro';
 import { teamLd, websiteLd, graph } from '../lib/seo.ts';
 
 interface Props {
@@ -54,6 +55,7 @@ const SECTIONS: Record<string, [string, string]> = {
   matchday: ['matchday/', 'nav.matchday'],
   about: ['about/', 'nav.about'],
   join: ['join/', 'nav.join'],
+  'eishockey-wien': ['join/', 'nav.join'],
 };
 const abs = (p: string) => new URL(href(lang, p), Astro.site).toString();
 const seg = path.split('/').filter(Boolean)[0];
@@ -140,17 +142,6 @@ const moreActive = secondary.some(([, key]) => key === active);
         };
       })();
     </script>
-    {lang === 'de' && path === '' && (
-      <script is:inline define:vars={{ en: href('en') }}>
-        // Set by the front page (src/pages/index.astro) for visitors whose browser is in English.
-        try {
-          if (sessionStorage.getItem('start-lang') === 'en') {
-            sessionStorage.removeItem('start-lang');
-            location.replace(en);
-          }
-        } catch (e) {}
-      </script>
-    )}
     <link rel="canonical" href={canonical} />
     <link rel="alternate" hreflang={lang} href={canonical} />
     <link rel="alternate" hreflang={other} href={new URL(href(other, canonicalPath), Astro.site).toString()} />
@@ -274,12 +265,15 @@ const moreActive = secondary.some(([, key]) => key === active);
           <a href={TEAM.facebookUrl} rel="noopener">Facebook</a>
           <a href={TEAM.youtube.channelUrl} rel="noopener">YouTube</a>
           <a href={href(lang, 'matchday/')}>{t('nav.matchday')}</a>
+          <a href={href(lang, 'eishockey-wien/')}>{lang === 'de' ? 'Eishockey spielen in Wien' : 'Play hockey in Vienna'}</a>
           <a href={href(lang, 'imprint/')}>{lang === 'de' ? 'Impressum' : 'Imprint'}</a>
           <a href={href(lang, 'privacy/')}>{lang === 'de' ? 'Datenschutz' : 'Privacy'}</a>
           {lastUpdate && <span class="dim">{t('footer.lastUpdate')}: {formatDate(lang, lastUpdate)}</span>}
         </div>
       </div>
     </footer>
+
+    {lang === 'de' && <LangHint path={path} />}
 
     <!-- Phone navigation: thumb-reachable tab bar -->
     <nav class="tabbar" aria-label={t('nav.menu')}>

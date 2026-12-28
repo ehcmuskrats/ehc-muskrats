@@ -9,7 +9,7 @@ import RecordCards from '../../../components/RecordCards.astro';
 import AllTimeBoards from '../../../components/AllTimeBoards.astro';
 import { type Lang, LANGS, useT, href, formatNumber, formatDate, mmss } from '../../../i18n/index.ts';
 import { abbr, posCode } from '../../../i18n/abbr.ts';
-import { ourSeasons, currentSeasonId, derived, season as getSeason, columns, ourGames, games } from '../../../lib/data.ts';
+import { ourSeasons, currentSeasonId, seasonPath, derived, season as getSeason, columns, ourGames, games } from '../../../lib/data.ts';
 import { form, standing, tally } from '../../../lib/teams.ts';
 import { TEAM, isOurTeam } from '../../../config/team.ts';
 import type { LeaderPenalty, TeamSeasonStats } from '../../../types/models.ts';
@@ -23,7 +23,8 @@ export function getStaticPaths() {
   return LANGS.flatMap((lang) => [
     { params: { lang, season: undefined } },
     { params: { lang, season: 'all-time' } },
-    ...ourSeasons.map((s) => ({ params: { lang, season: s.info.id } })),
+    // The running season is the page without a season; its old address redirects there (astro.config.mjs).
+    ...ourSeasons.filter((s) => s.info.id !== currentSeasonId).map((s) => ({ params: { lang, season: s.info.id } })),
     // Phase views (regular season / playoffs only) for seasons with playoff games.
     ...ourSeasons
       .filter((s) => hasPlayoffs(s.info.id))
@@ -162,7 +163,7 @@ const tabs = [
         <nav class="seg phase-seg" aria-label={lang === 'de' ? 'Phase' : 'Phase'}>
           {(['all', 'regular', 'playoffs'] as const).map((ph) => (
             <a
-              href={href(lang, ph === 'all' ? `stats/${seasonId}/` : `stats/${seasonId}/${ph}/`)}
+              href={href(lang, ph === 'all' ? seasonPath('stats', seasonId) : `stats/${seasonId}/${ph}/`)}
               aria-current={phase === ph ? 'page' : undefined}
             >
               {phaseLabel[ph]}

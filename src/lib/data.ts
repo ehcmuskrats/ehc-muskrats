@@ -96,6 +96,9 @@ export const ourSeasons = seasons.filter((s) => s.info.muskratsPlays);
 export const currentSeasonId: SeasonId =
   SITE.currentSeasonOverride ?? ourSeasons[0]?.info.id ?? seasons[0]?.info.id ?? '';
 
+/** Path of a season page. The running season has one address only (e.g. "roster/"), so Google never sees two copies of it. */
+export const seasonPath = (section: string, id: SeasonId): string => (id === currentSeasonId ? `${section}/` : `${section}/${id}/`);
+
 export function season(id: SeasonId): SeasonData | undefined {
   return seasons.find((s) => s.info.id === id);
 }

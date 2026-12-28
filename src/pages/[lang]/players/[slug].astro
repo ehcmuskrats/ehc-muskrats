@@ -9,7 +9,7 @@ import Flag from '../../../components/Flag.astro';
 import PlayerStatProfile from '../../../components/PlayerStatProfile.astro';
 import { type Lang, LANGS, useT, href, url, formatDate, formatNumber, mmss } from '../../../i18n/index.ts';
 import { RESULT_FULL, posCode } from '../../../i18n/abbr.ts';
-import { derived, playerExtras, columns, resultClass } from '../../../lib/data.ts';
+import { seasonPath, derived, playerExtras, columns, resultClass } from '../../../lib/data.ts';
 import type { PlayerProfile } from '../../../types/models.ts';
 
 export function getStaticPaths() {
@@ -122,7 +122,7 @@ const lastS = p.seasons[0]?.season.replace('-', '/');
               {skaterSeasons.map((s) => (
                 <tr data-season-row={s.season}>
                   <td class="sticky-col">
-                    <a href={href(lang, `stats/${s.season}/`)}>{s.season.replace('-', '/')}</a>
+                    <a href={href(lang, seasonPath('stats', s.season))}>{s.season.replace('-', '/')}</a>
                   </td>
                   <td class="num dim">{s.number ?? '–'}</td>
                   <td class="num">{s.gp}</td>

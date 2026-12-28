@@ -44,7 +44,17 @@ for (const f of readdirSync('data/games')) {
 for (const p of readJson('data/derived.json').players)
   lastmod.set(`players/${p.slug}/`, Math.max(0, ...p.games.map((/** @type {{ date?: string }} */ x) => ourDays.get(x.date?.slice(0, 10) ?? '') ?? 0)));
 
+// The running season once had a second address (roster/2026-27/ next to roster/). Send it to the short one.
+/** @type {Record<string, string>} */
+const redirects = {};
+if (currentSeason)
+  for (const l of ['de', 'en'])
+    for (const p of ['roster', 'schedule', 'standings', 'stats']) redirects[`/${l}/${p}/${currentSeason}/`] = `${base.replace(/\/?$/, '/')}${l}/${p}/`;
+
+lastmod.set('eishockey-wien/', Date.parse('2026-12-28T12:00:00Z'));
+
 export default defineConfig({
+  redirects,
   site,
   base,
   trailingSlash: 'always',

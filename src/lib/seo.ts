@@ -68,7 +68,7 @@ export function gameLd(g: GameSummary, site: URL | undefined, pageUrl: string, h
         ? `${teamName(g.home)} gegen ${teamName(g.away)} in der ${TEAM.leagueName}. Eintritt frei.`
         : `${teamName(g.home)} vs ${teamName(g.away)} in the ${TEAM.leagueName}. Free entry.`,
     image: abs(site, url('og-image.png')),
-    offers: { '@type': 'Offer', price: 0, priceCurrency: 'EUR', availability: 'https://schema.org/InStock', url: abs(site, pageUrl) },
+    offers: { '@type': 'Offer', price: 0, priceCurrency: 'EUR', availability: 'https://schema.org/InStock', url: abs(site, pageUrl), validFrom: `${g.season.slice(0, 4)}-09-01` },
     performer: teams,
     eventStatus: 'https://schema.org/EventScheduled',
     eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode',

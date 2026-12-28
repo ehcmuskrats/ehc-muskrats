@@ -146,9 +146,9 @@ const ld = [faqLd(faq.map(([q, a]) => ({ q, a })))];
 
 <Base
   lang={lang}
-  title={de ? 'Eishockey spielen in Wien, auch für Anfänger' : 'Play ice hockey in Vienna, beginners welcome'}
+  title={de ? 'Hobby-Eishockey in Wien, auch für Anfänger' : 'Join an ice hockey team in Vienna, beginners welcome'}
   description={de
-    ? 'Eishockey in Wien für Erwachsene und Jugendliche ab 15, auch für Anfänger. Ohne Bodycheck, alle Geschlechter, erstes Training gratis.'
+    ? 'Hobby-Eishockey in Wien für Erwachsene und Jugendliche ab 15, auch für Anfänger. Ohne Bodycheck, alle Geschlechter, erstes Training gratis.'
     : 'Amateur ice hockey in Vienna for adults and teens from 15, beginners included. No body checking, any gender, English spoken, first practice free.'}
   path="join/"
   active="nav.join"
@@ -158,10 +158,10 @@ const ld = [faqLd(faq.map(([q, a]) => ({ q, a })))];
     <Triangles left="var(--brand-blue)" right="var(--orange)" />
     <img class="logo" src={url('logo.svg')} width="140" height="140" alt="" />
     <span class="tag">{t('join.title')} · {TEAM.leagueName}</span>
-    <h1>{de ? 'Eishockey spielen in Wien' : 'Play ice hockey in Vienna'}</h1>
+    <h1>{de ? 'Hobby-Eishockey in Wien' : 'Join a hockey team in Vienna'}</h1>
     <p class="lead">
       {de
-        ? 'Die EHC Muskrats sind ein Amateur-Eishockeyteam aus Wien in der Wiener Landesliga 4. Erwachsene und Jugendliche ab 15 sind jederzeit willkommen, auch Anfänger. Das erste Training ist gratis.'
+        ? 'Du willst in Wien Eishockey spielen? Die EHC Muskrats sind ein Hobbyteam in der Wiener Landesliga 4. Erwachsene und Jugendliche ab 15 sind jederzeit willkommen, auch Anfänger. Das erste Training ist gratis.'
         : 'EHC Muskrats is an amateur ice hockey team from Vienna in the Wiener Landesliga 4. Adults and teens from 15 are welcome any time, beginners too, and your first practice is free.'}
     </p>
     <div class="cta">
@@ -258,6 +258,7 @@ const ld = [faqLd(faq.map(([q, a]) => ({ q, a })))];
       }
     </div>
     <p class="small dim more">
+      <a href={href(lang, 'eishockey-wien/')}>{de ? 'Alle Teams, Ligen und Eishallen in Wien' : 'All teams, leagues and rinks in Vienna'}</a> ·
       <a href={href(lang, 'schedule/')}>{de ? 'Spielplan' : 'Schedule'}</a> ·
       <a href={href(lang, 'standings/')}>{de ? 'Tabelle' : 'Standings'}</a> ·
       <a href={href(lang, 'matchday/')}>{de ? 'Spieltag-Infos & Anreise' : 'Game day info & directions'}</a>

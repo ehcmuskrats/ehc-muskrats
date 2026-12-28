@@ -4,7 +4,7 @@ import type { GameSummary, PlayerGameLine, PlayerProfile, TeamRef } from '../typ
 import type { Lang } from '../i18n/index.ts';
 import { formatDate, formatNumber } from '../i18n/index.ts';
 import { crazyFacts } from './fun-facts.ts';
-import { games, ourGames, sortByDate, opponent, teamName, currentSeasonId, derived } from './data.ts';
+import { seasonPath, games, ourGames, sortByDate, opponent, teamName, currentSeasonId, derived } from './data.ts';
 
 export type Metric = 'p' | 'g' | 'a' | 'pim' | 'ga';
 
@@ -80,7 +80,7 @@ export function playerInsights(p: PlayerProfile, lang: Lang, sid?: string) {
     .map((s) => ({
       label: shortSeason(s.season),
       sub: `${isGoalie ? s.goalieGp : s.gp} GP`,
-      href: `stats/${s.season}/`,
+      href: seasonPath('stats', s.season),
       values: isGoalie ? { ga: s.ga } : { p: s.p, g: s.g, a: s.a, pim: s.pim },
     }));
 

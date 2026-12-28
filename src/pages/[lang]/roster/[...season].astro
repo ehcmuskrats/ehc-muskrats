@@ -9,7 +9,8 @@ import type { PlayerProfile, PlayerSeasonLine } from '../../../types/models.ts';
 export function getStaticPaths() {
   return LANGS.flatMap((lang) => [
     { params: { lang, season: undefined } },
-    ...ourSeasons.map((s) => ({ params: { lang, season: s.info.id } })),
+    // The running season is the page without a season; its old address redirects there (astro.config.mjs).
+    ...ourSeasons.filter((s) => s.info.id !== currentSeasonId).map((s) => ({ params: { lang, season: s.info.id } })),
   ]);
 }
 const lang = Astro.params.lang as Lang;
