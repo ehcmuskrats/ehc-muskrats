@@ -6,7 +6,6 @@ import { syncStatus, season as getSeason, currentSeasonId, teamName } from '../l
 import { teamHref } from '../lib/teams.ts';
 import Team from '../components/Team.astro';
 import GameDayBar from '../components/GameDayBar.astro';
-import LangHint from '../components/LangHint.astro';
 import { teamLd, websiteLd, graph } from '../lib/seo.ts';
 
 interface Props {
@@ -272,8 +271,6 @@ const moreActive = secondary.some(([, key]) => key === active);
         </div>
       </div>
     </footer>
-
-    {lang === 'de' && <LangHint path={path} />}
 
     <!-- Phone navigation: thumb-reachable tab bar -->
     <nav class="tabbar" aria-label={t('nav.menu')}>
