@@ -84,13 +84,13 @@ const top = game.skaters[us]
     flex: 0 0 min(76%, 290px);
     scroll-snap-align: start;
   }
-  /* Same navy as the hero, in both themes. */
+  /* Jersey colours only: the one logo blue, white, black and orange. No tints, no gradient. */
   .card {
     container-type: inline-size;
     display: flex;
     flex-direction: column;
     height: 100%;
-    background: #16255a;
+    background: var(--brand-blue);
     color: #fff;
     text-decoration: none;
     overflow: hidden;
@@ -100,7 +100,6 @@ const top = game.skaters[us]
     grid-template-columns: 1fr auto;
     gap: 0.2rem 0.6rem;
     padding: 0.8rem 0.9rem 0.7rem;
-    background: var(--brand-blue);
   }
   .first {
     font-weight: 600;
@@ -108,7 +107,7 @@ const top = game.skaters[us]
   }
   .pos {
     font: 800 1rem/1.2 var(--display);
-    color: #d5ddf6;
+    color: #fff;
   }
   .last {
     grid-column: 1 / -1;
@@ -136,19 +135,21 @@ const top = game.skaters[us]
     right: 0;
     bottom: 18px;
     height: 34px;
-    background: var(--stripes);
+    background: linear-gradient(#fff 0 22%, var(--orange) 22% 78%, #fff 78%);
   }
   .jersey span {
     position: relative;
     font: 800 10.5rem/0.8 var(--display);
     color: #fff;
     paint-order: stroke fill;
-    -webkit-text-stroke: 10px #16255a;
+    -webkit-text-stroke: 15px var(--brand-blue);
+    letter-spacing: 0.04em;
+    margin-right: -0.04em;
   }
   .foot {
     display: grid;
     grid-template-columns: 3.4rem repeat(4, 1fr);
-    background: var(--brand-blue);
+    background: #000;
   }
   .rank {
     display: grid;
@@ -164,13 +165,10 @@ const top = game.skaters[us]
     gap: 0.2rem;
     padding: 0.55rem 0 0.6rem;
   }
-  .st + .st {
-    border-left: 1px solid rgba(255, 255, 255, 0.18);
-  }
   .k {
     font: 700 0.78rem/1 var(--display);
     letter-spacing: 0.08em;
-    color: #d5ddf6;
+    color: #fff;
   }
   .v {
     font: 800 1.7rem/0.95 var(--display);
