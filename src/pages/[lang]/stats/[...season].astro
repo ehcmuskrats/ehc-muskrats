@@ -4,6 +4,7 @@ import { roundName } from '../../../i18n/rounds.ts';
 import Team from '../../../components/Team.astro';
 import SeasonPicker from '../../../components/SeasonPicker.astro';
 import Abbr from '../../../components/Abbr.astro';
+import { funRecords } from '../../../lib/fun-facts.ts';
 import RecordCards from '../../../components/RecordCards.astro';
 import AllTimeBoards from '../../../components/AllTimeBoards.astro';
 import { type Lang, LANGS, useT, href, formatNumber, formatDate, mmss } from '../../../i18n/index.ts';
@@ -479,7 +480,7 @@ const tabs = [
           <div class="sec-head">
             <h2 id="h-records">{t('stats.teamRecords')}</h2>
           </div>
-          <RecordCards lang={lang} cards={rec.cards ?? []} />
+          <RecordCards lang={lang} cards={rec.cards ?? []} extra={funRecords(lang)} />
         </section>
 
         <AllTimeBoards lang={lang} />

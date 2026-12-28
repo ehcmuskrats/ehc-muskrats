@@ -10,6 +10,7 @@ import { standing } from './teams.ts';
 import { isOurTeam } from '../config/team.ts';
 import { slug as slugify } from './teams.ts';
 import { recapStory } from './recap-story.ts';
+import { headlines } from './headlines.ts';
 
 const quoteFiles = import.meta.glob<Record<string, { de?: string; en?: string; by?: string }>>('/data/recap-quotes.json', {
   eager: true,
@@ -46,16 +47,16 @@ function sitLabel(lang: Lang, g: Goal): string {
   return '';
 }
 
-/** "Naukkarinen (30:46; 67:05, PP)": one entry per scorer, in order of their first goal. */
+/** "Naukkarinen (30:46, 67:05 PP)": one entry per scorer, in order of their first goal. */
 function scorerList(lang: Lang, gs: Goal[]): string[] {
   const m = new Map<string, string[]>();
   for (const g of gs) {
     const k = short(g.scorer);
     const s = sitLabel(lang, g);
     if (!m.has(k)) m.set(k, []);
-    m.get(k)!.push(g.timeLabel + (s ? `, ${s}` : ''));
+    m.get(k)!.push(g.timeLabel + (s ? ` ${s}` : ''));
   }
-  return [...m].map(([k, t]) => `${k} (${t.join('; ')})`);
+  return [...m].map(([k, t]) => `${k} (${t.join(', ')})`);
 }
 
 function list(lang: Lang, xs: string[]): string {
@@ -123,7 +124,7 @@ export function buildRecap(game: Game, lang: Lang): Recap | null {
       const parts: string[] = [];
       if (mine.length) parts.push(de ? `Für die Muskrats trafen ${list(lang, mine)}` : `Goals for the Muskrats by ${list(lang, mine)}`);
       if (other.length) parts.push(de ? `für ${oppTeam.short || opp} ${list(lang, other)}` : `goals for ${oppTeam.short || opp} by ${list(lang, other)}`);
-      text = de ? `${parts.join(', ')}. Drittelergebnis ${ours}:${theirs}.` : `${parts.join('; ')}. Period score ${ours}–${theirs}.`;
+      text = de ? `${parts.join(', ')}. Drittelergebnis ${ours}:${theirs}.` : `${parts.map((x) => x[0].toUpperCase() + x.slice(1)).join('. ')}. Period score ${ours}–${theirs}.`;
     }
     periods.push({ label, text });
   }
@@ -186,10 +187,23 @@ export function buildRecap(game: Game, lang: Lang): Recap | null {
 
 /** Recaps for the current season's played games, newest first. */
 export function autoRecaps(lang: Lang): Recap[] {
+  // Oldest first: every headline picks an angle the last few did not use, and older titles never change.
+  const used: string[] = [];
   return ourGames(currentSeasonId)
     .map((s) => games.get(s.id))
     .filter((g): g is Game => !!g)
-    .map((g) => buildRecap(g, lang))
+    .sort((a, b) => (a.timestamp ?? 0) - (b.timestamp ?? 0))
+    .map((g, i, all) => {
+      const r = buildRecap(g, lang);
+      if (!r) return null;
+      const options = headlines(g, all.slice(0, i), lang);
+      const pick = options.find((o) => !used.slice(-4).includes(o.angle)) ?? options.find((o) => o.angle !== used.at(-1));
+      if (pick) {
+        used.push(pick.angle);
+        r.title = pick.title;
+      }
+      return r;
+    })
     .filter((r): r is Recap => !!r)
     .sort((a, b) => b.date.getTime() - a.date.getTime());
 }

@@ -430,14 +430,14 @@ const iconPaths: Record<string, string> = {
   }
   .bar {
     position: relative;
-    width: min(100%, 38px);
-    border-radius: 6px 6px 2px 2px;
+    width: min(72%, 26px);
     /* Jersey blue for data; orange stays reserved for "selected / ours" (the toggles). */
-    background: linear-gradient(180deg, var(--blue-hi), var(--blue));
+    background: var(--blue);
     transition: height 0.35s cubic-bezier(0.2, 0.7, 0.2, 1);
   }
   .bar.zero {
-    background: var(--panel-hi);
+    max-height: 2px;
+    background: var(--line-strong);
   }
   .bv {
     position: absolute;

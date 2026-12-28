@@ -284,7 +284,11 @@ const lastS = p.seasons[0]?.season.replace('-', '/');
           )}
         </div>
       ) : (
-        <p class="muted">{t('player.noGoals')}</p>
+        <p class="muted">{p.isGoalie
+          ? lang === 'de'
+            ? 'Noch kein Tor. Das andere Netz ist aber auch fast 60 Meter entfernt, und irgendwer muss ja hinten bleiben.'
+            : 'No goals yet. To be fair, the other net is almost 60 metres away and somebody has to stay home.'
+          : t('player.noGoals')}</p>
       )
     }
   </section>

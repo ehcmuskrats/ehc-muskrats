@@ -46,15 +46,16 @@ const [introBefore, introAfter = ''] = t('highlights.intro').split('{name}');
   }
 
   {
-    seasonKeys.map((k) => {
+    seasonKeys.map((k, i) => {
       const items = bySeason.get(k)!.filter((h) => h !== feature);
       if (!items.length) return null;
       return (
-        <section aria-labelledby={`h-${k}`}>
-          <div class="sec-head">
+        <details class="season" open={i === 0}>
+          <summary class="sec-head">
             <h2 id={`h-${k}`}>{k === 'other' ? t('highlights.other') : `${t('common.season')} ${k.replace('-', '/')}`}</h2>
             <span class="count tnum">{items.length}</span>
-          </div>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" /></svg>
+          </summary>
           <div class="vgrid">
             {items.map((h) => {
               const g = h.gameId ? summaries.get(h.gameId) : undefined;
@@ -79,7 +80,7 @@ const [introBefore, introAfter = ''] = t('highlights.intro').split('{name}');
               );
             })}
           </div>
-        </section>
+        </details>
       );
     })
   }
@@ -88,6 +89,39 @@ const [introBefore, introAfter = ''] = t('highlights.intro').split('{name}');
 <style>
   .feature {
     margin-top: 1rem;
+  }
+  /* One season open at a time is plenty on a phone; the newest one starts open. */
+  .season {
+    border-bottom: 2px solid var(--line-strong);
+  }
+  .season[open] {
+    padding-bottom: 1.4rem;
+  }
+  summary {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    margin: 0;
+    padding: 1rem 0;
+    list-style: none;
+    cursor: pointer;
+  }
+  summary::-webkit-details-marker {
+    display: none;
+  }
+  summary h2 {
+    flex: 1;
+  }
+  summary svg {
+    width: 24px;
+    height: 24px;
+    fill: none;
+    stroke: var(--muted);
+    stroke-width: 2.4;
+    transition: transform 0.2s;
+  }
+  .season[open] summary svg {
+    transform: rotate(180deg);
   }
   .count {
     font: 800 1.4rem/1 var(--display);

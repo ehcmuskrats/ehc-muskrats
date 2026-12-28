@@ -1,4 +1,6 @@
 ---
+import Triangles from '../../components/Triangles.astro';
+import StripeBar from '../../components/StripeBar.astro';
 // Matchday info (#15): for anyone who has never been to a Muskrats game. Spectators are always welcome and
 // entry is always free (confirmed by the team). Venue facts live in src/config/venues.ts.
 import Base from '../../layouts/Base.astro';
@@ -40,7 +42,9 @@ const halls = [...new Set(season.map((g) => hallOf(g.venue)).filter((h): h is st
 <Base lang={lang} title={de ? 'Spieltag-Infos' : 'Game Day info'} path="matchday/" active="nav.matchday" description={de
     ? 'Eishockey live in Wien bei freiem Eintritt. Spieltag-Infos zu den EHC Muskrats in der neuro.io arena mit Hallen, Hallenplan, Anreise und Parken.'
     : 'Watch ice hockey in Vienna for free. Game day info for EHC Muskrats at the neuro.io arena, with halls, site plan, transport and parking.'}>
-  <header class="page-head">
+  <header class="page-head tri-head">
+    <Triangles right="var(--brand-blue)" />
+    <StripeBar />
     <span class="tag">{de ? 'Zuschauen' : 'Watch a game'}</span>
     <h1>{de ? 'Spieltag-Infos' : 'Game Day info'}</h1>
   </header>
@@ -213,7 +217,7 @@ const halls = [...new Set(season.map((g) => hallOf(g.venue)).filter((h): h is st
   }
 
   <p class="small dim src">
-    {de ? 'Anreise-Infos laut Website der Halle; bitte vor der Fahrt kurz prüfen.' : "Travel info from the venue's website; please double-check before you go."}
+    {de ? 'Anreise-Infos laut Website der Halle. Bitte vor der Fahrt kurz prüfen.' : "Travel info from the venue's website. Please double-check before you go."}
   </p>
 </Base>
 

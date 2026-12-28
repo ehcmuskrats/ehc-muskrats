@@ -1,0 +1,36 @@
+---
+// Triangles sweeping in from the bottom corners, as on the game pages (public/hero/triangles.svg as a mask).
+// Leave a side out to keep that corner empty. The parent needs position: relative and overflow: hidden.
+import { url } from '../i18n/index.ts';
+
+interface Props {
+  left?: string;
+  right?: string;
+}
+const { left, right } = Astro.props;
+const tri = `--tri:url(${url('hero/triangles.svg')})`;
+---
+
+{left && <span class="tri l" style={`${tri};--c:${left}`} aria-hidden="true" />}
+{right && <span class="tri r" style={`${tri};--c:${right}`} aria-hidden="true" />}
+
+<style>
+  .tri {
+    position: absolute;
+    bottom: 0;
+    width: min(56%, 520px);
+    aspect-ratio: 420 / 132;
+    background: var(--c);
+    -webkit-mask: var(--tri) 0 100% / 100% 100% no-repeat;
+    mask: var(--tri) 0 100% / 100% 100% no-repeat;
+    pointer-events: none;
+    opacity: 0.85;
+  }
+  .l {
+    left: 0;
+  }
+  .r {
+    right: 0;
+    transform: scaleX(-1);
+  }
+</style>

@@ -38,6 +38,22 @@ const colors = (team: TeamRef): Colors =>
 
 export const teamColor = (team: TeamRef): string => colors(team).main;
 
+/** Blue or blue-ish, so it would be mistaken for our own blue in a chart. */
+function isBlueish(hex: string): boolean {
+  const [r, g, b] = [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16) / 255);
+  const max = Math.max(r, g, b);
+  const d = max - Math.min(r, g, b);
+  if (d < 0.15) return false;
+  const hue = max === r ? (((g - b) / d + 6) % 6) * 60 : max === g ? ((b - r) / d + 2) * 60 : ((r - g) / d + 4) * 60;
+  return hue >= 180 && hue <= 265;
+}
+
+/** Chart colours for one of our games: the opponent in its colour, we in blue, or in orange when the opponent is blue. */
+export function gameColors(opponent: TeamRef): string {
+  const them = colors(opponent).main;
+  return `--us:${isBlueish(them) ? 'var(--orange)' : 'var(--blue)'};--them:${them}`;
+}
+
 /** Inline style that turns every jersey stripe inside the element into this team's stripes. */
 export function teamStripes(team: TeamRef): string {
   const [a, b, c] = colors(team).stripes;

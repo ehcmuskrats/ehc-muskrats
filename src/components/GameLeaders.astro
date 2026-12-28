@@ -35,11 +35,10 @@ const top = game.skaters[us]
               <Tag class="card" href={slug ? href(lang, `players/${slug}/`) : undefined}>
                 <span class="top">
                   <span class="rank tnum">{i + 1}</span>
-                  <span class="first">{s.player.first}</span>
+                  <span class="first">{`${s.player.first} ${s.player.last}`}</span>
                   {s.position && <span class="pos">{posCode(s.position)}</span>}
                 </span>
-                <span class="visually-hidden">{s.player.last}</span>
-                <span class="shirt"><Jersey id={`j${i}`} name={s.player.last} number={s.player.number} /></span>
+                <span class="shirt"><Jersey id={`j${i}`} name={s.player.last} number={s.player.number} away={us === 'away'} /></span>
                 <span class="foot">
                   {(
                     [
@@ -84,7 +83,6 @@ const top = game.skaters[us]
     scroll-snap-align: start;
   }
   .card {
-    position: relative; /* keeps the hidden name inside the swipeable row */
     display: flex;
     flex-direction: column;
     height: 100%;

@@ -2,54 +2,98 @@
 // The back of our blue jersey, drawn from photos of the real one: narrow white shoulders with an orange edge, sleeves with
 // the orange/white/black bands and the orange hem with one white stripe. Name in Aldrich and number in Russo One, the
 // closest free fonts to the lettering on the jersey. The number is stretched a little, as on the original.
+// `away`: the white jersey, with blue shoulders and logo, angled blue corners, slab-serif name and outlined number.
 import '@fontsource/aldrich/latin-400.css';
 import '@fontsource/russo-one/latin-400.css';
+import '@fontsource/rokkitt/latin-800.css';
+import { url } from '../i18n/index.ts';
 
 interface Props {
   /** Unique on the page (used for the clip paths). */
   id: string;
   name: string;
   number?: number | string | null;
+  away?: boolean;
 }
-const { id, name, number } = Astro.props;
+const { id, name, number, away = false } = Astro.props;
 const text = name.toLocaleUpperCase('de');
 // Long names (Schobesberger) get smaller letters, like on the real jerseys.
-const size = Math.min(27, 208 / (text.length * 0.7));
+const size = away ? Math.min(34, 190 / (text.length * 0.62)) : Math.min(27, 208 / (text.length * 0.7));
 const body = 'M137 9C112 14 84 17 64 23L58 112V291H282V112L276 23C256 17 228 14 203 9C190 20 150 20 137 9Z';
 const sleeve = 'M66 22C46 27 36 42 30 66L1 232L45 243L72 128Z';
 ---
 
-<svg class="jersey" viewBox="0 0 340 296" aria-hidden="true">
-  <defs>
-    <clipPath id={`${id}-s`}><path d={sleeve}></path></clipPath>
-    <clipPath id={`${id}-b`}><path d={body}></path></clipPath>
-    <g id={`${id}-sl`} clip-path={`url(#${id}-s)`}>
-      <path class="blue" d={sleeve}></path>
-      <g transform="rotate(12 40 120)">
-        <rect class="orange" x="-30" y="118" width="140" height="82"></rect>
-        <rect class="white" x="-30" y="158" width="140" height="10"></rect>
-        <rect class="black" x="-30" y="177" width="140" height="10"></rect>
+{away ? (
+  <svg class="jersey white-kit" viewBox="0 0 340 296" aria-hidden="true">
+    <defs>
+      <clipPath id={`${id}-s`}><path d={sleeve}></path></clipPath>
+      <clipPath id={`${id}-o`}><path d="M66 0H-20V250H12L62 66Z"></path></clipPath>
+      <clipPath id={`${id}-b`}><path d={body}></path></clipPath>
+      <g id={`${id}-sl`}>
+        <g clip-path={`url(#${id}-s)`}>
+          <path class="white" d={sleeve}></path>
+          <g clip-path={`url(#${id}-o)`}>
+            <rect class="blue" x="-20" y="0" width="110" height="260"></rect>
+            <g transform="rotate(12 40 120)">
+              <rect class="orange" x="-30" y="126" width="140" height="22"></rect>
+              <rect class="white" x="-30" y="176" width="140" height="20"></rect>
+            </g>
+          </g>
+          <path class="trim" d="M63 63L13 250"></path>
+        </g>
+        <path class="outline" d={sleeve}></path>
       </g>
-      <path class="white" d="M0 0H90V47C66 47 50 45 30 36Z"></path>
-      <path class="trim" d="M90 47C66 47 50 45 28 35"></path>
+    </defs>
+    <use href={`#${id}-sl`}></use>
+    <use href={`#${id}-sl`} transform="matrix(-1 0 0 1 340 0)"></use>
+    <g clip-path={`url(#${id}-b)`}>
+      <path class="white" d={body}></path>
+      <rect class="blue" x="50" y="0" width="240" height="63"></rect>
+      <path class="trim" d="M50 64H290"></path>
+      <path class="blue" d="M50 158L124 296H50ZM290 158L216 296H290Z"></path>
+      <path class="trim edge" d="M50 158L124 296M290 158L216 296"></path>
     </g>
-  </defs>
-  <use href={`#${id}-sl`}></use>
-  <use href={`#${id}-sl`} transform="matrix(-1 0 0 1 340 0)"></use>
-  <g clip-path={`url(#${id}-b)`}>
-    <path class="blue" d={body}></path>
-    <rect class="white" x="50" y="0" width="240" height="47"></rect>
-    <path class="trim" d="M50 47H290"></path>
-    <rect class="orange" x="50" y="235" width="240" height="60"></rect>
-    <rect class="white" x="50" y="242" width="240" height="8"></rect>
-  </g>
-  <path class="collar" d="M138 9C152 21 188 21 202 9"></path>
-  <path class="seam" d="M64 48L58 112V232M276 48L282 112V232"></path>
-  <text class="name" x="170" y="83" text-anchor="middle" font-size={size.toFixed(1)}>{text}</text>
-  {number != null && number !== '' && (
-    <text class="no" transform="translate(170 209) scale(1 1.14)" text-anchor="middle" font-size="128">{number}</text>
-  )}
-</svg>
+    <path class="outline" d={body}></path>
+    <path class="collar" d="M138 9C152 21 188 21 202 9"></path>
+    <image href={url('logo.svg')} x="152" y="23" width="36" height="36"></image>
+    <text class="name" x="170" y="99" text-anchor="middle" font-size={size.toFixed(1)}>{text}</text>
+    {number != null && number !== '' && (
+      <text class="no" x="171" y="211" text-anchor="middle" font-size="138">{number}</text>
+    )}
+  </svg>
+) : (
+  <svg class="jersey" viewBox="0 0 340 296" aria-hidden="true">
+    <defs>
+      <clipPath id={`${id}-s`}><path d={sleeve}></path></clipPath>
+      <clipPath id={`${id}-b`}><path d={body}></path></clipPath>
+      <g id={`${id}-sl`} clip-path={`url(#${id}-s)`}>
+        <path class="blue" d={sleeve}></path>
+        <g transform="rotate(12 40 120)">
+          <rect class="orange" x="-30" y="118" width="140" height="82"></rect>
+          <rect class="white" x="-30" y="158" width="140" height="10"></rect>
+          <rect class="black" x="-30" y="177" width="140" height="10"></rect>
+        </g>
+        <path class="white" d="M0 0H90V47C66 47 50 45 30 36Z"></path>
+        <path class="trim" d="M90 47C66 47 50 45 28 35"></path>
+      </g>
+    </defs>
+    <use href={`#${id}-sl`}></use>
+    <use href={`#${id}-sl`} transform="matrix(-1 0 0 1 340 0)"></use>
+    <g clip-path={`url(#${id}-b)`}>
+      <path class="blue" d={body}></path>
+      <rect class="white" x="50" y="0" width="240" height="47"></rect>
+      <path class="trim" d="M50 47H290"></path>
+      <rect class="orange" x="50" y="235" width="240" height="60"></rect>
+      <rect class="white" x="50" y="242" width="240" height="8"></rect>
+    </g>
+    <path class="collar" d="M138 9C152 21 188 21 202 9"></path>
+    <path class="seam" d="M64 48L58 112V232M276 48L282 112V232"></path>
+    <text class="name" x="170" y="83" text-anchor="middle" font-size={size.toFixed(1)}>{text}</text>
+    {number != null && number !== '' && (
+      <text class="no" transform="translate(170 209) scale(1 1.14)" text-anchor="middle" font-size="128">{number}</text>
+    )}
+  </svg>
+)}
 
 <style>
   .jersey {
@@ -95,5 +139,35 @@ const sleeve = 'M66 22C46 27 36 42 30 66L1 232L45 243L72 128Z';
   }
   .no {
     font-family: 'Russo One', var(--display);
+  }
+  .white-kit .collar {
+    stroke: var(--orange);
+  }
+  .white-kit .edge {
+    stroke-width: 8;
+  }
+  .white-kit text {
+    fill: var(--brand-blue);
+  }
+  .white-kit .name {
+    font-family: 'Rokkitt', var(--display);
+    font-weight: 800;
+    stroke: none;
+  }
+  .white-kit .no {
+    font-family: var(--display);
+    font-weight: 800;
+    letter-spacing: 3px;
+    stroke: var(--orange);
+    stroke-width: 9;
+    stroke-linejoin: round;
+    paint-order: stroke;
+  }
+  /* Keeps the white jersey visible on a light card. */
+  .outline {
+    fill: none;
+    stroke: #1c1c1c;
+    stroke-width: 1;
+    opacity: 0.25;
   }
 </style>

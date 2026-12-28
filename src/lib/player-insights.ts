@@ -3,6 +3,7 @@
 import type { GameSummary, PlayerGameLine, PlayerProfile, TeamRef } from '../types/models.ts';
 import type { Lang } from '../i18n/index.ts';
 import { formatDate, formatNumber } from '../i18n/index.ts';
+import { crazyFacts } from './fun-facts.ts';
 import { games, ourGames, sortByDate, opponent, teamName, currentSeasonId, derived } from './data.ts';
 
 export type Metric = 'p' | 'g' | 'a' | 'pim' | 'ga';
@@ -379,7 +380,7 @@ export function playerInsights(p: PlayerProfile, lang: Lang, sid?: string) {
     });
   }
 
-  facts.push(...historyFacts(p, lang));
+  facts.push(...historyFacts(p, lang), ...crazyFacts(p, lang));
 
   facts.sort((a, b) => b.weight - a.weight);
   return { tiles, recent, seasonBars, splits, facts, isGoalie };
@@ -466,7 +467,7 @@ function historyFacts(p: PlayerProfile, lang: Lang): Fact[] {
             icon: 'fire',
             title: L('Unter Druck', 'Under pressure'),
             text: L(
-              `${name(next)} ist ihm bei den ${dat} dicht auf den Fersen, mit nur ${count(lead)} Rückstand.`,
+              `${name(next)} ist ihm bei den ${dat} dicht auf den Fersen, es ${lead === 1 ? 'fehlt nur noch eins' : `fehlen nur noch ${lead}`}.`,
               `${name(next)} is only ${count(lead)} behind him on the all-time list.`,
             ),
           });

@@ -427,6 +427,28 @@ p {
   margin: 0;
 }
 
+/* Page head as a hero: full width, triangles in the corner (Triangles.astro) and the stripe bar below. */
+.page-head.tri-head {
+  margin: 0 calc(-1 * var(--gutter)) 1.4rem;
+  padding: 1.6rem var(--gutter) 2.2rem;
+  overflow: hidden;
+  background: var(--panel-2);
+}
+.tri-head > :not(.tri):not(.stripe-bar) {
+  position: relative;
+}
+.tri-head > .back {
+  display: block;
+  width: fit-content;
+  margin-bottom: 0.6rem;
+}
+@media (min-width: 1180px) {
+  .page-head.tri-head {
+    margin-inline: calc(50% - 50vw);
+    padding-inline: calc(50vw - 50%);
+  }
+}
+
 /* ---------- Panels: open blocks with a line on top, no box ---------- */
 .panel {
   border-top: 2px solid var(--line-strong);

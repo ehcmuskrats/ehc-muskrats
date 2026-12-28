@@ -1,4 +1,5 @@
 ---
+import Triangles from '../../components/Triangles.astro';
 // "Mitspielen / Join us": who can play, what it costs, how to start, and an FAQ (also as FAQPage JSON-LD).
 // Every fact here was confirmed by the team; don't add claims that aren't. Fee and season live in src/config/site.ts.
 import Base from '../../layouts/Base.astro';
@@ -152,6 +153,7 @@ const ld = [faqLd(faq.map(([q, a]) => ({ q, a })))];
   jsonLd={ld}
 >
   <section class="hero">
+    <Triangles left="var(--brand-blue)" right="var(--orange)" />
     <img class="logo" src={url('logo.svg')} width="140" height="140" alt="" />
     <span class="tag">{t('join.title')} · {TEAM.leagueName}</span>
     <h1>{de ? 'Eishockey spielen in Wien' : 'Play ice hockey in Vienna'}</h1>
@@ -297,11 +299,13 @@ const ld = [faqLd(faq.map(([q, a]) => ({ q, a })))];
   .hero {
     position: relative;
     margin: 0 calc(-1 * var(--gutter));
-    padding: 2rem var(--gutter) 2rem;
+    padding: 2rem var(--gutter) 4.5rem;
     text-align: center;
     overflow: hidden;
-    background:
-      linear-gradient(170deg, var(--hero-a), var(--hero-b) 60%, var(--bg));
+    background: var(--panel-2);
+  }
+  .hero > :global(:not(.tri):not(.band)) {
+    position: relative;
   }
   @media (min-width: 1180px) {
     .hero {
@@ -313,7 +317,6 @@ const ld = [faqLd(faq.map(([q, a]) => ({ q, a })))];
     height: 120px;
     display: block;
     margin: 0 auto 1rem;
-    filter: drop-shadow(0 10px 30px rgba(0, 0, 0, 0.7));
   }
   h1 {
     margin: 0.7rem 0 0.5rem;

@@ -1,5 +1,7 @@
 ---
-import { teamStripes } from '../../../lib/team-colors.ts';
+import { teamColor, teamStripes } from '../../../lib/team-colors.ts';
+import Triangles from '../../../components/Triangles.astro';
+import StripeBar from '../../../components/StripeBar.astro';
 // Opponent profile (#16): who they are this season (position, record, form, special teams) and our
 // complete history against them. The head-to-head card compares both teams this season. All from WEHV data.
 import Base from '../../../layouts/Base.astro';
@@ -45,8 +47,10 @@ const next = ourGames(currentSeasonId)
     ? `${o.name} in der Wiener Landesliga 4: Bilanz gegen die EHC Muskrats, alle Duelle, Tabellenplatz und Form.`
     : `${o.name} in the Wiener Landesliga 4: record against EHC Muskrats, every meeting, table position and form.`}
 >
-  <a class="back small" href={href(lang, 'teams/')}>← {de ? 'Alle Liga-Teams' : 'All league teams'}</a>
-  <header class="t-head">
+  <header class="t-head page-head tri-head">
+    <Triangles right={teamColor(o.team)} />
+    <StripeBar />
+    <a class="back small" href={href(lang, 'teams/')}>← {de ? 'Alle Liga-Teams' : 'All league teams'}</a>
     <span class="tag">{st ? `${roundName(st.division, lang)} ${label(sid)}` : label(sid)}</span>
     <h1>{o.name}</h1>
   </header>

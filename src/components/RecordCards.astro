@@ -7,13 +7,16 @@ import Team from './Team.astro';
 import { type Lang, href, formatDate } from '../i18n/index.ts';
 import { abbr } from '../i18n/abbr.ts';
 import { ourSeasons } from '../lib/data.ts';
+import type { FunRecord } from '../lib/fun-facts.ts';
 import type { TeamRecordCard } from '../types/models.ts';
 
 interface Props {
   lang: Lang;
   cards: TeamRecordCard[];
+  /** More cards from src/lib/fun-facts.ts, mixed in. */
+  extra?: FunRecord[];
 }
-const { lang, cards } = Astro.props;
+const { lang, cards, extra = [] } = Astro.props;
 const de = lang === 'de';
 const SHOW = 3;
 const firstSeason = ourSeasons.at(-1)?.info.label ?? '';
@@ -113,8 +116,26 @@ const link = (c: TeamRecordCard) =>
             </Tag>
           );
         })}
+        {extra.map((c) => {
+          const Tag = c.gameId ? 'a' : 'div';
+          return (
+            <Tag class="panel record" href={c.gameId ? href(lang, `games/${c.gameId}/`) : undefined} data-rec>
+              <p class="eyebrow">{c.label}</p>
+              <span class="rv tnum">{c.value}</span>
+              <span class="rd">
+                <span>{c.lead}</span>
+                {c.opponent && (
+                  <span class="vs">
+                    vs <Team team={c.opponent} />
+                  </span>
+                )}
+              </span>
+              {c.date && <span class="small dim">{formatDate(lang, c.date)}</span>}
+            </Tag>
+          );
+        })}
       </div>
-      {cards.length > SHOW && (
+      {cards.length + extra.length > SHOW && (
         <button type="button" class="shuffle" data-rec-shuffle hidden>
           {de ? 'Neue Rekorde' : 'More records'} ↻
         </button>

@@ -16,7 +16,7 @@ import { ourGames, games, side, teamName, highlightFor, columns, hasGamePage } f
 import { recapLink } from '../../../lib/news.ts';
 import { penaltyLabel } from '../../../config/penalties.ts';
 import { isOurTeam } from '../../../config/team.ts';
-import { teamStripes } from '../../../lib/team-colors.ts';
+import { teamStripes, gameColors } from '../../../lib/team-colors.ts';
 import { gameLd } from '../../../lib/seo.ts';
 import type { Game, GameSummary, PersonName, Goal, Penalty } from '../../../types/models.ts';
 
@@ -345,7 +345,7 @@ const sections = game
           <div class="sec-head">
             <h2 id="h-ts">{t('game.teamStats')}</h2>
           </div>
-          <div class="panel h2h">
+          <div class="panel h2h" style={gameColors(sideTeam(ourSide === 'home' ? 'away' : 'home'))}>
             <div class="h2h-head">
               <span style={teamStripes(g.home)}><Team team={g.home} short /></span>
               <span style={teamStripes(g.away)}><Team team={g.away} short /></span>
@@ -724,13 +724,13 @@ const sections = game
     min-width: 3px;
   }
   .bar i.h {
-    background: #a8a8a8;
+    background: var(--them);
   }
   .bar i.a {
-    background: #5a5a5a;
+    background: var(--them);
   }
   .bar i.us {
-    background: var(--orange);
+    background: var(--us);
   }
 
   /* ---------- Facts ---------- */

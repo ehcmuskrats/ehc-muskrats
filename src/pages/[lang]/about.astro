@@ -1,4 +1,6 @@
 ---
+import Triangles from '../../components/Triangles.astro';
+import StripeBar from '../../components/StripeBar.astro';
 // Über uns / About us (#23, #24): the club's story (text from src/config/site.ts), achievements and a
 // season-by-season timeline. Everything except the story text is computed from WEHV data.
 import Base from '../../layouts/Base.astro';
@@ -58,7 +60,9 @@ const cards = [
 <Base lang={lang} title={t('nav.about')} path="about/" active="nav.about" leagueData description={lang === 'de'
     ? 'Die EHC Muskrats sind ein Amateur-Eishockeyteam aus Wien in der Wiener Landesliga 4. Saisonen, Erfolge und Geschichte.'
     : 'EHC Muskrats is an amateur ice hockey team from Vienna in the Wiener Landesliga 4. Seasons, achievements and history.'}>
-  <header class="page-head">
+  <header class="page-head tri-head">
+    <Triangles right="var(--brand-blue)" />
+    <StripeBar />
     <span class="tag">{TEAM.leagueName}</span>
     <h1>{t('nav.about')}</h1>
   </header>

@@ -20,6 +20,9 @@ const lang = Astro.params.lang as Lang;
 const seasonId = Astro.params.season ?? currentSeasonId;
 const t = useT(lang);
 const s = getSeason(seasonId);
+// The running season has a schedule; a past one is a season with its results.
+const past = seasonId !== currentSeasonId;
+const heading = past ? `${t('common.season')} ${seasonId.replace('-', '/')}` : t('nav.schedule');
 const games = sortByDate(ourGames(seasonId));
 const dated = games.filter((g) => g.date);
 const tbd = games.filter((g) => !g.date && g.status !== 'final');
@@ -69,12 +72,12 @@ const inSeries = new Set(series.flatMap((x) => x.games.map((g) => g.id)));
 const looseRound = dated.filter((g) => g.playoff && !inSeries.has(g.id));
 ---
 
-<Base lang={lang} title={`${t('schedule.title')} ${seasonId.replace('-', '/')}`} path={Astro.params.season ? `schedule/${seasonId}/` : 'schedule/'} description={lang === 'de'
+<Base lang={lang} title={past ? `${heading} · ${lang === 'de' ? 'Spiele & Ergebnisse' : 'Games & results'}` : `${t('schedule.title')} ${seasonId.replace('-', '/')}`} path={Astro.params.season ? `schedule/${seasonId}/` : 'schedule/'} description={lang === 'de'
     ? `Spielplan ${seasonId.replace('-', '/')} der EHC Muskrats in der Wiener Landesliga 4: alle Spiele mit Datum, Uhrzeit, Halle und Ergebnis. Eintritt frei.`
     : `EHC Muskrats schedule ${seasonId.replace('-', '/')} in the Wiener Landesliga 4: every game with date, time, rink and result. Free entry.`} active="nav.schedule" leagueData>
   <header class="page-head">
-    <span class="tag">{t('common.season')} {seasonId.replace('-', '/')}</span>
-    <h1>{t('nav.schedule')}</h1>
+    <span class="tag">{past ? (lang === 'de' ? 'Spiele & Ergebnisse' : 'Games & results') : `${t('common.season')} ${seasonId.replace('-', '/')}`}</span>
+    <h1>{heading}</h1>
     {
       played > 0 && (
         <p class="record tnum">
@@ -113,11 +116,13 @@ const looseRound = dated.filter((g) => g.playoff && !inSeries.has(g.id));
               ))}
             </div>
           )}
-          <div class="seg" role="group" aria-label={t('schedule.filterStatus')} data-filter="status">
-            <button type="button" data-value="all" aria-pressed="true">{t('common.all')}</button>
-            <button type="button" data-value="upcoming" aria-pressed="false">{t('common.upcoming')}</button>
-            <button type="button" data-value="played" aria-pressed="false">{t('common.played')}</button>
-          </div>
+          {!past && (
+            <div class="seg" role="group" aria-label={t('schedule.filterStatus')} data-filter="status">
+              <button type="button" data-value="all" aria-pressed="true">{t('common.all')}</button>
+              <button type="button" data-value="upcoming" aria-pressed="false">{t('common.upcoming')}</button>
+              <button type="button" data-value="played" aria-pressed="false">{t('common.played')}</button>
+            </div>
+          )}
         </div>
 
         {phaseGroups.length === 0 ? (
