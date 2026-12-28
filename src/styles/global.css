@@ -173,11 +173,13 @@
   box-sizing: border-box;
 }
 html {
+  overflow-x: clip; /* on both, otherwise the browser moves body's clip to the window and it can still scroll */
   -webkit-text-size-adjust: 100%;
   background: var(--bg);
   scroll-padding-top: calc(var(--topbar-h) + 12px);
 }
 body {
+  overflow-x: clip; /* full-width heroes are 100vw, which includes the scrollbar */
   margin: 0;
   min-height: 100dvh;
   display: flex;

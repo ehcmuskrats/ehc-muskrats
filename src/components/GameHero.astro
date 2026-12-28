@@ -1,0 +1,326 @@
+---
+// Game page hero: a solid navy scoreboard with one row per team (logo, code, goals per period, big score)
+// and that team's goal scorers right below. Inspired by the IIHF game pages, in our own colours.
+// The navy is the same in both themes, so everything in here uses fixed colours.
+import { type Lang, useT, href, formatDate } from '../i18n/index.ts';
+import { roundName } from '../i18n/rounds.ts';
+import { games, teamName } from '../lib/data.ts';
+import { rowHref } from '../lib/teams.ts';
+import { isOurTeam } from '../config/team.ts';
+import Team from './Team.astro';
+import type { GameSummary } from '../types/models.ts';
+
+interface Props {
+  lang: Lang;
+  game: GameSummary;
+}
+const { lang, game: g } = Astro.props;
+const t = useT(lang);
+const report = games.get(g.id);
+const played = g.status === 'final' || g.status === 'live';
+const nPeriods = report?.numberOfPeriods ?? 3;
+const periodName = (i: number) => (i < nPeriods ? `${i + 1}.` : i === nPeriods ? t('common.ot') : t('common.so'));
+
+// Scorers in order of their first goal, each with all of their goal times.
+const scorers = (s: 'home' | 'away') => {
+  const m = new Map<string, { name: string; times: string[] }>();
+  for (const goal of report?.goals ?? []) {
+    if (goal.team !== s || goal.period === 'SO') continue;
+    const p = goal.scorer;
+    const key = p ? String(p.id) : '?';
+    if (!m.has(key)) m.set(key, { name: p ? `${p.first ? `${p.first[0]}. ` : ''}${p.last}` : '–', times: [] });
+    m.get(key)!.times.push(goal.timeLabel);
+  }
+  return [...m.values()];
+};
+// WEHV lists 0-0-0 for games not played yet and for forfeits, which says nothing.
+const hasLine = played && (g.periods.some((p) => p[0] + p[1] > 0) || (g.homeScore === 0 && g.awayScore === 0));
+const rows = (['home', 'away'] as const).map((s) => {
+  const team = g[s];
+  const score = s === 'home' ? g.homeScore : g.awayScore;
+  const other = s === 'home' ? g.awayScore : g.homeScore;
+  return {
+    s,
+    team,
+    score: played ? score : null,
+    won: played && score != null && other != null && score > other,
+    lost: played && score != null && other != null && score < other,
+    line: hasLine ? g.periods.map((p) => p[s === 'home' ? 0 : 1]) : [],
+    scorers: scorers(s),
+    link: rowHref(team),
+  };
+});
+const status = g.status === 'final' ? t('common.final') : g.status === 'live' ? t('common.live') : g.date ? '' : t('common.dateTbc');
+---
+
+<section class="gh" aria-label={t('game.title')}>
+  <div class="in">
+    <a class="back" href={href(lang, `schedule/${g.season}/`)}>← {t('nav.schedule')} {g.season.replace('-', '/')}</a>
+    {
+      status && (
+        <p class="status">
+          <span>
+            {status}
+            {g.shootout ? ` · ${t('common.so')}` : g.overtime ? ` · ${t('common.ot')}` : ''}
+          </span>
+        </p>
+      )
+    }
+    <p class="round">{roundName(g.playoff ? (g.playoff.encounter ?? g.playoff.roundLabel) : g.divisionName, lang)}</p>
+    <p class="when">
+      {g.date && <span>{formatDate(lang, g.date, { weekday: true })}{g.time ? ` · ${g.time}` : ''}</span>}
+      {g.venue && <span>{g.venue.replace(/^Wien - /, '')}</span>}
+    </p>
+
+    <div class:list={['teams', { played }]}>
+      {
+        rows.map((x) => (
+          <div class:list={['tm', x.s, { us: isOurTeam(x.team), lost: x.lost }]}>
+            <div class="row">
+              <Team team={x.team} logoOnly size={72} />
+              <div class="id">
+                <span class="code" aria-hidden="true">
+                  {x.team.short || teamName(x.team).slice(0, 3)}
+                </span>
+                {x.link ? (
+                  <a class="full" href={href(lang, x.link)}>
+                    {teamName(x.team)}
+                  </a>
+                ) : (
+                  <span class="full">{teamName(x.team)}</span>
+                )}
+                {x.line.length > 0 && (
+                  <ol class="line tnum" aria-label={t('game.scoreByPeriod')}>
+                    {x.line.map((n, i) => (
+                      <li>
+                        <span class="visually-hidden">{periodName(i)} </span>
+                        {n}
+                      </li>
+                    ))}
+                  </ol>
+                )}
+              </div>
+              {x.score != null && <span class="score tnum">{x.score}</span>}
+            </div>
+            {x.scorers.length > 0 && (
+              <ul class="scorers" aria-label={`${t('game.goals')} ${teamName(x.team)}`}>
+                {x.scorers.map((p) => (
+                  <li>
+                    <b>{p.name}</b> <span class="tnum">{p.times.join(', ')}</span>
+                  </li>
+                ))}
+              </ul>
+            )}
+          </div>
+        ))
+      }
+    </div>
+  </div>
+  <!-- Rows of triangles that shrink upwards, so the navy breaks up into the page. -->
+  <svg class="teeth" aria-hidden="true" width="100%" height="44">
+    <defs>
+      <pattern id="gh-teeth" width="20" height="44" patternUnits="userSpaceOnUse">
+        <path d="M0 44 20 44 20 31Z M4 29 17 29 17 20Z M7 18.500 16 18.500 16 12Z M9 11 15 11 15 6.500Z M11 5.500 15 5.500 15 2.500Z"></path>
+      </pattern>
+    </defs>
+    <rect width="100%" height="44" fill="url(#gh-teeth)"></rect>
+  </svg>
+</section>
+
+<style>
+  .gh {
+    --navy: #16255a;
+    --soft: #b9c5ec; /* ≈ 8:1 on the navy */
+    position: relative;
+    margin: 0 calc(-1 * var(--gutter));
+    padding: 0.7rem var(--gutter) 0;
+    background: linear-gradient(180deg, #111c46, var(--navy) 55%);
+    color: #fff;
+    overflow: hidden;
+  }
+  @media (min-width: 1180px) {
+    .gh {
+      margin: 0 calc(50% - 50vw);
+      padding-inline: calc(50vw - 50%);
+    }
+  }
+  .in {
+    position: relative;
+  }
+  .teeth {
+    display: block;
+    width: calc(100% + 2 * var(--gutter));
+    margin: 1.2rem calc(-1 * var(--gutter)) -1px;
+  }
+  @media (min-width: 1180px) {
+    .teeth {
+      width: 100vw;
+      margin-inline: calc(50% - 50vw);
+    }
+  }
+  .teeth path {
+    fill: var(--bg);
+  }
+  .back {
+    display: inline-block;
+    font: 700 0.85rem/1 var(--display);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--soft);
+    padding: 0.4rem 0;
+  }
+  .back:hover {
+    color: #fff;
+  }
+  .status {
+    margin: 0.5rem 0 0.7rem;
+    text-align: center;
+  }
+  .status span {
+    display: inline-block;
+    padding: 0.35rem 0.8rem;
+    font: 800 0.95rem/1 var(--display);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    background: var(--orange);
+    color: var(--on-accent);
+  }
+  .round {
+    margin: 0;
+    text-align: center;
+    font: 800 clamp(1.7rem, 7.5vw, 2.6rem) / 1 var(--display);
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+  }
+  .when {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.1rem 0.9rem;
+    margin: 0.5rem 0 0;
+    font-size: 0.85rem;
+    color: var(--soft);
+  }
+  .teams {
+    display: grid;
+    gap: 1.3rem;
+    margin-top: 1.5rem;
+  }
+  .row {
+    display: flex;
+    align-items: center;
+    gap: 0.9rem;
+  }
+  .id {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    min-width: 0;
+  }
+  .code {
+    font: 800 2.5rem/0.9 var(--display);
+    letter-spacing: 0.01em;
+  }
+  .tm.us .code {
+    color: var(--orange);
+  }
+  .full {
+    margin-top: 0.3rem;
+    font-size: 0.8rem;
+    line-height: 1.25;
+    color: var(--soft);
+  }
+  a.full {
+    text-decoration: underline;
+    text-decoration-color: rgba(255, 255, 255, 0.3);
+    text-underline-offset: 3px;
+  }
+  a.full:hover {
+    color: #fff;
+  }
+  .line {
+    list-style: none;
+    display: flex;
+    gap: 0.9rem;
+    margin: 0.5rem 0 0;
+    padding: 0.4rem 0 0;
+    min-width: 5.5rem;
+    border-top: 2px solid rgba(255, 255, 255, 0.35);
+    font: 800 1.15rem/1 var(--display);
+  }
+  .tm.us .line {
+    border-color: var(--orange);
+  }
+  .score {
+    margin-left: auto;
+    font: 800 clamp(5.4rem, 27vw, 7.5rem) / 0.8 var(--display);
+  }
+  .lost .score {
+    color: var(--soft);
+    opacity: 0.75;
+  }
+  .scorers {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.3rem 1.1rem;
+    margin: 0.8rem 0 0;
+    padding: 0;
+    font: 700 0.98rem/1.2 var(--display);
+    letter-spacing: 0.03em;
+  }
+  .scorers b {
+    font-weight: 800;
+    text-transform: uppercase;
+  }
+  .scorers span {
+    color: var(--soft);
+  }
+
+  /* Wide screens: the teams face each other, scores in the middle. */
+  @media (min-width: 820px) {
+    .teams {
+      grid-template-columns: 1fr 1fr;
+      gap: 4.5rem;
+      margin-top: 2rem;
+      position: relative;
+    }
+    .teams.played::before {
+      content: '';
+      position: absolute;
+      left: 50%;
+      top: 0.4rem;
+      height: 6rem;
+      border-left: 2px solid rgba(255, 255, 255, 0.2);
+    }
+    .row {
+      gap: 1.3rem;
+      min-height: 7rem;
+    }
+    .code {
+      font-size: 3.6rem;
+    }
+    .full {
+      font-size: 0.95rem;
+    }
+    .score {
+      font-size: 9rem;
+    }
+    .away .row {
+      flex-direction: row-reverse;
+    }
+    .away .id {
+      align-items: flex-end;
+      text-align: right;
+    }
+    .away .line {
+      justify-content: flex-end;
+    }
+    .away .score {
+      margin: 0 auto 0 0;
+    }
+    .away .scorers {
+      justify-content: flex-end;
+    }
+  }
+</style>

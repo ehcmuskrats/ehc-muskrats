@@ -5,16 +5,18 @@ import Team from '../../../components/Team.astro';
 import VideoEmbed from '../../../components/VideoEmbed.astro';
 import DataCredit from '../../../components/DataCredit.astro';
 import MatchPreview from '../../../components/MatchPreview.astro';
+import GameHero from '../../../components/GameHero.astro';
+import ScoreGraph from '../../../components/ScoreGraph.astro';
+import GameLeaders from '../../../components/GameLeaders.astro';
 import HallHint from '../../../components/HallHint.astro';
 import PlayerName from '../../../components/PlayerName.astro';
 import Abbr from '../../../components/Abbr.astro';
 import { type Lang, LANGS, useT, href, formatDate, formatNumber, mmss } from '../../../i18n/index.ts';
-import { RESULT_FULL, abbr, posCode } from '../../../i18n/abbr.ts';
-import { ourGames, games, side, teamName, highlightFor, columns, resultCode, resultClass, hasGamePage } from '../../../lib/data.ts';
+import { abbr, posCode } from '../../../i18n/abbr.ts';
+import { ourGames, games, side, teamName, highlightFor, columns, hasGamePage } from '../../../lib/data.ts';
 import { recapLink } from '../../../lib/news.ts';
 import { penaltyLabel } from '../../../config/penalties.ts';
 import { isOurTeam } from '../../../config/team.ts';
-import { rowHref } from '../../../lib/teams.ts';
 import { gameLd } from '../../../lib/seo.ts';
 import type { Game, GameSummary, PersonName, Goal, Penalty } from '../../../types/models.ts';
 
@@ -33,13 +35,10 @@ const cols = columns(g.season);
 const video = highlightFor(g.id);
 const recap = await recapLink(lang, g.id);
 const played = g.status === 'final' || g.status === 'live';
-const r = resultCode(g);
-const nPeriods = game?.numberOfPeriods ?? 3;
 const periodName = (p: string) => {
   if (/^\d+$/.test(p)) return lang === 'de' ? `${p}. Drittel` : `${['1st', '2nd', '3rd'][Number(p) - 1] ?? p + 'th'} period`;
   return p === 'OT' ? 'Overtime' : p === 'SO' ? 'Shootout' : p;
 };
-const periodShort = (i: number) => (i < nPeriods ? String(i + 1) : i === nPeriods ? t('common.ot') : t('common.so'));
 const name = (p: PersonName | null) => (p ? `${p.first} ${p.last}`.trim() : null);
 const sideTeam = (s: 'home' | 'away') => (s === 'home' ? g.home : g.away);
 const situation = (s: string) => {
@@ -98,70 +97,10 @@ const sections = game
 ---
 
 <Base lang={lang} title={title} description={metaDesc} jsonLd={ld} path={`games/${g.id}/`} active="nav.schedule" leagueData>
-  <!-- SCORE BUG -->
   <h1 class="visually-hidden">{title}</h1>
-  <section class="bug-hero" aria-label={t('game.title')}>
-    <a class="back" href={href(lang, `schedule/${g.season}/`)}>← {t('nav.schedule')} {g.season.replace('-', '/')}</a>
-    <p class="meta">
-      <span class="tag">{roundName(g.playoff ? (g.playoff.encounter ?? g.playoff.roundLabel) : g.divisionName, lang)}</span>
-      <span>{formatDate(lang, g.date, { weekday: true })}{g.time ? ` · ${g.time}` : ''}</span>
-    </p>
-    <div class="sb">
-      {
-        (['home', 'away'] as const).map((s) => {
-          const team = sideTeam(s);
-          const score = s === 'home' ? g.homeScore : g.awayScore;
-          const other = s === 'home' ? g.awayScore : g.homeScore;
-          const won = played && score != null && other != null && score > other;
-          return (
-            <div class={`tm ${s} ${isOurTeam(team) ? 'us' : ''} ${won ? 'won' : ''}`}>
-              {rowHref(team) ? (
-                <a class="tm-logo" href={href(lang, rowHref(team)!)} aria-hidden="true" tabindex="-1">
-                  <Team team={team} logoOnly size={58} />
-                </a>
-              ) : (
-                <Team team={team} logoOnly size={58} />
-              )}
-              <span class="code">{team.short || teamName(team).slice(0, 3)}</span>
-              {rowHref(team) ? (
-                <a class="full" href={href(lang, rowHref(team)!)}>
-                  {teamName(team)}
-                </a>
-              ) : (
-                <span class="full">{teamName(team)}</span>
-              )}
-              <span class="score tnum">{played && score != null ? score : '–'}</span>
-            </div>
-          );
-        })
-      }
-      <span class="status">
-        {g.status === 'final' ? t('common.final') : g.status === 'live' ? t('common.live') : g.date ? '' : t('common.dateTbc')}
-        {g.shootout ? ` · ${t('common.so')}` : g.overtime ? ` · ${t('common.ot')}` : ''}
-      </span>
-    </div>
-    {
-      g.periods.length > 0 && (
-        <ol class="periods" aria-label={t('game.scoreByPeriod')}>
-          {g.periods.map((p, i) => (
-            <li>
-              <span class="pn">{periodShort(i)}</span>
-              <span class="ps tnum">
-                {p[0]}:{p[1]}
-              </span>
-            </li>
-          ))}
-        </ol>
-      )
-    }
-    <div class="sb-foot">
-      {g.venue && <span>{g.venue.replace(/^Wien - /, '')}</span>}
-      {r && <span class={`res res-${resultClass(r)}`} title={RESULT_FULL[r][lang]}>{r}</span>}
-    </div>
-    <div class="band" aria-hidden="true"></div>
-  </section>
+  <GameHero lang={lang} game={g} />
 
-  <HallHint lang={lang} venue={g.venue} />
+  {!played && <HallHint lang={lang} venue={g.venue} />}
 
   {
     sections.length > 0 && (
@@ -180,6 +119,9 @@ const sections = game
       </a>
     )
   }
+
+  {game && game.goals.some((x) => x.period !== 'SO') && <ScoreGraph lang={lang} game={game} />}
+  {game && <GameLeaders lang={lang} game={game} />}
 
   {
     video && (
@@ -479,181 +421,12 @@ const sections = game
 </Base>
 
 <style>
-  a.full {
-    color: inherit;
-    text-decoration: underline;
-    text-decoration-color: var(--line-strong);
-    text-underline-offset: 3px;
-  }
-  a.full:hover {
-    text-decoration-color: currentColor;
-  }
-  .tm-logo {
-    display: inline-flex;
-  }
   /* WCAG 2.2 target size for the small assist links */
   .as :global(a) {
     display: inline-block;
     min-height: 24px;
     line-height: 24px;
   }
-  /* ---------- Score bug hero ---------- */
-  .bug-hero {
-    position: relative;
-    margin: 0 calc(-1 * var(--gutter));
-    padding: 0.9rem var(--gutter) 1.2rem;
-    background:
-      radial-gradient(90% 70% at 50% 0%, rgba(var(--fg-rgb), 0.06), transparent 70%),
-      linear-gradient(170deg, var(--hero-a), var(--hero-b) 60%, var(--bg));
-    overflow: hidden;
-  }
-  .bug-hero::before {
-    content: '';
-    position: absolute;
-    inset: 0;
-    background: repeating-linear-gradient(-62deg, rgba(var(--fg-rgb), 0.03) 0 2px, transparent 2px 22px);
-    pointer-events: none;
-  }
-  .back {
-    position: relative;
-    display: inline-block;
-    font: 700 0.85rem/1 var(--display);
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    color: var(--muted);
-    padding: 0.4rem 0;
-  }
-  .meta {
-    position: relative;
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: center;
-    gap: 0.5rem 0.75rem;
-    margin: 0.6rem 0 1rem;
-    font: 700 0.9rem/1 var(--display);
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    color: var(--muted);
-  }
-  .sb {
-    position: relative;
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    column-gap: 0.75rem;
-    max-width: 560px;
-    margin: 0 auto;
-  }
-  .tm {
-    display: grid;
-    grid-template-areas: 'logo score' 'code score' 'full full';
-    grid-template-columns: auto 1fr;
-    align-items: center;
-    column-gap: 0.6rem;
-    row-gap: 0.15rem;
-  }
-  .tm.away {
-    grid-template-areas: 'score logo' 'score code' 'full full';
-    grid-template-columns: 1fr auto;
-    text-align: right;
-  }
-  .tm :global(.team) {
-    grid-area: logo;
-  }
-  .tm.away :global(.team) {
-    justify-self: end;
-  }
-  .code {
-    grid-area: code;
-    font: 800 1.7rem/1 var(--display);
-    color: var(--muted);
-  }
-  .tm.us .code {
-    color: var(--accent-text);
-  }
-  .full {
-    grid-area: full;
-    font-size: 0.75rem;
-    color: var(--dim);
-    line-height: 1.25;
-  }
-  .score {
-    grid-area: score;
-    font: 800 clamp(4.2rem, 22vw, 6.5rem) / 0.85 var(--display);
-    color: var(--muted);
-    text-align: center;
-  }
-  .tm.won .score {
-    color: var(--text);
-    text-shadow: 0 0 40px rgba(var(--fg-rgb), 0.22);
-  }
-  .status {
-    grid-column: 1 / -1;
-    text-align: center;
-    margin-top: 0.7rem;
-    font: 800 0.85rem/1 var(--display);
-    letter-spacing: 0.2em;
-    text-transform: uppercase;
-    color: var(--accent-text);
-  }
-  .periods {
-    position: relative;
-    list-style: none;
-    display: flex;
-    justify-content: center;
-    gap: 6px;
-    padding: 0;
-    margin: 0.8rem 0 0;
-  }
-  .periods li {
-    display: flex;
-    align-items: baseline;
-    gap: 0.4rem;
-    padding: 0.4rem 0.7rem;
-    border-radius: 8px;
-    background: rgba(0, 0, 0, 0.3);
-    box-shadow: inset 0 1px 0 rgba(var(--fg-rgb), 0.05);
-  }
-  .pn {
-    font: 700 0.72rem/1 var(--display);
-    letter-spacing: 0.1em;
-    color: var(--dim);
-  }
-  .ps {
-    font: 800 1.05rem/1 var(--display);
-  }
-  .sb-foot {
-    position: relative;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    gap: 0.75rem;
-    margin-top: 0.8rem;
-    font-size: 0.8rem;
-    color: var(--muted);
-  }
-  .band {
-    position: absolute;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    height: 5px;
-    background: var(--stripes-h);
-  }
-  @media (min-width: 1180px) {
-    .bug-hero {
-      margin: 0 calc(50% - 50vw);
-    }
-  }
-  @media (min-width: 720px) {
-    .bug-hero {
-      padding-bottom: 1.6rem;
-    }
-    .full {
-      font-size: 0.9rem;
-    }
-  }
-
   /* ---------- Section jump nav ---------- */
   .jump {
     position: sticky;

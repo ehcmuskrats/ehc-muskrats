@@ -1,0 +1,192 @@
+---
+// Our top three of a game as big player cards (points, then goals), IIHF style but with the jersey number
+// where they show a photo. Swipeable on phones, side by side on wide screens.
+import { type Lang, href } from '../i18n/index.ts';
+import { posCode } from '../i18n/abbr.ts';
+import { playerSlug } from '../lib/data.ts';
+import { isOurTeam } from '../config/team.ts';
+import type { Game } from '../types/models.ts';
+
+interface Props {
+  lang: Lang;
+  game: Game;
+}
+const { lang, game } = Astro.props;
+const us = isOurTeam(game.home) ? 'home' : 'away';
+const top = game.skaters[us]
+  .filter((s) => s.p > 0)
+  .sort((a, b) => b.p - a.p || b.g - a.g || (a.player.number ?? 999) - (b.player.number ?? 999))
+  .slice(0, 3);
+---
+
+{
+  top.length > 0 && (
+    <section aria-labelledby="h-leaders">
+      <div class="sec-head">
+        <h2 id="h-leaders">{lang === 'de' ? 'Muskrats des Spiels' : 'Muskrats game leaders'}</h2>
+      </div>
+      <ol class="cards">
+        {top.map((s, i) => {
+          const slug = playerSlug(s.player.id);
+          const Tag = slug ? 'a' : 'div';
+          return (
+            <li>
+              <Tag class="card" href={slug ? href(lang, `players/${slug}/`) : undefined} style={`--len:${Math.max(5, s.player.last.length)}`}>
+                <span class="head">
+                  <span class="first">{s.player.first}</span>
+                  {s.position && <span class="pos">{posCode(s.position)}</span>}
+                  <span class="last">{s.player.last}</span>
+                </span>
+                <span class="jersey" aria-hidden="true">
+                  <span>{s.player.number ?? ''}</span>
+                </span>
+                <span class="foot">
+                  <span class="rank tnum">{i + 1}</span>
+                  {(
+                    [
+                      ['G', s.g],
+                      ['A', s.a],
+                      ['PTS', s.p],
+                      ['PIM', s.pim],
+                    ] as const
+                  ).map(([k, v]) => (
+                    <span class="st">
+                      <span class="k">{k}</span>
+                      <span class="v tnum">{v}</span>
+                    </span>
+                  ))}
+                </span>
+              </Tag>
+            </li>
+          );
+        })}
+      </ol>
+    </section>
+  )
+}
+
+<style>
+  .cards {
+    list-style: none;
+    display: flex;
+    gap: 12px;
+    margin: 0 calc(-1 * var(--gutter));
+    padding: 0 var(--gutter) 6px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-padding: 0 var(--gutter);
+    scrollbar-width: none;
+  }
+  .cards::-webkit-scrollbar {
+    display: none;
+  }
+  .cards li {
+    flex: 0 0 min(76%, 290px);
+    scroll-snap-align: start;
+  }
+  /* Same navy as the hero, in both themes. */
+  .card {
+    container-type: inline-size;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    background: #16255a;
+    color: #fff;
+    text-decoration: none;
+    overflow: hidden;
+  }
+  .head {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 0.2rem 0.6rem;
+    padding: 0.8rem 0.9rem 0.7rem;
+    background: var(--brand-blue);
+  }
+  .first {
+    font-weight: 600;
+    font-size: 0.95rem;
+  }
+  .pos {
+    font: 800 1rem/1.2 var(--display);
+    color: #d5ddf6;
+  }
+  .last {
+    grid-column: 1 / -1;
+    /* Fits the longest names (Schobesberger) on one line: about half an em per capital letter. */
+    font: 800 min(3.3rem, calc((100cqw - 1.8rem) / (var(--len) * 0.5))) / 0.95 var(--display);
+    text-transform: uppercase;
+    white-space: nowrap;
+    height: 3.1rem;
+    display: flex;
+    align-items: flex-end;
+  }
+  .jersey {
+    position: relative;
+    flex: 1;
+    display: grid;
+    place-items: center;
+    min-height: 170px;
+    overflow: hidden;
+  }
+  /* The jersey's stripes behind the number. */
+  .jersey::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 18px;
+    height: 34px;
+    background: var(--stripes);
+  }
+  .jersey span {
+    position: relative;
+    font: 800 10.5rem/0.8 var(--display);
+    color: #fff;
+    paint-order: stroke fill;
+    -webkit-text-stroke: 10px #16255a;
+  }
+  .foot {
+    display: grid;
+    grid-template-columns: 3.4rem repeat(4, 1fr);
+    background: var(--brand-blue);
+  }
+  .rank {
+    display: grid;
+    place-items: center;
+    font: 800 1.9rem/1 var(--display);
+    background: var(--orange);
+    color: var(--on-accent);
+  }
+  .st {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.2rem;
+    padding: 0.55rem 0 0.6rem;
+  }
+  .st + .st {
+    border-left: 1px solid rgba(255, 255, 255, 0.18);
+  }
+  .k {
+    font: 700 0.78rem/1 var(--display);
+    letter-spacing: 0.08em;
+    color: #d5ddf6;
+  }
+  .v {
+    font: 800 1.7rem/0.95 var(--display);
+  }
+  @media (hover: hover) {
+    a.card:hover .last {
+      color: var(--orange);
+    }
+  }
+  @media (min-width: 720px) {
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      margin: 0;
+      padding: 0;
+    }
+  }
+</style>
