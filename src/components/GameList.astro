@@ -123,8 +123,7 @@ const parts = (iso: string) => {
     list-style: none;
     margin: 0;
     padding: 0;
-    display: grid;
-    gap: 6px;
+    border-top: 2px solid var(--line-strong);
   }
   .row {
     display: grid;
@@ -132,23 +131,18 @@ const parts = (iso: string) => {
     gap: 12px;
     align-items: center;
     min-height: 76px;
-    padding: 10px 14px 10px 10px;
-    border-radius: 12px;
-    background: var(--panel);
-    box-shadow: var(--highlight);
+    padding: 10px 0;
+    border-bottom: 1px solid var(--line);
     color: var(--text);
     position: relative;
     overflow: hidden;
-    transition:
-      background 0.15s,
-      box-shadow 0.2s;
+    transition: background 0.15s;
   }
   .row.linkable:hover {
-    background: var(--panel-2);
-    box-shadow: var(--glow-blue);
+    background: rgba(var(--fg-rgb), 0.04);
   }
   .row.linkable:active {
-    background: var(--panel-hi);
+    background: rgba(var(--fg-rgb), 0.08);
   }
   .row-link {
     position: absolute;
@@ -178,8 +172,6 @@ const parts = (iso: string) => {
     align-items: center;
     justify-content: center;
     align-self: stretch;
-    border-radius: 9px;
-    background: rgba(var(--fg-rgb), 0.04);
     font-family: var(--display);
     text-transform: uppercase;
     line-height: 1;
@@ -282,7 +274,7 @@ const parts = (iso: string) => {
   @media (min-width: 720px) {
     .row {
       grid-template-columns: 60px 1fr auto;
-      padding: 12px 18px 12px 12px;
+      padding: 12px 0;
     }
     .who :global(.name) {
       font-size: 1.3rem;

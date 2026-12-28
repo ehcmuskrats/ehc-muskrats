@@ -50,20 +50,15 @@ const otherSeason = g.season !== currentSeasonId ? g.season.slice(2).replace('-'
     flex-direction: column;
     gap: 6px;
     min-width: 148px;
-    padding: 10px 12px 11px;
-    border-radius: 12px;
-    background: linear-gradient(180deg, var(--panel-2), var(--panel));
-    box-shadow: var(--highlight);
+    padding: 10px 0 0;
+    border-top: 2px solid var(--line-strong);
     color: var(--text);
     scroll-snap-align: start;
-    transition:
-      transform 0.15s,
-      box-shadow 0.2s;
+    transition: border-color 0.15s;
   }
   a.bug:hover {
     color: var(--text);
-    box-shadow: var(--glow-blue);
-    transform: translateY(-2px);
+    border-color: var(--orange);
   }
   .top {
     display: flex;

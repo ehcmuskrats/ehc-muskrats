@@ -301,7 +301,6 @@ const ld = [faqLd(faq.map(([q, a]) => ({ q, a })))];
     text-align: center;
     overflow: hidden;
     background:
-      radial-gradient(80% 70% at 50% 0%, rgba(var(--accent-rgb), 0.22), transparent 70%),
       linear-gradient(170deg, var(--hero-a), var(--hero-b) 60%, var(--bg));
   }
   @media (min-width: 1180px) {
@@ -341,13 +340,13 @@ const ld = [faqLd(faq.map(([q, a]) => ({ q, a })))];
     left: 0;
     right: 0;
     bottom: 0;
-    height: 5px;
+    height: 4px;
     background: var(--stripes-h);
   }
   .glance {
     display: grid;
     grid-template-columns: 1fr 1fr;
-    gap: 10px;
+    gap: 0 20px;
     margin: 0;
     padding: 0;
     list-style: none;
@@ -361,9 +360,8 @@ const ld = [faqLd(faq.map(([q, a]) => ({ q, a })))];
     display: flex;
     gap: 0.55rem;
     align-items: flex-start;
-    padding: 0.85rem 0.9rem;
-    border-radius: var(--radius);
-    background: var(--panel);
+    padding: 0.85rem 0;
+    border-top: 1px solid var(--line-strong);
   }
   .glance svg {
     flex: none;
@@ -391,7 +389,7 @@ const ld = [faqLd(faq.map(([q, a]) => ({ q, a })))];
     margin-top: 1.25rem;
   }
   .facts li {
-    padding: 1rem 1.1rem;
+    padding: 1rem 0;
   }
   .facts .eyebrow {
     margin-bottom: 0.35rem;
@@ -402,7 +400,6 @@ const ld = [faqLd(faq.map(([q, a]) => ({ q, a })))];
   }
   .steps {
     display: grid;
-    gap: 10px;
     margin: 0;
     padding: 0;
     list-style: none;
@@ -411,9 +408,8 @@ const ld = [faqLd(faq.map(([q, a]) => ({ q, a })))];
     display: flex;
     gap: 0.9rem;
     align-items: flex-start;
-    padding: 0.95rem 1.05rem;
-    border-radius: var(--radius);
-    background: var(--panel);
+    padding: 0.95rem 0;
+    border-top: 1px solid var(--line-strong);
   }
   .num {
     flex: none;
@@ -439,9 +435,7 @@ const ld = [faqLd(faq.map(([q, a]) => ({ q, a })))];
     line-height: 1.45;
   }
   .faq {
-    border-radius: var(--radius);
-    background: var(--panel);
-    overflow: hidden;
+    border-top: 2px solid var(--line-strong);
   }
   .faq details {
     border-top: 1px solid var(--line);
@@ -455,7 +449,7 @@ const ld = [faqLd(faq.map(([q, a]) => ({ q, a })))];
     justify-content: space-between;
     gap: 0.8rem;
     min-height: 52px;
-    padding: 0.7rem 1.05rem;
+    padding: 0.7rem 0;
     font-weight: 700;
     cursor: pointer;
     list-style: none;

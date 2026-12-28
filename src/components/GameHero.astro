@@ -6,7 +6,7 @@ import { type Lang, useT, href, url, formatDate } from '../i18n/index.ts';
 import { roundName } from '../i18n/rounds.ts';
 import { games, teamName } from '../lib/data.ts';
 import { rowHref } from '../lib/teams.ts';
-import { teamColor } from '../lib/team-colors.ts';
+import { teamColor, teamStripes } from '../lib/team-colors.ts';
 import { isOurTeam } from '../config/team.ts';
 import Team from './Team.astro';
 import StripeBar from './StripeBar.astro';
@@ -83,7 +83,7 @@ const status = g.status === 'final' ? t('common.final') : g.status === 'live' ? 
     <div class:list={['teams', { played }]}>
       {
         rows.map((x) => (
-          <div class:list={['tm', x.s, { us: isOurTeam(x.team), lost: x.lost }]}>
+          <div class:list={['tm', x.s, { lost: x.lost, us: isOurTeam(x.team) }]} style={teamStripes(x.team)}>
             <div class="row">
               <Team team={x.team} logoOnly size={72} />
               <div class="id">
@@ -97,6 +97,7 @@ const status = g.status === 'final' ? t('common.final') : g.status === 'live' ? 
                 ) : (
                   <span class="full">{teamName(x.team)}</span>
                 )}
+                {x.line.length === 0 && <span class="mark" aria-hidden="true" />}
                 {x.line.length > 0 && (
                   <ol class="line tnum" aria-label={t('game.scoreByPeriod')}>
                     {x.line.map((n, i) => (
@@ -142,7 +143,7 @@ const status = g.status === 'final' ? t('common.final') : g.status === 'live' ? 
   :global(html[data-theme='light']) .gh {
     --gh-bg: var(--panel);
   }
-  /* Each sweep is a corner box: a soft fade of the team colour, and the triangles on top (::before).
+  /* Each sweep is a corner full of triangles in the team colour (::before), nothing behind them.
      Phones: home team from the top right, away team from the bottom left, like the order of the rows. */
   .sweep {
     position: absolute;
@@ -162,21 +163,13 @@ const status = g.status === 'final' ? t('common.final') : g.status === 'live' ? 
     bottom: 0;
     left: 0;
   }
-  .sweep::before,
-  .sweep::after {
+  .sweep::before {
     content: '';
     position: absolute;
     inset: 0;
-  }
-  .sweep::before {
     background: var(--c);
     -webkit-mask: var(--tri) 0 100% / 100% 100% no-repeat;
     mask: var(--tri) 0 100% / 100% 100% no-repeat;
-  }
-  .sweep::after {
-    inset: -60% 0 0;
-    background: radial-gradient(75% 100% at 0 100%, var(--c), transparent 80%);
-    opacity: 0.4;
   }
   @media (min-width: 1180px) {
     .gh {
@@ -269,16 +262,16 @@ const status = g.status === 'final' ? t('common.final') : g.status === 'live' ? 
     display: flex;
     gap: 0.9rem;
     margin: 0.5rem 0 0;
-    padding: 0.4rem 0 0;
+    padding: calc(0.4rem + 4px) 0 0;
     min-width: 5.5rem;
-    border-top: 2px solid var(--home);
+    background: var(--stripes-h) top / 100% 4px no-repeat; /* the team's three colours */
     font: 800 1.15rem/1 var(--display);
   }
-  .away .line {
-    border-color: var(--away);
-  }
-  .tm.us .line {
-    border-color: var(--orange);
+  .mark {
+    width: 5.5rem;
+    height: 4px;
+    margin-top: 0.5rem;
+    background: var(--stripes-h);
   }
   .score {
     margin-left: auto;

@@ -17,6 +17,7 @@ import { ourGames, games, side, teamName, highlightFor, columns, hasGamePage } f
 import { recapLink } from '../../../lib/news.ts';
 import { penaltyLabel } from '../../../config/penalties.ts';
 import { isOurTeam } from '../../../config/team.ts';
+import { teamStripes } from '../../../lib/team-colors.ts';
 import { gameLd } from '../../../lib/seo.ts';
 import type { Game, GameSummary, PersonName, Goal, Penalty } from '../../../types/models.ts';
 
@@ -236,7 +237,7 @@ const sections = game
           </div>
           {(['home', 'away'] as const).map((s) => (
             <div class="lineup" role="tabpanel" id={`panel-${s}`} aria-labelledby={`tab-${s}`}>
-              <p class="eyebrow lineup-team">{teamName(sideTeam(s))}</p>
+              <p class="eyebrow lineup-team" style={teamStripes(sideTeam(s))}>{teamName(sideTeam(s))}</p>
               <div class="table-wrap">
                 <table data-sortable class="lineup-table">
                   {/* Same fixed column widths for both teams, so headers don't move when switching tabs. */}
@@ -288,7 +289,7 @@ const sections = game
                 </table>
               </div>
 
-              <p class="eyebrow goalie-head">{t('game.goalies')}</p>
+              <p class="eyebrow goalie-head" style={teamStripes(sideTeam(s))}>{t('game.goalies')}</p>
               <ul class="rows goalies">
                 {game.goalies[s].map((gl) => (
                   <li>
@@ -347,8 +348,8 @@ const sections = game
           </div>
           <div class="panel h2h">
             <div class="h2h-head">
-              <Team team={g.home} short />
-              <Team team={g.away} short />
+              <span style={teamStripes(g.home)}><Team team={g.home} short /></span>
+              <span style={teamStripes(g.away)}><Team team={g.away} short /></span>
             </div>
             {compare.map(([label, hv, av, hd, ad]) => {
               const total = hv + av || 1;
@@ -437,16 +438,21 @@ const sections = game
     min-height: 24px;
     line-height: 24px;
   }
+  /* Headings stop below the sticky tabs, not under them. */
+  section[id] {
+    scroll-margin-top: 54px;
+  }
   /* ---------- Section jump nav ---------- */
   .jump {
     position: sticky;
-    top: calc(var(--topbar-h) + 4px);
+    top: var(--topbar-h);
     z-index: 20;
-    margin: 0.9rem 0 0;
-    background: var(--panel);
-    box-shadow:
-      0 0 0 6px var(--bg),
-      0 8px 20px -6px rgba(0, 0, 0, 0.7);
+    margin: 0 calc(-1 * var(--gutter));
+    padding: 4px calc(var(--gutter) - 0.6rem);
+    max-width: none;
+    background: var(--bg);
+    border-radius: 0;
+    border-bottom: 1px solid var(--line-strong);
   }
   .jump a {
     color: var(--muted);
@@ -462,10 +468,10 @@ const sections = game
   .jump.more::after {
     content: '';
     position: sticky;
-    right: -3px;
+    right: calc(0.6rem - var(--gutter));
     flex: 0 0 44px;
     margin-left: -44px;
-    background: linear-gradient(90deg, transparent, var(--panel) 85%);
+    background: linear-gradient(90deg, transparent, var(--bg) 85%);
     pointer-events: none;
   }
   .jump a:hover {
@@ -487,7 +493,7 @@ const sections = game
     grid-template-columns: 3.4rem auto 1fr auto;
     align-items: center;
     gap: 0.6rem;
-    padding: 0.7rem 0.9rem 0.7rem 0.7rem;
+    padding: 0.7rem 0 0.7rem 0.8rem;
     position: relative;
   }
   .events li.us::before {
@@ -499,12 +505,10 @@ const sections = game
     width: 3px;
     border-radius: 0 3px 3px 0;
     background: var(--orange);
-    box-shadow: var(--glow-orange);
   }
   /* Penalties use the jersey blue so they're easy to tell apart from goals (orange). */
   #penalties .events li.us::before {
     background: var(--blue);
-    box-shadow: 0 0 22px -3px rgba(24, 112, 224, 0.75);
   }
   .time {
     font: 800 1.05rem/1 var(--display);
@@ -535,6 +539,9 @@ const sections = game
   }
   .sub :global(a) {
     color: var(--muted);
+  }
+  .as + .as {
+    margin-left: -0.25em; /* no gap before the comma */
   }
   .as + .as::before {
     content: ', ';
@@ -574,9 +581,6 @@ const sections = game
   .run {
     font: 800 1.4rem/1 var(--display);
     color: var(--text);
-    padding: 0.3rem 0.5rem;
-    border-radius: 7px;
-    background: rgba(var(--fg-rgb), 0.08);
   }
   .mins {
     font: 800 1.4rem/1 var(--display);
@@ -624,7 +628,7 @@ const sections = game
     flex-wrap: wrap;
     align-items: center;
     gap: 0.4rem 0.75rem;
-    padding: 0.75rem 0.9rem;
+    padding: 0.75rem 0;
   }
   .goalies .no {
     margin: 0;
@@ -672,11 +676,22 @@ const sections = game
   .h2h {
     display: grid;
     gap: 0.9rem;
+    padding-top: 0;
+    border-top: 0;
   }
   .h2h-head {
-    display: flex;
-    justify-content: space-between;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6px;
     font: 800 1rem/1 var(--display);
+  }
+  /* Each side starts with that team's three colours. */
+  .h2h-head > span {
+    padding-top: 0.8rem;
+    background: var(--stripes-h) top / 100% 4px no-repeat;
+  }
+  .h2h-head > span:last-child {
+    text-align: right;
   }
   .h2h-row {
     display: grid;
@@ -713,13 +728,13 @@ const sections = game
     min-width: 3px;
   }
   .bar i.h {
-    background: linear-gradient(90deg, #9a9a9a, #b5b5b5);
+    background: #a8a8a8;
   }
   .bar i.a {
-    background: linear-gradient(90deg, #4d4d4d, #5f5f5f);
+    background: #5a5a5a;
   }
   .bar i.us {
-    background: linear-gradient(90deg, var(--orange), var(--orange-hi));
+    background: var(--orange);
   }
 
   /* ---------- Facts ---------- */

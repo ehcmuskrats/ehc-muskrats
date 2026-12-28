@@ -187,10 +187,7 @@ body {
   color: var(--text);
   font: 400 15px/1.5 var(--font);
   font-feature-settings: 'cv11', 'ss01';
-  background:
-    radial-gradient(1000px 500px at 85% -10%, rgba(var(--fg-rgb), 0.04), transparent 60%),
-    var(--bg);
-  background-attachment: fixed;
+  background: var(--bg);
   -webkit-font-smoothing: antialiased;
   /* Room for the fixed tab bar so the last row is never hidden behind it. */
   padding-bottom: calc(var(--tabbar-h) + var(--safe-bottom) + 8px);
@@ -362,9 +359,9 @@ p {
 }
 .eyebrow::before {
   content: '';
-  width: 22px;
-  height: 8px;
-  background: var(--stripes);
+  width: 25.3px;
+  height: 9.2px;
+  background: var(--stripes); /* a team's own colours inside teamStripes() */
   transform: skewX(-20deg);
   flex: none;
 }
@@ -405,22 +402,17 @@ p {
   margin: 0;
 }
 
-/* ---------- Panels (depth, not borders) ---------- */
+/* ---------- Panels: open blocks with a line on top, no box ---------- */
 .panel {
-  background: linear-gradient(180deg, var(--panel-2), var(--panel));
-  border-radius: var(--radius);
-  box-shadow: var(--highlight), 0 10px 30px -12px rgba(0, 0, 0, 0.6);
-  padding: 1rem;
+  border-top: 2px solid var(--line-strong);
+  padding: 0.9rem 0 1rem;
   position: relative;
 }
-@media (min-width: 720px) {
-  .panel {
-    padding: 1.25rem;
+@media (hover: hover) {
+  a.panel:hover {
+    color: var(--text);
+    border-color: var(--orange);
   }
-}
-.panel.flush {
-  padding: 0;
-  overflow: hidden;
 }
 .stack {
   display: grid;
@@ -564,14 +556,11 @@ select option {
 .table-wrap {
   overflow-x: auto;
   -webkit-overflow-scrolling: touch;
-  border-radius: var(--radius);
   background:
-    linear-gradient(90deg, var(--panel) 30%, transparent) left / 40px 100% no-repeat local,
-    linear-gradient(270deg, var(--panel) 30%, transparent) right / 40px 100% no-repeat local,
+    linear-gradient(90deg, var(--bg) 40%, transparent) left / 40px 100% no-repeat local,
+    linear-gradient(270deg, var(--bg) 40%, transparent) right / 40px 100% no-repeat local,
     radial-gradient(farthest-side at 0 50%, rgba(0, 0, 0, 0.6), transparent) left / 14px 100% no-repeat scroll,
-    radial-gradient(farthest-side at 100% 50%, rgba(0, 0, 0, 0.6), transparent) right / 14px 100% no-repeat scroll,
-    var(--panel);
-  box-shadow: var(--highlight);
+    radial-gradient(farthest-side at 100% 50%, rgba(0, 0, 0, 0.6), transparent) right / 14px 100% no-repeat scroll;
   max-width: 100%;
 }
 table {
@@ -601,7 +590,8 @@ thead th {
   letter-spacing: 0.1em;
   text-transform: uppercase;
   color: var(--dim);
-  background: var(--bg-2);
+  background: var(--bg);
+  border-bottom: 2px solid var(--line-strong);
   position: sticky;
   top: 0;
 }
@@ -641,10 +631,10 @@ tr.ours td {
   position: sticky;
   left: 0;
   z-index: 1;
-  background: var(--panel);
+  background: var(--bg);
 }
 thead .sticky-col {
-  background: var(--bg-2);
+  background: var(--bg);
   z-index: 2;
 }
 tr.ours .sticky-col {
@@ -753,12 +743,12 @@ th[aria-sort='ascending'] button::after {
   display: grid;
   grid-auto-flow: column;
   grid-auto-columns: minmax(0, 1fr);
-  gap: 2px;
-  border-radius: var(--radius);
-  overflow: hidden;
+  border-block: 2px solid var(--line-strong);
+}
+.lockup + .lockup {
+  border-left: 1px solid var(--line);
 }
 .lockup {
-  background: var(--panel);
   padding: 0.8rem 0.25rem 0.7rem;
   text-align: center;
   min-width: 0;
@@ -786,10 +776,7 @@ th[aria-sort='ascending'] button::after {
   list-style: none;
   margin: 0;
   padding: 0;
-  background: var(--panel);
-  border-radius: var(--radius);
-  box-shadow: var(--highlight);
-  overflow: hidden;
+  border-top: 2px solid var(--line-strong);
 }
 .rows > li + li {
   border-top: 1px solid var(--line);

@@ -32,6 +32,18 @@ const extrasFile = import.meta.glob<{
 // Display fixes applied to every loaded file: player name overrides (data/player-aliases.json "names")
 // and our official logo. Name overrides apply to every player reference,
 // so a renamed player reads the same on profiles, game reports, stats tables and leader lists.
+// WEHV types many names in capitals ("Alex KRUTAK"); show them like everybody else's.
+const unshout = (s: string) =>
+  s.replace(/\p{L}{3,}/gu, (w) => (w === w.toUpperCase() ? w[0] + w.slice(1).toLowerCase() : w)).replace(/´/g, '’');
+// Referees and coaches have no id, so slips in the league data are fixed by name: first and last name swapped, typos.
+const staffFixes: Record<string, string> = {
+  'Rebisant Georg': 'Georg Rebisant',
+  'Durchner Leopold': 'Leopold Durchner',
+  'Smeibidlo Karl': 'Karl Smeibidlo',
+  'Weegh Harriet': 'Harriet Weegh',
+  'Irhuesogie Cedric': 'Cedric Irhuesogie',
+  'Anddreas Isep': 'Andreas Isep',
+};
 const nameFixes = Object.values(aliasesFile)[0]?.names ?? {};
 function applyDisplayFixes<T>(root: T): T {
   const seen = new Set<object>();
@@ -48,9 +60,18 @@ function applyDisplayFixes<T>(root: T): T {
         if (fix.last) o.last = fix.last;
       }
     }
+    if (typeof o.last === 'string' && typeof o.first === 'string') {
+      o.first = unshout(o.first);
+      o.last = unshout(o.last);
+      const staff = o.id == null && staffFixes[`${o.first} ${o.last}`];
+      if (staff) [o.first, o.last] = staff.split(' ');
+      else if (o.id == null && /^\p{L}$/u.test(o.first)) o.first += '.';
+    }
     for (const v of Object.values(o)) walk(v);
   };
   walk(root);
+  const coaches = (root as any)?.headCoaches; // "na" = not available
+  for (const s of ['home', 'away']) if (coaches?.[s]?.last?.toLowerCase() === 'na') coaches[s] = null;
   return root;
 }
 Object.values(seasonFiles).forEach(applyDisplayFixes);

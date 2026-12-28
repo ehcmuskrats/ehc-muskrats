@@ -1,4 +1,5 @@
 ---
+import { teamStripes } from '../../../lib/team-colors.ts';
 // Opponents index (#16, #22 "rivalry records"): every team we have played, with the all-time head-to-head.
 import Base from '../../../layouts/Base.astro';
 import Team from '../../../components/Team.astro';
@@ -35,7 +36,7 @@ const most = [...rows].sort((a, b) => b.t.gp - a.t.gp)[0];
   <div class="hl">
     {
       most && (
-        <a class="panel" href={href(lang, `teams/${most.o.key}/`)}>
+        <a class="panel" style={teamStripes(most.o.team)} href={href(lang, `teams/${most.o.key}/`)}>
           <p class="eyebrow">{de ? 'Häufigster Gegner' : 'Most played'}</p>
           <Team team={most.o.team} />
           <span class="small dim tnum">
@@ -46,24 +47,22 @@ const most = [...rows].sort((a, b) => b.t.gp - a.t.gp)[0];
     }
     {
       best && (
-        <a class="panel" href={href(lang, `teams/${best.o.key}/`)}>
+        <a class="panel" style={teamStripes(best.o.team)} href={href(lang, `teams/${best.o.key}/`)}>
           <p class="eyebrow">{de ? 'Liegt uns' : 'Favourite opponent'}</p>
           <Team team={best.o.team} />
           <span class="small dim tnum">
-            {best.t.w}–{best.t.l}
-            {best.t.t ? `–${best.t.t}` : ''} · {formatNumber(lang, best.pct * 100, 0)}%
+            {[best.t.w, best.t.l, ...(best.t.t ? [best.t.t] : [])].join('–')} · {formatNumber(lang, best.pct * 100, 0)}%
           </span>
         </a>
       )
     }
     {
       worst && worst !== best && (
-        <a class="panel" href={href(lang, `teams/${worst.o.key}/`)}>
+        <a class="panel" style={teamStripes(worst.o.team)} href={href(lang, `teams/${worst.o.key}/`)}>
           <p class="eyebrow">{de ? 'Angstgegner' : 'Toughest opponent'}</p>
           <Team team={worst.o.team} />
           <span class="small dim tnum">
-            {worst.t.w}–{worst.t.l}
-            {worst.t.t ? `–${worst.t.t}` : ''} · {formatNumber(lang, worst.pct * 100, 0)}%
+            {[worst.t.w, worst.t.l, ...(worst.t.t ? [worst.t.t] : [])].join('–')} · {formatNumber(lang, worst.pct * 100, 0)}%
           </span>
         </a>
       )
@@ -121,7 +120,7 @@ const most = [...rows].sort((a, b) => b.t.gp - a.t.gp)[0];
 <style>
   .hl {
     display: grid;
-    gap: 10px;
+    gap: 0 24px;
     margin: 1rem 0 1.25rem;
   }
   @media (min-width: 720px) {

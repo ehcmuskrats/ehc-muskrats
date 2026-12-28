@@ -309,7 +309,7 @@ const of = de ? 'von' : 'of';
   .tiles {
     display: grid;
     grid-template-columns: repeat(2, 1fr);
-    gap: 10px;
+    gap: 0 20px;
     margin-bottom: 1rem;
   }
   @media (min-width: 720px) {
@@ -321,10 +321,8 @@ const of = de ? 'von' : 'of';
     display: flex;
     flex-direction: column;
     gap: 0.2rem;
-    padding: 0.85rem 0.95rem;
-    background: var(--panel);
-    border: 1px solid var(--line);
-    border-radius: var(--radius, 10px);
+    padding: 0.75rem 0 0.9rem;
+    border-top: 2px solid var(--line-strong);
   }
   .tile .k {
     font: 700 0.72rem/1 var(--display);

@@ -1,4 +1,5 @@
 ---
+import { teamStripes } from '../../../lib/team-colors.ts';
 // Opponent profile (#16): who they are this season (position, record, form, special teams) and our
 // complete history against them. The head-to-head card compares both teams this season. All from WEHV data.
 import Base from '../../../layouts/Base.astro';
@@ -32,6 +33,7 @@ const next = ourGames(currentSeasonId)
   .filter((g) => teamKey(g.home) === o.key || teamKey(g.away) === o.key)
   .sort((a, b) => a.timestamp! - b.timestamp!)[0];
 
+
 ---
 
 <Base
@@ -48,13 +50,14 @@ const next = ourGames(currentSeasonId)
   <header class="t-head">
     <span class="tag">{st ? `${roundName(st.division, lang)} ${label(sid)}` : label(sid)}</span>
     <h1>{o.name}</h1>
+    <span class="t-mark" style={teamStripes(o.team)} aria-hidden="true"></span>
   </header>
 
   {usTeam && <H2HCard lang={lang} o={o} season={sid} usTeam={usTeam} />}
 
   {
     next && (
-      <a class="panel nextg" href={hasGamePage(next) ? href(lang, `games/${next.id}/`) : href(lang, 'schedule/')}>
+      <a class="panel nextg" style={teamStripes(o.team)} href={hasGamePage(next) ? href(lang, `games/${next.id}/`) : href(lang, 'schedule/')}>
         <span class="eyebrow">{de ? 'Nächstes Duell' : 'Next meeting'}</span>
         <strong>
           {formatDate(lang, next.date, { weekday: true })}
@@ -73,7 +76,7 @@ const next = ourGames(currentSeasonId)
       {
         biggestWin && (
           <a class="panel rec" href={href(lang, `games/${biggestWin.game.id}/`)}>
-            <p class="eyebrow">{de ? 'Höchster Sieg' : 'Biggest win'}</p>
+            <p class="eyebrow" style={teamStripes(o.team)}>{de ? 'Höchster Sieg' : 'Biggest win'}</p>
             <span class="rv tnum">
               {biggestWin.gf}:{biggestWin.ga}
             </span>
@@ -84,7 +87,7 @@ const next = ourGames(currentSeasonId)
       {
         biggestLoss && (
           <a class="panel rec" href={href(lang, `games/${biggestLoss.game.id}/`)}>
-            <p class="eyebrow">{de ? 'Höchste Niederlage' : 'Heaviest defeat'}</p>
+            <p class="eyebrow" style={teamStripes(o.team)}>{de ? 'Höchste Niederlage' : 'Heaviest defeat'}</p>
             <span class="rv tnum loss">
               {biggestLoss.gf}:{biggestLoss.ga}
             </span>
@@ -171,9 +174,19 @@ const next = ourGames(currentSeasonId)
     margin: 0;
     color: var(--muted);
   }
+  /* The team's own jersey stripe, big. */
+  .t-mark {
+    display: block;
+    width: 74px;
+    height: 16px;
+    margin: -0.6rem 0 1.4rem 3px;
+    background: var(--stripes);
+    transform: skewX(-20deg);
+  }
   .grid2 {
     display: grid;
-    gap: 10px;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
   }
   @media (min-width: 720px) {
     .grid2 {

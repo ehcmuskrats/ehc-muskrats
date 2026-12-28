@@ -82,7 +82,7 @@ const iconPaths: Record<string, string> = {
           </div>
         ))}
       </div>
-      <div class="panel chart-panel" data-chart data-metric={defaultMetric} data-scope="recent">
+      <div class="chart-panel" data-chart data-metric={defaultMetric} data-scope="recent">
         <div class="chart-head">
           <div class="seg metric-seg" role="group" aria-label={de ? 'Statistik' : 'Stat'}>
             {
@@ -284,18 +284,16 @@ const iconPaths: Record<string, string> = {
     display: grid;
     grid-auto-flow: column;
     grid-auto-columns: minmax(0, 1fr);
-    gap: 6px;
+    border-block: 2px solid var(--line-strong);
+  }
+  .tile + .tile {
+    border-left: 1px solid var(--line);
   }
   .tile {
     display: flex;
     flex-direction: column;
     align-items: center;
     padding: 0.65rem 0.3rem 0.6rem;
-    border-radius: 12px;
-    background: var(--panel);
-    box-shadow:
-      var(--highlight),
-      inset 0 0 0 1px var(--line);
     min-width: 0;
   }
   .tk {
@@ -311,7 +309,6 @@ const iconPaths: Record<string, string> = {
   }
   .tile.accent .tv {
     color: var(--accent-text);
-    text-shadow: 0 0 24px rgba(var(--accent-rgb), 0.35);
   }
   .ts {
     font-size: 0.66rem;
@@ -323,7 +320,7 @@ const iconPaths: Record<string, string> = {
   /* ---------- layout ---------- */
   .dash-grid {
     display: grid;
-    gap: 12px;
+    gap: 12px 32px;
     margin-top: 12px;
   }
   @media (min-width: 960px) {
@@ -434,12 +431,10 @@ const iconPaths: Record<string, string> = {
     border-radius: 6px 6px 2px 2px;
     /* Jersey blue for data; orange stays reserved for "selected / ours" (the toggles). */
     background: linear-gradient(180deg, var(--blue-hi), var(--blue));
-    box-shadow: 0 0 18px -6px rgba(24, 112, 224, 0.75);
     transition: height 0.35s cubic-bezier(0.2, 0.7, 0.2, 1);
   }
   .bar.zero {
     background: var(--panel-hi);
-    box-shadow: none;
   }
   .bv {
     position: absolute;
@@ -492,7 +487,7 @@ const iconPaths: Record<string, string> = {
   .splits {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 8px;
+    gap: 0 20px;
   }
   @media (min-width: 720px) {
     .splits {
@@ -503,25 +498,18 @@ const iconPaths: Record<string, string> = {
     display: flex;
     flex-direction: column;
     gap: 0.3rem;
-    padding: 0.8rem 0.9rem;
-    border-radius: 12px;
-    background: var(--panel);
-    box-shadow:
-      var(--highlight),
-      inset 0 0 0 1px var(--line);
+    padding: 0.75rem 0 0.9rem;
+    border-top: 2px solid var(--line-strong);
     min-width: 0;
   }
   .split.good {
-    background: linear-gradient(180deg, rgba(61, 220, 151, 0.12), var(--panel));
-    box-shadow: inset 0 0 0 1px rgba(61, 220, 151, 0.25);
+    border-color: var(--win);
   }
   .split.bad {
-    background: linear-gradient(180deg, rgba(255, 107, 107, 0.12), var(--panel));
-    box-shadow: inset 0 0 0 1px rgba(255, 107, 107, 0.22);
+    border-color: var(--loss);
   }
   .split.accent {
-    background: linear-gradient(180deg, rgba(var(--accent-rgb), 0.14), var(--panel));
-    box-shadow: inset 0 0 0 1px rgba(var(--accent-rgb), 0.35);
+    border-color: var(--orange);
   }
   .st {
     font: 700 0.7rem/1.2 var(--display);

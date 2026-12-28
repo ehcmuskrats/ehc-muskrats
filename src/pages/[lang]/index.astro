@@ -657,7 +657,7 @@ import { rowHref } from '../../lib/teams.ts';
   /* ---------- Ticker ---------- */
   .ticker {
     display: flex;
-    gap: 8px;
+    gap: 18px;
     overflow-x: auto;
     scroll-snap-type: x mandatory;
     scroll-padding: 0 var(--gutter);
@@ -716,10 +716,6 @@ import { rowHref } from '../../lib/teams.ts';
     text-align: center;
     color: var(--text);
     margin-top: 1rem;
-  }
-  .last:hover {
-    color: var(--text);
-    box-shadow: var(--glow-blue);
   }
   .last .eyebrow {
     align-self: flex-start;
@@ -884,7 +880,7 @@ import { rowHref } from '../../lib/teams.ts';
     align-items: center;
     gap: 0.75rem;
     min-height: 60px;
-    padding: 0.5rem 1rem;
+    padding: 0.5rem 0;
     color: var(--text);
   }
   .leaders a:hover {
@@ -941,10 +937,6 @@ import { rowHref } from '../../lib/teams.ts';
   .recap {
     display: block;
     color: var(--text);
-  }
-  .recap:hover {
-    color: var(--text);
-    box-shadow: var(--glow-blue);
   }
 
   /* ---------- Join band ---------- */

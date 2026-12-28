@@ -9,6 +9,7 @@ import { type Lang, formatNumber } from '../i18n/index.ts';
 import { teamName, currentSeasonId } from '../lib/data.ts';
 import { form, standing, teamStats, headToHead, tally, type TeamInfo, type TeamResult } from '../lib/teams.ts';
 import { TEAM } from '../config/team.ts';
+import { teamStripes } from '../lib/team-colors.ts';
 import type { SeasonId, TeamRef } from '../types/models.ts';
 
 interface Props {
@@ -50,7 +51,7 @@ const tag = label.replace(/^20/, '').replace('/20', '/');
   <div class="row heads">
     {
       sides.map((x, i) => (
-        <div class:list={['head', i ? 'r' : 'l', { us: x.us }]}>
+        <div class:list={['head', i ? 'r' : 'l', { us: x.us }]} style={teamStripes(x.team)}>
           <Team team={x.team} logoOnly size={56} />
           <span class="rank tnum" title={x.st ? `${roundName(x.st.division, lang)} ${label}` : ''}>
             {x.st ? `#${x.st.row.rank}` : '–'}
@@ -159,13 +160,7 @@ const tag = label.replace(/^20/, '').replace('/20', '/');
 
 <style>
   .h2h-card {
-    margin: 0.75rem 0 1rem;
-    padding: 16px 12px 14px;
-    border-radius: var(--radius);
-    background:
-      radial-gradient(120% 80% at 50% 0%, rgba(var(--accent-rgb), 0.07), transparent 60%),
-      var(--panel);
-    box-shadow: inset 0 0 0 1px var(--line);
+    margin: 1rem 0 1.6rem;
   }
   .row {
     display: grid;
@@ -179,7 +174,10 @@ const tag = label.replace(/^20/, '').replace('/20', '/');
   .head {
     display: flex;
     align-items: center;
+    align-self: stretch;
     gap: 10px;
+    padding-top: 16px;
+    background: var(--stripes-h) top / 100% 4px no-repeat; /* the team's three colours */
   }
   .head.r {
     grid-column: 3;
@@ -219,7 +217,6 @@ const tag = label.replace(/^20/, '').replace('/20', '/');
     display: flex;
     height: 30px;
     margin-top: 16px;
-    border-radius: 8px;
     overflow: hidden;
     font: 800 1.05rem/30px var(--display);
   }

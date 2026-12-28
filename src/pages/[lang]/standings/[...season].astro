@@ -228,16 +228,12 @@ const regularDiv = s?.standings.find((x) => s.info.divisions.find((d) => d.id ==
     margin-bottom: 0.1rem;
   }
   .enc {
-    background: var(--panel);
-    border-radius: 12px;
-    box-shadow: var(--highlight);
-    padding: 0.55rem 0.8rem;
+    border-top: 2px solid var(--line-strong);
+    padding: 0.5rem 0 0.7rem;
     position: relative;
   }
   .enc.mine {
-    box-shadow:
-      var(--highlight),
-      inset 3px 0 0 var(--orange);
+    border-color: var(--orange);
   }
   .enc ul {
     list-style: none;

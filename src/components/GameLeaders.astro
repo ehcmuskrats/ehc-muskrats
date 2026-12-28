@@ -38,8 +38,8 @@ const top = game.skaters[us]
                 </span>
                 <span class="back">
                   <svg class="corners" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
-                    <path d="M0 0V100H24ZM100 0V100H76Z" />
-                    <path class="edge" d="M0 0 24 100M100 0 76 100" />
+                    <path d="M0 0V100H30ZM100 0V100H70Z" />
+                    <path class="edge" d="M0 0 30 100M100 0 70 100" />
                   </svg>
                   <span class="last">{s.player.last}</span>
                   <span class="num" aria-hidden="true">{s.player.number ?? ''}</span>
@@ -88,16 +88,16 @@ const top = game.skaters[us]
     flex: 0 0 min(76%, 290px);
     scroll-snap-align: start;
   }
-  /* The back of our jerseys, from photos of the real ones. Only the logo blue, white, black and orange.
-     Dark mode: the blue away jersey (white shoulders, orange name and number, orange/white/orange hem).
-     Light mode: the white home jersey (blue shoulders, blue name, blue number with an orange edge, blue corners). */
+  /* The back of our jerseys, with the cut of the home one: corners in the colour of the stat strip, edged in orange,
+     so the jersey tapers into the numbers below. Only the logo blue, white, black and orange.
+     Dark mode: blue body, orange name and number. Light mode: the white home jersey. */
   .card {
-    --yoke: #fff;
-    --yoke-text: var(--brand-blue);
+    --top: #fff;
     --body: var(--brand-blue);
     --name: var(--orange);
     --num: var(--orange);
     --num-edge: 0;
+    --strip: #1c1c1c;
     container-type: inline-size;
     display: flex;
     flex-direction: column;
@@ -108,21 +108,19 @@ const top = game.skaters[us]
     overflow: hidden;
   }
   :global(html[data-theme='light']) .card {
-    --yoke: var(--brand-blue);
-    --yoke-text: #fff;
+    --top: var(--brand-blue);
     --body: #fff;
     --name: var(--brand-blue);
     --num: var(--brand-blue);
     --num-edge: 8px;
+    --strip: var(--brand-blue);
   }
   .yoke {
     display: flex;
     justify-content: space-between;
     gap: 0.6rem;
-    padding: 0.6rem 0.9rem 0.5rem;
-    background: var(--yoke);
-    color: var(--yoke-text);
-    border-bottom: 6px solid var(--orange);
+    padding: 0.7rem 0.9rem 0;
+    color: var(--top);
     font-weight: 700;
     font-size: 0.95rem;
   }
@@ -135,38 +133,21 @@ const top = game.skaters[us]
     display: flex;
     flex-direction: column;
     align-items: center;
-    padding: 0.8rem 0.9rem 62px;
-  }
-  /* Away hem, top to bottom: thin orange, thin white, wide orange. */
-  .back::after {
-    content: '';
-    position: absolute;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    height: 42px;
-    background: linear-gradient(var(--orange) 0 8px, #fff 8px 16px, var(--orange) 16px);
+    padding: 0.5rem 0.9rem 34px;
   }
   .corners {
-    display: none;
     position: absolute;
     left: 0;
     bottom: 0;
     width: 100%;
-    height: 100px;
-    fill: var(--brand-blue);
+    height: 112px;
+    fill: var(--strip);
   }
   .corners .edge {
     fill: none;
     stroke: var(--orange);
     stroke-width: 7px;
     vector-effect: non-scaling-stroke;
-  }
-  :global(html[data-theme='light']) .corners {
-    display: block;
-  }
-  :global(html[data-theme='light']) .back::after {
-    display: none;
   }
   .last {
     position: relative;
@@ -193,14 +174,13 @@ const top = game.skaters[us]
   .foot {
     display: grid;
     grid-template-columns: 3.4rem repeat(4, 1fr);
-    background: #1c1c1c;
+    background: var(--strip);
   }
   .rank {
     display: grid;
     place-items: center;
     font: 800 1.9rem/1 var(--display);
-    background: #fff;
-    color: #1c1c1c;
+    color: var(--orange);
   }
   .st {
     display: flex;
