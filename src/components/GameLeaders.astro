@@ -32,13 +32,17 @@ const top = game.skaters[us]
           return (
             <li>
               <Tag class="card" href={slug ? href(lang, `players/${slug}/`) : undefined} style={`--len:${Math.max(5, s.player.last.length)}`}>
-                <span class="head">
-                  <span class="first">{s.player.first}</span>
+                <span class="yoke">
+                  <span>{s.player.first}</span>
                   {s.position && <span class="pos">{posCode(s.position)}</span>}
-                  <span class="last">{s.player.last}</span>
                 </span>
-                <span class="jersey" aria-hidden="true">
-                  <span>{s.player.number ?? ''}</span>
+                <span class="back">
+                  <svg class="corners" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+                    <path d="M0 0V100H24ZM100 0V100H76Z" />
+                    <path class="edge" d="M0 0 24 100M100 0 76 100" />
+                  </svg>
+                  <span class="last">{s.player.last}</span>
+                  <span class="num" aria-hidden="true">{s.player.number ?? ''}</span>
                 </span>
                 <span class="foot">
                   <span class="rank tnum">{i + 1}</span>
@@ -84,67 +88,107 @@ const top = game.skaters[us]
     flex: 0 0 min(76%, 290px);
     scroll-snap-align: start;
   }
-  /* Jersey colours only: the one logo blue, white, black and orange. No tints, no gradient. */
+  /* The back of our jerseys, from photos of the real ones. Only the logo blue, white, black and orange.
+     Dark mode: the blue away jersey (white shoulders, orange name and number, orange/white/orange hem).
+     Light mode: the white home jersey (blue shoulders, blue name, blue number with an orange edge, blue corners). */
   .card {
+    --yoke: #fff;
+    --yoke-text: var(--brand-blue);
+    --body: var(--brand-blue);
+    --name: var(--orange);
+    --num: var(--orange);
+    --num-edge: 0;
     container-type: inline-size;
     display: flex;
     flex-direction: column;
     height: 100%;
-    background: var(--brand-blue);
+    background: var(--body);
     color: #fff;
     text-decoration: none;
     overflow: hidden;
   }
-  .head {
-    display: grid;
-    grid-template-columns: 1fr auto;
-    gap: 0.2rem 0.6rem;
-    padding: 0.8rem 0.9rem 0.7rem;
+  :global(html[data-theme='light']) .card {
+    --yoke: var(--brand-blue);
+    --yoke-text: #fff;
+    --body: #fff;
+    --name: var(--brand-blue);
+    --num: var(--brand-blue);
+    --num-edge: 8px;
   }
-  .first {
-    font-weight: 600;
+  .yoke {
+    display: flex;
+    justify-content: space-between;
+    gap: 0.6rem;
+    padding: 0.6rem 0.9rem 0.5rem;
+    background: var(--yoke);
+    color: var(--yoke-text);
+    border-bottom: 6px solid var(--orange);
+    font-weight: 700;
     font-size: 0.95rem;
   }
   .pos {
-    font: 800 1rem/1.2 var(--display);
-    color: #fff;
+    font: 800 1.05rem/1.4 var(--display);
   }
-  .last {
-    grid-column: 1 / -1;
-    /* Fits the longest names (Schobesberger) on one line: about half an em per capital letter. */
-    font: 800 min(3.3rem, calc((100cqw - 1.8rem) / (var(--len) * 0.5))) / 0.95 var(--display);
-    text-transform: uppercase;
-    white-space: nowrap;
-    height: 3.1rem;
-    display: flex;
-    align-items: flex-end;
-  }
-  .jersey {
+  .back {
     position: relative;
     flex: 1;
-    display: grid;
-    place-items: center;
-    min-height: 170px;
-    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 0.8rem 0.9rem 62px;
   }
-  /* The jersey's stripes behind the number. */
-  .jersey::before {
+  /* Away hem, top to bottom: thin orange, thin white, wide orange. */
+  .back::after {
     content: '';
     position: absolute;
     left: 0;
     right: 0;
-    bottom: 18px;
-    height: 34px;
-    background: linear-gradient(#fff 0 22%, var(--orange) 22% 78%, #fff 78%);
+    bottom: 0;
+    height: 42px;
+    background: linear-gradient(var(--orange) 0 8px, #fff 8px 16px, var(--orange) 16px);
   }
-  .jersey span {
+  .corners {
+    display: none;
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 100%;
+    height: 100px;
+    fill: var(--brand-blue);
+  }
+  .corners .edge {
+    fill: none;
+    stroke: var(--orange);
+    stroke-width: 7px;
+    vector-effect: non-scaling-stroke;
+  }
+  :global(html[data-theme='light']) .corners {
+    display: block;
+  }
+  :global(html[data-theme='light']) .back::after {
+    display: none;
+  }
+  .last {
     position: relative;
-    font: 800 10.5rem/0.8 var(--display);
-    color: #fff;
+    display: flex;
+    align-items: center;
+    height: 2.7rem;
+    /* Fits the longest names (Schobesberger) on one line: about half an em per capital letter. */
+    font: 800 min(2.7rem, calc((100cqw - 1.8rem) / (var(--len) * 0.5))) / 1 var(--display);
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+    white-space: nowrap;
+    color: var(--name);
+  }
+  .num {
+    position: relative;
+    min-height: 7.4rem;
+    margin-right: -0.05em;
+    font: 800 9.6rem/0.77 var(--display);
+    letter-spacing: 0.05em;
+    color: var(--num);
     paint-order: stroke fill;
-    -webkit-text-stroke: 15px var(--brand-blue);
-    letter-spacing: 0.04em;
-    margin-right: -0.04em;
+    -webkit-text-stroke: var(--num-edge) var(--orange);
   }
   .foot {
     display: grid;
@@ -155,8 +199,8 @@ const top = game.skaters[us]
     display: grid;
     place-items: center;
     font: 800 1.9rem/1 var(--display);
-    background: var(--orange);
-    color: var(--on-accent);
+    background: #fff;
+    color: #000;
   }
   .st {
     display: flex;
@@ -175,7 +219,9 @@ const top = game.skaters[us]
   }
   @media (hover: hover) {
     a.card:hover .last {
-      color: var(--orange);
+      text-decoration: underline;
+      text-decoration-thickness: 3px;
+      text-underline-offset: 4px;
     }
   }
   @media (min-width: 720px) {
