@@ -434,7 +434,7 @@ p {
   overflow: hidden;
   background: var(--panel-2);
 }
-.tri-head > :not(.tri):not(.stripe-bar) {
+.tri-head > :not(.tri):not(.stripe-bar):not(.duo) {
   position: relative;
 }
 @media (min-width: 1180px) {

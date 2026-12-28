@@ -51,6 +51,10 @@ const next = ourGames(currentSeasonId)
     <a class="back small" href={href(lang, 'teams/')}>← {de ? 'Alle Liga-Teams' : 'All league teams'}</a>
     <span class="tag">{st ? `${roundName(st.division, lang)} ${label(sid)}` : label(sid)}</span>
     <h1>{o.name}</h1>
+    <div class="duo" aria-hidden="true">
+      {usTeam && <i style={teamStripes(usTeam)} />}
+      <i style={teamStripes(o.team)} />
+    </div>
   </header>
 
   {usTeam && <H2HCard lang={lang} o={o} season={sid} usTeam={usTeam} />}
@@ -150,6 +154,17 @@ const next = ourGames(currentSeasonId)
 </Base>
 
 <style>
+  /* Ribbon under the name: our stripes and theirs meet in the middle. */
+  .t-head .duo {
+    position: absolute;
+    inset: auto 0 0;
+    display: flex;
+    height: 4px;
+  }
+  .duo i {
+    flex: 1;
+    background: var(--stripes-h);
+  }
   .back {
     display: flex;
     width: fit-content;
