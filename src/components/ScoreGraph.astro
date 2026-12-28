@@ -1,6 +1,6 @@
 ---
-// "Game graph": the goal difference over the whole game from our side, with a puck for every goal and,
-// where WEHV's data adds up, a bar for every power play. Tap a puck (or use the arrows) to see the goal.
+// "Game graph": the goal difference over the whole game from our side, with the step of every goal in that team's colour and,
+// where WEHV's data adds up, a bar for every power play. Tap a goal (or use the arrows) to see the goal.
 import { type Lang } from '../i18n/index.ts';
 import { powerPlays } from '../lib/power-plays.ts';
 import { isOurTeam } from '../config/team.ts';
@@ -86,7 +86,8 @@ const uid = `sg-${game.id.slice(0, 8)}`;
       {periods.map((i) => <text x={x((i + 0.5) * game.periodLength)} y={H - 4} text-anchor="middle" class="ax pl">{pName(i)}</text>)}
       {pts.map((p, i) => (
         <g class:list={['pk', p.g.team === us ? 'us' : 'them']} data-i={i} data-x={x(p.g.time)}>
-          <circle cx={x(p.g.time)} cy={y(p.to)} r="5" />
+          <line class="hair" x1={x(p.g.time)} x2={x(p.g.time)} y1={T - 8} y2={H - B + 8} />
+          <line class="step" x1={x(p.g.time)} x2={x(p.g.time)} y1={y(p.from)} y2={y(p.to)} />
         </g>
       ))}
     </svg>
@@ -240,19 +241,26 @@ const uid = `sg-${game.id.slice(0, 8)}`;
   .pp-them {
     fill: var(--blue);
   }
-  .pk circle {
-    fill: var(--blue);
-    stroke: var(--bg);
-    stroke-width: 1.5;
-    transition: r 0.15s;
+  /* A goal is the step itself, in the scoring team's colour. The chosen one is thicker, on a line over the full height. */
+  .step {
+    stroke: var(--blue);
+    stroke-width: 4;
+    stroke-linecap: square;
+    transition: stroke-width 0.15s;
   }
-  .pk.us circle {
-    fill: var(--orange);
+  .pk.us .step {
+    stroke: var(--orange);
   }
-  .pk.on circle {
-    r: 7px;
+  .pk.on .step {
+    stroke-width: 8;
+  }
+  .hair {
     stroke: var(--text);
-    stroke-width: 2;
+    stroke-width: 1;
+    opacity: 0;
+  }
+  .pk.on .hair {
+    opacity: 0.55;
   }
   .now {
     display: flex;

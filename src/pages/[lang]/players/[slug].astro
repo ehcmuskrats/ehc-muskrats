@@ -1,7 +1,7 @@
 ---
+import '@fontsource/russo-one/latin-400.css';
 import Base from '../../../layouts/Base.astro';
 import Team from '../../../components/Team.astro';
-import DataCredit from '../../../components/DataCredit.astro';
 import Abbr from '../../../components/Abbr.astro';
 import PlayerDashboard from '../../../components/PlayerDashboard.astro';
 import GoalieLeague from '../../../components/GoalieLeague.astro';
@@ -62,7 +62,8 @@ const lastS = p.seasons[0]?.season.replace('-', '/');
     : `${p.first} ${p.last} for EHC Muskrats (Wiener Landesliga 4)${first ? `, ${first === lastS ? first : `${first} to ${lastS}`}` : ''}. Games, goals, assists, points and penalty minutes.`}
 >
   <section class="hero">
-    <span class="bignum tnum" aria-hidden="true">{numbers[0] ?? ''}</span>
+    <div class="sweep" style={`--tri:url(${url('hero/triangles.svg')})`} aria-hidden="true"></div>
+    <span class="bignum" aria-hidden="true">{numbers[0] ?? ''}</span>
     <div class="hero-in">
       {extra?.photo && <img class="photo" src={url(extra.photo)} alt={`${p.first} ${p.last}`} width="120" height="120" />}
       <div>
@@ -348,8 +349,6 @@ const lastS = p.seasons[0]?.season.replace('-', '/');
       )
     }
   </section>
-
-  <DataCredit lang={lang} />
 </Base>
 
 <script>
@@ -385,8 +384,7 @@ const lastS = p.seasons[0]?.season.replace('-', '/');
     margin: 0 calc(-1 * var(--gutter));
     padding: 2rem var(--gutter) 1.6rem;
     overflow: hidden;
-    background:
-      linear-gradient(160deg, var(--hero-a), var(--hero-b) 60%, var(--bg));
+    background: var(--panel-2);
     min-height: 230px;
     display: flex;
     align-items: flex-end;
@@ -394,17 +392,36 @@ const lastS = p.seasons[0]?.season.replace('-', '/');
   @media (min-width: 1180px) {
     .hero {
       margin: 0 calc(50% - 50vw);
-      padding-left: calc(50vw - 50% + var(--gutter));
+      padding-inline: calc(50vw - 50%);
+    }
+    .hero .bignum {
+      right: calc(50% - var(--maxw) / 2 + var(--gutter));
     }
   }
+  /* The triangles of the game pages, in our blue. */
+  .sweep {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    width: min(78%, 620px);
+    opacity: 0.7;
+    aspect-ratio: 420 / 132;
+    background: var(--brand-blue);
+    transform: scaleX(-1);
+    -webkit-mask: var(--tri) 0 100% / 100% 100% no-repeat;
+    mask: var(--tri) 0 100% / 100% 100% no-repeat;
+    pointer-events: none;
+  }
+  /* Number in the lettering of the jersey (see Jersey.astro). */
   .bignum {
     position: absolute;
-    right: -0.05em;
-    top: -0.12em;
-    font: 800 clamp(11rem, 58vw, 20rem) / 1 var(--display);
+    right: var(--gutter);
+    top: 50%;
+    transform: translateY(-50%);
+    font: 400 clamp(8rem, 40vw, 13rem) / 1 'Russo One', var(--display);
     color: transparent;
     -webkit-text-stroke: 2px rgba(var(--fg-rgb), 0.13);
-    letter-spacing: -0.02em;
+    letter-spacing: 0.03em;
     pointer-events: none;
   }
   .hero-in {

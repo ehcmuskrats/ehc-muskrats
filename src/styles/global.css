@@ -169,6 +169,31 @@
   }
 }
 
+/* On the home photo everything is light on dark, in both themes. */
+.on-photo {
+  color-scheme: dark;
+  --blue: #4766c4;
+  --blue-hi: #8ea6ea;
+  --accent-text: var(--orange);
+  --accent-ink: var(--orange);
+  --bg: #0e0e0e;
+  --bg-2: #131313;
+  --panel: #171717;
+  --panel-2: #1c1c1c;
+  --panel-hi: #262626;
+  --fg-rgb: 255, 255, 255;
+  --bg-rgb: 14, 14, 14;
+  --bar-rgb: 20, 20, 20;
+  --line: rgba(255, 255, 255, 0.12);
+  --line-strong: rgba(255, 255, 255, 0.22);
+  --text: #f2f2f2;
+  --muted: #d0d0d0;
+  --dim: #b4b4b4;
+  --link: #fff;
+  --pill-bg: #f2f2f2;
+  --pill-fg: #0e0e0e;
+}
+
 *,
 *::before,
 *::after {
@@ -221,15 +246,13 @@ a:hover {
 }
 /* Links are white; inside running text they're underlined so they still read as links. */
 p a,
-.prose a,
-.credit a {
+.prose a {
   text-decoration: underline;
   text-decoration-color: rgba(var(--fg-rgb), 0.35);
   text-underline-offset: 3px;
 }
 p a:hover,
-.prose a:hover,
-.credit a:hover {
+.prose a:hover {
   text-decoration-color: var(--orange);
 }
 :focus-visible {
@@ -785,15 +808,6 @@ th[aria-sort='ascending'] button::after {
 }
 
 /* ---------- Credits ---------- */
-.credit {
-  font-size: 0.8rem;
-  color: var(--dim);
-  margin: 2rem 0 0;
-}
-.credit a {
-  color: var(--muted);
-}
-
 .prose {
   max-width: 68ch;
   font-size: 1.02rem;

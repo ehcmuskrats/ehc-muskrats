@@ -1,7 +1,6 @@
 ---
 import Base from '../../../layouts/Base.astro';
 import SeasonPicker from '../../../components/SeasonPicker.astro';
-import DataCredit from '../../../components/DataCredit.astro';
 import Abbr from '../../../components/Abbr.astro';
 import { type Lang, LANGS, useT, href, formatNumber } from '../../../i18n/index.ts';
 import { ourSeasons, currentSeasonId, derived } from '../../../lib/data.ts';
@@ -113,9 +112,7 @@ const groups = (['forwards', 'defense', 'goalies', 'other'] as const)
         </ul>
       </section>
     ))
-  }
-  <DataCredit lang={lang} />
-</Base>
+  }</Base>
 
 <style>
   .count {

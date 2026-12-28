@@ -17,6 +17,8 @@ interface Props {
   /** Show the "Daten: WEHV" credit in the footer. */
   leagueData?: boolean;
   active?: string;
+  /** The page starts with a full-screen photo: on desktop the menu sits on it until you scroll. */
+  overHero?: boolean;
   /** Extra schema.org nodes for this page (SportsEvent, FAQPage, NewsArticle…); the club and site are always included. */
   jsonLd?: Record<string, unknown>[];
   /** Keep this page out of search results (e.g. the search page). */
@@ -24,7 +26,7 @@ interface Props {
   /** Open Graph type: "website" (default) or "article". */
   ogType?: 'website' | 'article';
 }
-const { lang, title, description, path, leagueData = false, active, jsonLd = [], noindex = false, ogType = 'website' } = Astro.props;
+const { lang, title, description, path, leagueData = false, active, overHero = false, jsonLd = [], noindex = false, ogType = 'website' } = Astro.props;
 const t = useT(lang);
 const fullTitle = title
   ? `${title} · ${TEAM.displayName}`
@@ -168,7 +170,7 @@ const moreActive = secondary.some(([, key]) => key === active);
   <body>
     <a class="skip-link" href="#main">{t('nav.skip')}</a>
 
-    <header class="topbar">
+    <header class:list={['topbar', { over: overHero }]}>
       <div class="container bar">
         <a class="brand" href={href(lang)} aria-label={`${TEAM.displayName} – ${t('nav.home')}`}>
           <img src={url('logo.svg')} width="40" height="40" alt="" />
@@ -230,6 +232,21 @@ const moreActive = secondary.some(([, key]) => key === active);
       </div>
       <div class="band" aria-hidden="true"></div>
     </header>
+    {overHero && (
+      <script is:inline>
+        // Menu on the photo (light text, no bar) while the page is at the top; the normal bar once you scroll.
+        (function () {
+          var bar = document.querySelector('.topbar'), root = document.documentElement, wide = matchMedia('(min-width: 960px)');
+          function set() {
+            bar.classList.toggle('on-photo', wide.matches && scrollY < 60 && !root.classList.contains('gameday'));
+          }
+          set();
+          addEventListener('scroll', set, { passive: true });
+          wide.addEventListener('change', set);
+          new MutationObserver(set).observe(root, { attributes: true, attributeFilter: ['class'] });
+        })();
+      </script>
+    )}
     <GameDayBar lang={lang} />
 
     <main id="main" class="container" data-pagefind-body>
@@ -378,6 +395,22 @@ const moreActive = secondary.some(([, key]) => key === active);
     background: rgba(var(--bg-rgb), 0.82);
     backdrop-filter: saturate(160%) blur(14px);
     -webkit-backdrop-filter: saturate(160%) blur(14px);
+  }
+  .topbar.over {
+    transition: background-color 0.25s;
+  }
+  .topbar.on-photo {
+    background: transparent;
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+  .topbar.on-photo .band {
+    opacity: 0;
+  }
+  .topbar.on-photo .desk-nav > a,
+  .topbar.on-photo .dd > a,
+  .topbar.on-photo .theme {
+    color: var(--text);
   }
   .bar {
     height: var(--topbar-h);

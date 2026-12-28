@@ -2,7 +2,6 @@
 import Base from '../../layouts/Base.astro';
 import VideoEmbed from '../../components/VideoEmbed.astro';
 import Team from '../../components/Team.astro';
-import DataCredit from '../../components/DataCredit.astro';
 import { type Lang, langPaths, useT, href, formatDate } from '../../i18n/index.ts';
 import { highlights, ourGames, opponent, ourScore, resultCode, resultClass, playerSlug } from '../../lib/data.ts';
 import { TEAM } from '../../config/team.ts';
@@ -25,7 +24,7 @@ const creditSlug = playerSlug(TEAM.youtube.creditPlayerId) ?? '';
 const [introBefore, introAfter = ''] = t('highlights.intro').split('{name}');
 ---
 
-<Base lang={lang} title={t('highlights.title')} path="highlights/" active="nav.highlights" description={lang === 'de'
+<Base lang={lang} title={t('highlights.title')} path="highlights/" active="nav.highlights" leagueData description={lang === 'de'
     ? 'Video-Highlights der EHC Muskrats aus der Wiener Landesliga 4: Tore und Spielszenen aus jedem Spiel.'
     : 'EHC Muskrats video highlights from the Wiener Landesliga 4: goals and game action from every game.'}>
   <header class="page-head">
@@ -84,9 +83,7 @@ const [introBefore, introAfter = ''] = t('highlights.intro').split('{name}');
       );
     })
   }
-  <p class="small dim consent">{t('game.consent')} <a href={href(lang, 'privacy/')}>{lang === 'de' ? 'Datenschutz' : 'Privacy'}</a></p>
-  <DataCredit lang={lang} video />
-</Base>
+  <p class="small dim consent">{t('game.consent')} <a href={href(lang, 'privacy/')}>{lang === 'de' ? 'Datenschutz' : 'Privacy'}</a></p></Base>
 
 <style>
   .feature {

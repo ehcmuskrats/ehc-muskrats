@@ -4,7 +4,6 @@
 // ranks, search with highlight (last search remembered in this browser). Server-rendered sorted by points so it
 // works without JavaScript; the script re-sorts, re-ranks and switches phase in place.
 import Base from '../../../layouts/Base.astro';
-import DataCredit from '../../../components/DataCredit.astro';
 import Abbr from '../../../components/Abbr.astro';
 import { type Lang, langPaths, href, formatNumber } from '../../../i18n/index.ts';
 import { derived } from '../../../lib/data.ts';
@@ -108,9 +107,7 @@ const cols = [
     {de
       ? `Tippe auf eine Spaltenüberschrift zum Sortieren. GP zählt jedes Spiel, auch im Tor. PTS/GP = Punkte pro Spiel, gewertet ab ${PPG_MIN_GP} Spielen. Gleiche Werte teilen sich einen Rang.`
       : `Tap a column header to sort. GP counts every game, including in net. PTS/GP = points per game, ranked from ${PPG_MIN_GP} games. Equal values share a rank.`}
-  </p>
-  <DataCredit lang={lang} />
-</Base>
+  </p></Base>
 
 <script>
   type Phase = 'all' | 'regular' | 'playoffs';

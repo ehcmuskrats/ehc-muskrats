@@ -177,7 +177,19 @@ const tag = label.replace(/^20/, '').replace('/20', '/');
     align-self: stretch;
     gap: 10px;
     padding-top: 16px;
-    background: var(--stripes-h) top / 100% 4px no-repeat; /* the team's three colours */
+  }
+  /* The two teams' colours meet in the middle. */
+  .head::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 50%;
+    height: 4px;
+    background: var(--stripes-h);
+  }
+  .head.r::before {
+    left: 50%;
   }
   .head.r {
     grid-column: 3;

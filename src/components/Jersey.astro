@@ -1,0 +1,99 @@
+---
+// The back of our blue jersey, drawn from photos of the real one: narrow white shoulders with an orange edge, sleeves with
+// the orange/white/black bands and the orange hem with one white stripe. Name in Aldrich and number in Russo One, the
+// closest free fonts to the lettering on the jersey. The number is stretched a little, as on the original.
+import '@fontsource/aldrich/latin-400.css';
+import '@fontsource/russo-one/latin-400.css';
+
+interface Props {
+  /** Unique on the page (used for the clip paths). */
+  id: string;
+  name: string;
+  number?: number | string | null;
+}
+const { id, name, number } = Astro.props;
+const text = name.toLocaleUpperCase('de');
+// Long names (Schobesberger) get smaller letters, like on the real jerseys.
+const size = Math.min(27, 208 / (text.length * 0.7));
+const body = 'M137 9C112 14 84 17 64 23L58 112V291H282V112L276 23C256 17 228 14 203 9C190 20 150 20 137 9Z';
+const sleeve = 'M66 22C46 27 36 42 30 66L1 232L45 243L72 128Z';
+---
+
+<svg class="jersey" viewBox="0 0 340 296" aria-hidden="true">
+  <defs>
+    <clipPath id={`${id}-s`}><path d={sleeve}></path></clipPath>
+    <clipPath id={`${id}-b`}><path d={body}></path></clipPath>
+    <g id={`${id}-sl`} clip-path={`url(#${id}-s)`}>
+      <path class="blue" d={sleeve}></path>
+      <g transform="rotate(12 40 120)">
+        <rect class="orange" x="-30" y="118" width="140" height="82"></rect>
+        <rect class="white" x="-30" y="158" width="140" height="10"></rect>
+        <rect class="black" x="-30" y="177" width="140" height="10"></rect>
+      </g>
+      <path class="white" d="M0 0H90V47C66 47 50 45 30 36Z"></path>
+      <path class="trim" d="M90 47C66 47 50 45 28 35"></path>
+    </g>
+  </defs>
+  <use href={`#${id}-sl`}></use>
+  <use href={`#${id}-sl`} transform="matrix(-1 0 0 1 340 0)"></use>
+  <g clip-path={`url(#${id}-b)`}>
+    <path class="blue" d={body}></path>
+    <rect class="white" x="50" y="0" width="240" height="47"></rect>
+    <path class="trim" d="M50 47H290"></path>
+    <rect class="orange" x="50" y="235" width="240" height="60"></rect>
+    <rect class="white" x="50" y="242" width="240" height="8"></rect>
+  </g>
+  <path class="collar" d="M138 9C152 21 188 21 202 9"></path>
+  <path class="seam" d="M64 48L58 112V232M276 48L282 112V232"></path>
+  <text class="name" x="170" y="83" text-anchor="middle" font-size={size.toFixed(1)}>{text}</text>
+  {number != null && number !== '' && (
+    <text class="no" transform="translate(170 209) scale(1 1.14)" text-anchor="middle" font-size="128">{number}</text>
+  )}
+</svg>
+
+<style>
+  .jersey {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+  .blue {
+    fill: var(--brand-blue);
+  }
+  .orange {
+    fill: var(--orange);
+  }
+  .white {
+    fill: #fff;
+  }
+  .black {
+    fill: #1c1c1c;
+  }
+  .trim,
+  .collar,
+  .seam {
+    fill: none;
+    stroke: var(--orange);
+    stroke-width: 6;
+  }
+  .collar {
+    stroke: var(--brand-blue);
+    stroke-width: 10;
+  }
+  .seam {
+    stroke: #1c1c1c;
+    stroke-width: 1.2;
+    opacity: 0.45;
+  }
+  text {
+    fill: var(--orange);
+  }
+  .name {
+    font-family: 'Aldrich', var(--display);
+    stroke: var(--orange);
+    stroke-width: 0.7;
+  }
+  .no {
+    font-family: 'Russo One', var(--display);
+  }
+</style>

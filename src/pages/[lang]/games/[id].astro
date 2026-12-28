@@ -3,7 +3,6 @@ import Base from '../../../layouts/Base.astro';
 import { roundName } from '../../../i18n/rounds.ts';
 import Team from '../../../components/Team.astro';
 import VideoEmbed from '../../../components/VideoEmbed.astro';
-import DataCredit from '../../../components/DataCredit.astro';
 import MatchPreview from '../../../components/MatchPreview.astro';
 import GameHero from '../../../components/GameHero.astro';
 import ScoreGraph from '../../../components/ScoreGraph.astro';
@@ -417,8 +416,6 @@ const sections = game
       </>
     )
   }
-
-  <DataCredit lang={lang} video={!!video} />
 </Base>
 
 <script>
@@ -682,7 +679,6 @@ const sections = game
   .h2h-head {
     display: grid;
     grid-template-columns: 1fr 1fr;
-    gap: 6px;
     font: 800 1rem/1 var(--display);
   }
   /* Each side starts with that team's three colours. */

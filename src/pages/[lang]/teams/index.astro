@@ -3,7 +3,6 @@ import { teamStripes } from '../../../lib/team-colors.ts';
 // Opponents index (#16, #22 "rivalry records"): every team we have played, with the all-time head-to-head.
 import Base from '../../../layouts/Base.astro';
 import Team from '../../../components/Team.astro';
-import DataCredit from '../../../components/DataCredit.astro';
 import { type Lang, langPaths, href, formatNumber } from '../../../i18n/index.ts';
 import { currentSeasonId } from '../../../lib/data.ts';
 import { opponents, headToHead, tally } from '../../../lib/teams.ts';
@@ -113,9 +112,7 @@ const most = [...rows].sort((a, b) => b.t.gp - a.t.gp)[0];
     {de
       ? '% = Punktequote aus unserer Sicht (Sieg 1, Unentschieden ½). Punkt = diese Saison in der Liga.'
       : '% = our win rate (win 1, tie ½). Dot = in the league this season.'}
-  </p>
-  <DataCredit lang={lang} />
-</Base>
+  </p></Base>
 
 <style>
   .hl {

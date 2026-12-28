@@ -3,7 +3,6 @@ import Base from '../../../layouts/Base.astro';
 import { roundName } from '../../../i18n/rounds.ts';
 import Team from '../../../components/Team.astro';
 import SeasonPicker from '../../../components/SeasonPicker.astro';
-import DataCredit from '../../../components/DataCredit.astro';
 import Abbr from '../../../components/Abbr.astro';
 import RecordCards from '../../../components/RecordCards.astro';
 import AllTimeBoards from '../../../components/AllTimeBoards.astro';
@@ -528,9 +527,7 @@ const tabs = [
         </div>
       </>
     )
-  }
-  <DataCredit lang={lang} />
-</Base>
+  }</Base>
 
 <style>
   .controls {

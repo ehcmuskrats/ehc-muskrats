@@ -5,6 +5,7 @@ import { type Lang, href } from '../i18n/index.ts';
 import { posCode } from '../i18n/abbr.ts';
 import { playerSlug } from '../lib/data.ts';
 import { isOurTeam } from '../config/team.ts';
+import Jersey from './Jersey.astro';
 import type { Game } from '../types/models.ts';
 
 interface Props {
@@ -31,21 +32,15 @@ const top = game.skaters[us]
           const Tag = slug ? 'a' : 'div';
           return (
             <li>
-              <Tag class="card" href={slug ? href(lang, `players/${slug}/`) : undefined} style={`--len:${Math.max(5, s.player.last.length)}`}>
-                <span class="yoke">
-                  <span>{s.player.first}</span>
+              <Tag class="card" href={slug ? href(lang, `players/${slug}/`) : undefined}>
+                <span class="top">
+                  <span class="rank tnum">{i + 1}</span>
+                  <span class="first">{s.player.first}</span>
                   {s.position && <span class="pos">{posCode(s.position)}</span>}
                 </span>
-                <span class="back">
-                  <svg class="corners" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
-                    <path d="M0 0V100H30ZM100 0V100H70Z" />
-                    <path class="edge" d="M0 0 30 100M100 0 70 100" />
-                  </svg>
-                  <span class="last">{s.player.last}</span>
-                  <span class="num" aria-hidden="true">{s.player.number ?? ''}</span>
-                </span>
+                <span class="visually-hidden">{s.player.last}</span>
+                <span class="shirt"><Jersey id={`j${i}`} name={s.player.last} number={s.player.number} /></span>
                 <span class="foot">
-                  <span class="rank tnum">{i + 1}</span>
                   {(
                     [
                       ['G', s.g],
@@ -88,99 +83,44 @@ const top = game.skaters[us]
     flex: 0 0 min(76%, 290px);
     scroll-snap-align: start;
   }
-  /* The back of our jerseys, with the cut of the home one: corners in the colour of the stat strip, edged in orange,
-     so the jersey tapers into the numbers below. Only the logo blue, white, black and orange.
-     Dark mode: blue body, orange name and number. Light mode: the white home jersey. */
   .card {
-    --top: #fff;
-    --body: var(--brand-blue);
-    --name: var(--orange);
-    --num: var(--orange);
-    --num-edge: 0;
-    --strip: #1c1c1c;
-    container-type: inline-size;
+    position: relative; /* keeps the hidden name inside the swipeable row */
     display: flex;
     flex-direction: column;
     height: 100%;
-    background: var(--body);
-    color: #fff;
+    background: var(--panel-2);
+    color: var(--text);
     text-decoration: none;
-    overflow: hidden;
   }
-  :global(html[data-theme='light']) .card {
-    --top: var(--brand-blue);
-    --body: #fff;
-    --name: var(--brand-blue);
-    --num: var(--brand-blue);
-    --num-edge: 8px;
-    --strip: var(--brand-blue);
-  }
-  .yoke {
+  .top {
     display: flex;
-    justify-content: space-between;
+    align-items: baseline;
     gap: 0.6rem;
-    padding: 0.7rem 0.9rem 0;
-    color: var(--top);
+    padding: 0.7rem 0.9rem 0.6rem;
+  }
+  .rank {
+    font: 800 1.7rem/1 var(--display);
+    color: var(--accent-text);
+  }
+  .first {
+    flex: 1;
     font-weight: 700;
     font-size: 0.95rem;
   }
   .pos {
-    font: 800 1.05rem/1.4 var(--display);
+    font: 800 1.05rem/1 var(--display);
   }
-  .back {
-    position: relative;
-    flex: 1;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    padding: 0.5rem 0.9rem 34px;
-  }
-  .corners {
-    position: absolute;
-    left: 0;
-    bottom: 0;
+  .shirt {
     width: 100%;
-    height: 112px;
-    fill: var(--strip);
-  }
-  .corners .edge {
-    fill: none;
-    stroke: var(--orange);
-    stroke-width: 7px;
-    vector-effect: non-scaling-stroke;
-  }
-  .last {
-    position: relative;
-    display: flex;
-    align-items: center;
-    height: 2.7rem;
-    /* Fits the longest names (Schobesberger) on one line: about half an em per capital letter. */
-    font: 800 min(2.7rem, calc((100cqw - 1.8rem) / (var(--len) * 0.5))) / 1 var(--display);
-    letter-spacing: 0.02em;
-    text-transform: uppercase;
-    white-space: nowrap;
-    color: var(--name);
-  }
-  .num {
-    position: relative;
-    min-height: 7.4rem;
-    margin-right: -0.05em;
-    font: 800 9.6rem/0.77 var(--display);
-    letter-spacing: 0.05em;
-    color: var(--num);
-    paint-order: stroke fill;
-    -webkit-text-stroke: var(--num-edge) var(--orange);
+    max-width: 330px;
+    margin: 0 auto;
+    padding: 0 0.6rem;
   }
   .foot {
     display: grid;
-    grid-template-columns: 3.4rem repeat(4, 1fr);
-    background: var(--strip);
-  }
-  .rank {
-    display: grid;
-    place-items: center;
-    font: 800 1.9rem/1 var(--display);
-    color: var(--orange);
+    grid-template-columns: repeat(4, 1fr);
+    margin-top: 0.7rem;
+    border-top: 1px solid var(--line-strong);
   }
   .st {
     display: flex;
@@ -192,15 +132,15 @@ const top = game.skaters[us]
   .k {
     font: 700 0.78rem/1 var(--display);
     letter-spacing: 0.08em;
-    color: #fff;
+    color: var(--muted);
   }
   .v {
     font: 800 1.7rem/0.95 var(--display);
   }
   @media (hover: hover) {
-    a.card:hover .last {
+    a.card:hover .first {
       text-decoration: underline;
-      text-decoration-thickness: 3px;
+      text-decoration-thickness: 2px;
       text-underline-offset: 4px;
     }
   }

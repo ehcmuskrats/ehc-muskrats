@@ -3,7 +3,6 @@ import Base from '../../../layouts/Base.astro';
 import { roundName } from '../../../i18n/rounds.ts';
 import Team from '../../../components/Team.astro';
 import SeasonPicker from '../../../components/SeasonPicker.astro';
-import DataCredit from '../../../components/DataCredit.astro';
 import Abbr from '../../../components/Abbr.astro';
 import { type Lang, LANGS, useT, href } from '../../../i18n/index.ts';
 import { ourSeasons, currentSeasonId, season as getSeason, ourGames, games as reports } from '../../../lib/data.ts';
@@ -182,8 +181,6 @@ const regularDiv = s?.standings.find((x) => s.info.divisions.find((d) => d.id ==
       </section>
     )
   }
-
-  <DataCredit lang={lang} />
 </Base>
 
 <style>

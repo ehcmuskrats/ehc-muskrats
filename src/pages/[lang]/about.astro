@@ -3,7 +3,6 @@
 // season-by-season timeline. Everything except the story text is computed from WEHV data.
 import Base from '../../layouts/Base.astro';
 import { roundName } from '../../i18n/rounds.ts';
-import DataCredit from '../../components/DataCredit.astro';
 import { type Lang, langPaths, useT, href, url } from '../../i18n/index.ts';
 import { SITE } from '../../config/site.ts';
 import { TEAM } from '../../config/team.ts';
@@ -159,8 +158,6 @@ const cards = [
       }
     </ol>
   </section>
-
-  <DataCredit lang={lang} />
 </Base>
 
 <script>

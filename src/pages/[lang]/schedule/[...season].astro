@@ -3,7 +3,6 @@ import { roundName } from '../../../i18n/rounds.ts';
 import Base from '../../../layouts/Base.astro';
 import GameList from '../../../components/GameList.astro';
 import SeasonPicker from '../../../components/SeasonPicker.astro';
-import DataCredit from '../../../components/DataCredit.astro';
 import VideoEmbed from '../../../components/VideoEmbed.astro';
 import CalendarButton from '../../../components/CalendarButton.astro';
 import SeasonSummary from '../../../components/SeasonSummary.astro';
@@ -208,8 +207,6 @@ const looseRound = dated.filter((g) => g.playoff && !inSeries.has(g.id));
       </section>
     )
   }
-
-  <DataCredit lang={lang} video={seasonVideos.length > 0} />
 </Base>
 
 <script>

@@ -52,23 +52,23 @@ const iconPaths: Record<string, string> = {
 
 <section class="dash" aria-label={de ? 'Leistungsübersicht' : 'Performance overview'}>
   <div class="dash-grid">
+    {
+      views.length > 1 && (
+        <div class="season-bar">
+          <label for={`dash-season-${p.id}`} class="visually-hidden">
+            {t(lang, 'common.seasonPicker')}
+          </label>
+          <select id={`dash-season-${p.id}`} data-dash-season>
+            {views.map((v, i) => (
+              <option value={v.sid} selected={i === 0}>
+                {t(lang, 'common.season')} {seasonLabel(v.sid)}
+              </option>
+            ))}
+          </select>
+        </div>
+      )
+    }
     <div class="main-col">
-      {
-        views.length > 1 && (
-          <div class="season-bar">
-            <label for={`dash-season-${p.id}`} class="visually-hidden">
-              {t(lang, 'common.seasonPicker')}
-            </label>
-            <select id={`dash-season-${p.id}`} data-dash-season>
-              {views.map((v, i) => (
-                <option value={v.sid} selected={i === 0}>
-                  {t(lang, 'common.season')} {seasonLabel(v.sid)}
-                </option>
-              ))}
-            </select>
-          </div>
-        )
-      }
       {views.map((v, vi) => {
         const datasets = datasetsFor(v);
         return (
@@ -341,6 +341,9 @@ const iconPaths: Record<string, string> = {
   }
   .season-view[hidden] {
     display: none;
+  }
+  .season-bar {
+    grid-column: 1 / -1; /* own row, so the facts start level with the numbers */
   }
   .season-bar select {
     min-height: 40px;
