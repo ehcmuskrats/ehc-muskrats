@@ -5,7 +5,7 @@ import { url } from '../i18n/index.ts';
 import { TEAM } from '../config/team.ts';
 import { SITE } from '../config/site.ts';
 import { venueFor } from '../config/venues.ts';
-import { teamName } from './data.ts';
+import { teamName, gameImage } from './data.ts';
 import type { GameSummary, TeamRef } from '../types/models.ts';
 
 type Ld = Record<string, unknown>;
@@ -67,7 +67,7 @@ export function gameLd(g: GameSummary, site: URL | undefined, pageUrl: string, h
       lang === 'de'
         ? `${teamName(g.home)} gegen ${teamName(g.away)} in der ${TEAM.leagueName}. Eintritt frei.`
         : `${teamName(g.home)} vs ${teamName(g.away)} in the ${TEAM.leagueName}. Free entry.`,
-    image: abs(site, url('og-image.png')),
+    image: abs(site, url(gameImage(g).path)),
     offers: { '@type': 'Offer', price: 0, priceCurrency: 'EUR', availability: 'https://schema.org/InStock', url: abs(site, pageUrl), validFrom: `${g.season.slice(0, 4)}-09-01` },
     performer: teams,
     eventStatus: 'https://schema.org/EventScheduled',
@@ -85,7 +85,7 @@ export function gameLd(g: GameSummary, site: URL | undefined, pageUrl: string, h
   };
 }
 
-export function articleLd(a: { title: string; summary: string; date: Date; pageUrl: string }, site: URL | undefined, homeUrl: string, lang: Lang): Ld {
+export function articleLd(a: { title: string; summary: string; date: Date; pageUrl: string; image?: string }, site: URL | undefined, homeUrl: string, lang: Lang): Ld {
   return {
     '@type': 'NewsArticle',
     headline: a.title,
@@ -93,7 +93,7 @@ export function articleLd(a: { title: string; summary: string; date: Date; pageU
     datePublished: a.date.toISOString(),
     inLanguage: lang === 'de' ? 'de-AT' : 'en',
     url: abs(site, a.pageUrl),
-    image: abs(site, url('og-image.png')),
+    image: abs(site, url(a.image ?? 'og-image.png')),
     author: { '@id': `${abs(site, homeUrl)}#team` },
     publisher: { '@id': `${abs(site, homeUrl)}#team` },
   };

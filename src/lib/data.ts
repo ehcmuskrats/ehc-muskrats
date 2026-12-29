@@ -119,6 +119,13 @@ export function hasGamePage(g: GameSummary): boolean {
   return g.season === currentSeasonId && g.status === 'scheduled' && g.date != null;
 }
 
+/** Share image of a game page (src/pages/og). The score in the address makes WhatsApp fetch it again after the game. */
+export function gameImage(g: GameSummary): { path: string; alt: string } {
+  const score = g.homeScore != null && g.status !== 'scheduled' ? ` ${g.homeScore}:${g.awayScore}` : '';
+  const v = score ? score.trim().replace(':', '-') : `${g.date ?? ''}-${(g.time ?? '').replace(':', '')}`;
+  return { path: `og/${g.id}.png?v=${v}`, alt: `${teamName(g.home)} – ${teamName(g.away)}${score}` };
+}
+
 export function ourGames(seasonId?: SeasonId): GameSummary[] {
   const list = (seasonId ? seasons.filter((s) => s.info.id === seasonId) : seasons).flatMap((s) => s.games);
   return list.filter(isOurGame);

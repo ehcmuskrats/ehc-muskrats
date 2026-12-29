@@ -6,7 +6,7 @@ import Team from '../../../components/Team.astro';
 import VideoEmbed from '../../../components/VideoEmbed.astro';
 import { type Lang, LANGS, useT, href, formatDate } from '../../../i18n/index.ts';
 import { newsFor, newsSlug, newsItems, type NewsItem } from '../../../lib/news.ts';
-import { games, highlightFor } from '../../../lib/data.ts';
+import { games, highlightFor, gameImage } from '../../../lib/data.ts';
 
 export async function getStaticPaths() {
   const out = [];
@@ -45,7 +45,8 @@ if (post?.data.translationKey) {
   active="nav.news"
   leagueData={!!game}
   ogType="article"
-  jsonLd={[articleLd({ title: item.title, summary: item.summary ?? '', date: item.date, pageUrl: href(lang, `news/${item.slug}/`) }, Astro.site, href(lang), lang)]}
+  ogImage={game ? gameImage(game) : undefined}
+  jsonLd={[articleLd({ title: item.title, summary: item.summary ?? '', date: item.date, pageUrl: href(lang, `news/${item.slug}/`), image: game ? gameImage(game).path : undefined }, Astro.site, href(lang), lang)]}
 >
   <article>
     <header class="page-head">

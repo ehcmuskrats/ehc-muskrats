@@ -27,8 +27,10 @@ interface Props {
   noindex?: boolean;
   /** Open Graph type: "website" (default) or "article". */
   ogType?: 'website' | 'article';
+  /** Share image (path under the site root) and what it shows. Default: the club image. */
+  ogImage?: { path: string; alt: string };
 }
-const { lang, title, seoTitle, description, path, leagueData = false, active, overHero = false, jsonLd = [], noindex = false, ogType = 'website' } = Astro.props;
+const { lang, title, seoTitle, description, path, leagueData = false, active, overHero = false, jsonLd = [], noindex = false, ogType = 'website', ogImage } = Astro.props;
 const t = useT(lang);
 // Google cuts titles off at about 60 to 65 characters, so a long headline goes without the club name.
 const withClub = `${title} · ${TEAM.displayName}`;
@@ -151,13 +153,15 @@ const moreActive = secondary.some(([, key]) => key === active);
     <link rel="apple-touch-icon" href={url('apple-touch-icon.png')} />
     <meta property="og:title" content={fullTitle} />
     <meta property="og:description" content={desc} />
-    <meta property="og:image" content={new URL(url('og-image.png'), Astro.site).toString()} />
+    <meta property="og:image" content={new URL(url(ogImage?.path ?? 'og-image.png'), Astro.site).toString()} />
     <meta property="og:locale" content={lang === 'de' ? 'de_AT' : 'en_CA'} />
     <meta property="og:locale:alternate" content={lang === 'de' ? 'en_CA' : 'de_AT'} />
     <meta property="og:type" content={ogType} />
     <meta property="og:url" content={canonical} />
     <meta property="og:site_name" content={TEAM.displayName} />
-    <meta property="og:image:alt" content={`${TEAM.displayName} Logo`} />
+    <meta property="og:image:alt" content={ogImage?.alt ?? `${TEAM.displayName} Logo`} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
     <meta name="twitter:card" content="summary_large_image" />
     <script type="application/ld+json" set:html={ld} />
   </head>

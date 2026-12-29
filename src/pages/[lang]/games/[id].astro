@@ -12,7 +12,7 @@ import PlayerName from '../../../components/PlayerName.astro';
 import Abbr from '../../../components/Abbr.astro';
 import { type Lang, LANGS, useT, href, formatDate, formatNumber, mmss } from '../../../i18n/index.ts';
 import { abbr, posCode } from '../../../i18n/abbr.ts';
-import { ourGames, games, side, teamName, highlightFor, columns, hasGamePage } from '../../../lib/data.ts';
+import { ourGames, games, side, teamName, highlightFor, columns, hasGamePage, gameImage } from '../../../lib/data.ts';
 import { recapLink } from '../../../lib/news.ts';
 import { penaltyLabel } from '../../../config/penalties.ts';
 import { isOurTeam } from '../../../config/team.ts';
@@ -98,7 +98,7 @@ const sections = game
   : [];
 ---
 
-<Base lang={lang} title={title} seoTitle={seoTitle} description={metaDesc} jsonLd={ld} path={`games/${g.id}/`} active="nav.schedule" leagueData>
+<Base lang={lang} title={title} seoTitle={seoTitle} description={metaDesc} jsonLd={ld} path={`games/${g.id}/`} ogImage={gameImage(summary)} active="nav.schedule" leagueData>
   <h1 class="visually-hidden">{title}</h1>
   <GameHero lang={lang} game={g} />
 

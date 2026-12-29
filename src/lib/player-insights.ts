@@ -65,6 +65,9 @@ export function playerInsights(p: PlayerProfile, lang: Lang, sid?: string) {
 
   // ---------- chart: last 10 games ----------
   const recentSrc = (isGoalie ? goalieLog : skaterLog).slice(-10);
+  // Early in a season the last ten games reach back into an earlier one: the chart says since when.
+  const oldest = recentSrc[0]?.season;
+  const recentSince = isLatest && oldest && oldest !== focus ? oldest.replace('-', '/') : null;
   const recent: ChartBar[] = recentSrc.map((g) => ({
     label: g.opponent.short || teamName(g.opponent).slice(0, 3),
     sub: g.date ? `${g.date.slice(8, 10)}.${g.date.slice(5, 7)}.` : '',
@@ -96,13 +99,13 @@ export function playerInsights(p: PlayerProfile, lang: Lang, sid?: string) {
     ? [
         { k: 'GP', v: String(cur?.goalieGp ?? 0), sub: cur ? shortSeason(cur.season) : '', accent: false },
         { k: 'GAA', v: fmt(cur?.gaa ?? null), sub: cur ? shortSeason(cur.season) : '', accent: true },
-        { k: 'L5 GA', v: String(goalieLog.slice(-5).reduce((n, g) => n + g.goalie!.ga, 0)), sub: L('letzte 5', 'last 5'), accent: false },
+        { k: 'GA', v: String(cur?.ga ?? 0), sub: cur ? shortSeason(cur.season) : '', accent: false },
         { k: L('KARRIERE', 'CAREER'), v: String(p.career.goalieGp), sub: 'GP', accent: false },
       ]
     : [
         { k: 'PTS', v: String(cur?.p ?? 0), sub: cur ? shortSeason(cur.season) : '', accent: true },
         { k: 'PTS/GP', v: cur && cur.gp ? fmt(cur.p / cur.gp) : '–', sub: cur ? shortSeason(cur.season) : '', accent: false },
-        { k: 'L5 PTS', v: String(sum(last5, pts)), sub: L('letzte 5', 'last 5'), accent: false },
+        { k: 'L5 PTS', v: String(sum(last5, pts)), sub: last5[0] && last5[0].season !== last5.at(-1)!.season ? L(`letzte 5 seit ${shortSeason(last5[0].season)}`, `last 5 since ${shortSeason(last5[0].season)}`) : L('letzte 5', 'last 5'), accent: false },
         { k: L('SERIE', 'STREAK'), v: String(streak), sub: L('Spiele mit Punkt', 'games with a point'), accent: streak >= 3 },
         { k: L('KARRIERE', 'CAREER'), v: String(p.career.p), sub: 'PTS', accent: false },
       ];
@@ -383,7 +386,7 @@ export function playerInsights(p: PlayerProfile, lang: Lang, sid?: string) {
   facts.push(...historyFacts(p, lang), ...crazyFacts(p, lang));
 
   facts.sort((a, b) => b.weight - a.weight);
-  return { tiles, recent, seasonBars, splits, facts, isGoalie };
+  return { tiles, recent, recentSince, seasonBars, splits, facts, isGoalie };
 }
 
 /**

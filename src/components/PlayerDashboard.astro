@@ -84,15 +84,16 @@ const iconPaths: Record<string, string> = {
       </div>
       <div class="chart-panel" data-chart data-metric={defaultMetric} data-scope="recent">
         <div class="chart-head">
-          <div class="seg metric-seg" role="group" aria-label={de ? 'Statistik' : 'Stat'}>
-            {
-              metrics.map((m, i) => (
+          {/* Goalies only have goals against, so there is nothing to switch. */}
+          {metrics.length > 1 && (
+            <div class="seg metric-seg" role="group" aria-label={de ? 'Statistik' : 'Stat'}>
+              {metrics.map((m, i) => (
                 <button type="button" data-metric-btn={m.k} aria-pressed={i === 0 ? 'true' : 'false'}>
                   {m.label}
                 </button>
-              ))
-            }
-          </div>
+              ))}
+            </div>
+          )}
           {
             ins.seasonBars.length > 1 && (
               <div class="seg scope-seg" role="group" aria-label={de ? 'Zeitraum' : 'Range'}>
@@ -115,8 +116,8 @@ const iconPaths: Record<string, string> = {
                   {d.scope === 'recent'
                     ? vi === 0
                       ? de
-                        ? 'letzte 10 Spiele'
-                        : 'last 10 games'
+                        ? `letzte ${d.bars.length} Spiele${v.ins.recentSince ? ` seit ${v.ins.recentSince}` : ''}`
+                        : `last ${d.bars.length} games${v.ins.recentSince ? ` since ${v.ins.recentSince}` : ''}`
                       : `${de ? 'Saison' : 'season'} ${seasonLabel(v.sid)}`
                     : de
                       ? 'pro Saison'

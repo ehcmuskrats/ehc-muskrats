@@ -11,6 +11,7 @@ import { isOurTeam } from '../config/team.ts';
 import { slug as slugify } from './teams.ts';
 import { recapStory } from './recap-story.ts';
 import { headlines } from './headlines.ts';
+import { teaser } from './teaser.ts';
 
 const quoteFiles = import.meta.glob<Record<string, { de?: string; en?: string; by?: string }>>('/data/recap-quotes.json', {
   eager: true,
@@ -202,6 +203,7 @@ export function autoRecaps(lang: Lang): Recap[] {
         used.push(pick.angle);
         r.title = pick.title;
       }
+      r.summary = teaser(g, lang, r.title) || r.summary;
       return r;
     })
     .filter((r): r is Recap => !!r)

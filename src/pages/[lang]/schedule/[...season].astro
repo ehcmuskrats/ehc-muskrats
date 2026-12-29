@@ -27,6 +27,8 @@ const heading = past ? `${t('common.season')} ${seasonId.replace('-', '/')}` : t
 const games = sortByDate(ourGames(seasonId));
 const dated = games.filter((g) => g.date);
 const tbd = games.filter((g) => !g.date && g.status !== 'final');
+// The next game goes on top, so nobody has to scroll past the played ones.
+const nextGame = past ? undefined : dated.find((g) => g.status !== 'final' && (g.timestamp ?? 0) > Date.now() - 3 * 3_600_000);
 const seasonVideos = highlights.items.filter((h) => !h.gameId && h.status === 'not-a-game' && h.season === seasonId);
 // Season record line
 const rec = { W: 0, L: 0, T: 0 };
@@ -92,6 +94,15 @@ const looseRound = dated.filter((g) => g.playoff && !inSeries.has(g.id));
   </header>
 
   <SeasonPicker lang={lang} section="schedule" seasons={ourSeasons.map((x) => x.info.id)} current={seasonId} />
+
+  {
+    nextGame && (
+      <section class="next" aria-labelledby="h-next" data-next>
+        <h2 id="h-next" class="eyebrow">{t('home.nextGame')}</h2>
+        <GameList lang={lang} games={[nextGame]} />
+      </section>
+    )
+  }
 
   <SeasonSummary lang={lang} season={seasonId} />
 
@@ -220,6 +231,7 @@ const looseRound = dated.filter((g) => g.playoff && !inSeries.has(g.id));
   function apply() {
     let visible = 0;
     document.querySelectorAll<HTMLElement>('[data-games] > li').forEach((li) => {
+      if (li.closest('[data-next]')) return; // the next game always stays on top
       const ok =
         (state.status === 'all' || li.dataset.status === state.status) &&
         (state.phase === 'all' || li.dataset.phase === state.phase);
@@ -252,6 +264,15 @@ const looseRound = dated.filter((g) => g.playoff && !inSeries.has(g.id));
 </script>
 
 <style>
+  .next {
+    margin: 1.4rem 0 1.6rem;
+  }
+  .next h2 {
+    margin-bottom: 0.6rem;
+  }
+  .next :global([data-games] > li) {
+    border-bottom: 0;
+  }
   .cal-row {
     margin: 0.75rem 0 0.25rem;
   }

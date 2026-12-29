@@ -103,6 +103,7 @@
   color-scheme: light;
   --blue: #2a418b;
   --blue-hi: #4766c4;
+  --accent-text: var(--blue); /* orange on cream is too pale to read, so MUS and ranks are club blue */
   --accent-ink: var(--text);
   --brown: #8a5427;
   --bg: #f7f1e9;
@@ -138,6 +139,7 @@
     color-scheme: light;
     --blue: #2a418b;
     --blue-hi: #4766c4;
+    --accent-text: var(--blue); /* orange on cream is too pale to read, so MUS and ranks are club blue */
     --accent-ink: var(--text);
     --brown: #8a5427;
     --bg: #f7f1e9;
