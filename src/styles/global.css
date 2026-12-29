@@ -4,7 +4,7 @@
    Neutral near-black surfaces (like broadcast graphics); brand colours live in the jersey stripes and orange accents.
    Contrast (WCAG AA) on --bg #0e0e0e / --panel #171717:
      --text #f2f2f2 ≈ 17:1   --muted #a8a8a8 ≈ 7.8:1   --dim #8c8c8c ≈ 5.2:1
-     links are white; hover orange   --orange (#f6a000) ≈ 9:1 (fine as text on dark)
+     links are white; hover orange (blue in light mode)   --orange (#f6a000) ≈ 9:1 (fine as text on dark)
      Yellow buttons use ink text (#111 on #f6a000 ≈ 9:1). */
 
 @import '@fontsource/barlow-condensed/latin-700.css';
@@ -27,7 +27,8 @@
   --ink: #111111;
   /* yellow as text (dark gold in light mode for contrast); text on yellow fills */
   --accent-text: var(--orange); /* large display text: MUS, ranks, records */
-  --accent-ink: var(--orange); /* small accent text; plain text colour in light mode (orange on cream is unreadable small) */
+  --accent-ink: var(--orange); /* small accent text */
+  --accent-hover: var(--orange-hi);
   --on-accent: #111111;
 
   /* theme plumbing: --fg-rgb tints lines/overlays, --hero-* page-head gradients, --pill-* the solid pill buttons */
@@ -104,8 +105,9 @@
   color-scheme: light;
   --blue: #2a418b;
   --blue-hi: #4766c4;
-  --accent-text: var(--blue); /* orange on cream is too pale to read, so MUS and ranks are club blue */
-  --accent-ink: var(--text);
+  --accent-text: var(--blue); /* highlights (text, lines, icons) are blue in light mode, orange in dark mode; filled badges and buttons stay orange */
+  --accent-ink: var(--blue);
+  --accent-hover: var(--blue);
   --brown: #8a5427;
   --bg: #f7f1e9;
   --bg-2: #f2ebe0;
@@ -141,8 +143,9 @@
     color-scheme: light;
     --blue: #2a418b;
     --blue-hi: #4766c4;
-    --accent-text: var(--blue); /* orange on cream is too pale to read, so MUS and ranks are club blue */
-    --accent-ink: var(--text);
+    --accent-text: var(--blue); /* highlights (text, lines, icons) are blue in light mode, orange in dark mode; filled badges and buttons stay orange */
+    --accent-ink: var(--blue);
+  --accent-hover: var(--blue);
     --brown: #8a5427;
     --bg: #f7f1e9;
     --bg-2: #f2ebe0;
@@ -198,6 +201,12 @@
   --pill-bg: #f2f2f2;
   --pill-fg: #0e0e0e;
 }
+/* Light mode keeps its blue highlights on the photo, in a lighter blue that is readable on the dark picture. */
+:root[data-theme='light'] .on-photo {
+  --accent-text: var(--blue-hi);
+  --accent-ink: var(--blue-hi);
+  --accent-hover: var(--blue-hi);
+}
 
 *,
 *::before,
@@ -247,7 +256,7 @@ a {
   text-decoration: none;
 }
 a:hover {
-  color: var(--orange-hi);
+  color: var(--accent-hover);
 }
 /* Links are white; inside running text they're underlined so they still read as links. */
 p a,
@@ -258,10 +267,10 @@ p a,
 }
 p a:hover,
 .prose a:hover {
-  text-decoration-color: var(--orange);
+  text-decoration-color: var(--accent-text);
 }
 :focus-visible {
-  outline: 2px solid var(--orange);
+  outline: 2px solid var(--accent-text);
   outline-offset: 2px;
   border-radius: 6px;
 }
@@ -458,7 +467,7 @@ p {
 @media (hover: hover) {
   a.panel:hover {
     color: var(--text);
-    border-color: var(--orange);
+    border-color: var(--accent-text);
   }
 }
 .stack {

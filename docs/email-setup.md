@@ -1,15 +1,16 @@
-# Club email: office [at] muskrats.at
+# Club email: office@
 
-(Addresses are written with [at] here because this repository is public; bots harvest plain addresses.)
+(Addresses are written without the domain here because this repository is public and bots harvest addresses. The
+domain is always the one of the website.)
 
 How the club inbox works and how to add it to your phone. Set up 2 December 2026.
 
 ## In short
 
-- **office [at] muskrats.at** is the club address. **info [at] muskrats.at** also works and lands in the same inbox.
+- **office@** is the club address. **info@** also works and lands in the same inbox.
 - Everything arrives in one shared **club Gmail account** (ask the Obmann for the address and password). Everyone on the team who
   answers club mail signs in to that account.
-- Replies go out as **EHC Muskrats &lt;office [at] muskrats.at&gt;**, not as the Gmail address.
+- Replies go out as **EHC Muskrats &lt;office@&gt;**, not as the Gmail address.
 - It costs nothing. Limits: 500 incoming and 300 outgoing emails per day, far more than the club needs.
 
 Ask the Obmann or the website person for the password. Don't share it outside the team, and don't change the
@@ -24,7 +25,7 @@ password or the recovery phone without telling the others.
    new phone (a prompt or code on their phone).
 3. Switch between your own and the club inbox with the profile picture.
 
-When you write or reply from the club account, the **From** line already says `office [at] muskrats.at`. Tap the From
+When you write or reply from the club account, the **From** line already says `office@`. Tap the From
 line to check if you're unsure.
 
 ### Outlook app
@@ -52,7 +53,7 @@ account**).
 | Piece | What it does | Where |
 |---|---|---|
 | **ImprovMX** (free) | Forwards office@ and info@ to the club Gmail | app.improvmx.com, signed in with the club Gmail |
-| **Brevo** (free) | Sends mail as office [at] muskrats.at (Gmail "Send mail as" uses Brevo's SMTP) | app.brevo.com, club Gmail login |
+| **Brevo** (free) | Sends mail as office@ (Gmail "Send mail as" uses Brevo's SMTP) | app.brevo.com, club Gmail login |
 | **Gmail** | The shared inbox; office@ is the default sender, replies always from office@ | Settings → Accounts |
 | **INWX** | DNS records for muskrats.at | INWX → Nameserver → muskrats.at |
 

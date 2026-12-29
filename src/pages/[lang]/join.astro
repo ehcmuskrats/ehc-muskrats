@@ -8,7 +8,6 @@ import { type Lang, langPaths, useT, url, href } from '../../i18n/index.ts';
 import { SITE } from '../../config/site.ts';
 import { TEAM } from '../../config/team.ts';
 import { faqLd } from '../../lib/seo.ts';
-import Email from '../../components/Email.astro';
 import ContactForm from '../../components/ContactForm.astro';
 import { derived, currentSeasonId } from '../../lib/data.ts';
 
@@ -16,39 +15,7 @@ export const getStaticPaths = langPaths;
 const lang = Astro.params.lang as Lang;
 const de = lang === 'de';
 const t = useT(lang);
-const email = SITE.contactEmail.trim();
 const hasForm = !!SITE.formAccessKey.trim();
-// "Request your free first practice" opens a ready-made email (no form needed on a static site).
-const trialSubject = de ? 'Probetraining EHC Muskrats' : 'Free first practice with EHC Muskrats';
-const trialBody = (
-  de
-    ? [
-        'Hallo Muskrats,',
-        '',
-        'ich würde gerne zu einem Probetraining kommen.',
-        '',
-        'Name:',
-        'Alter:',
-        'Position (Forward / Defence / Goalie):',
-        'Eishockey-Erfahrung (wie lange, wo):',
-        'Eigene Ausrüstung vorhanden (ja/nein):',
-        '',
-        'Danke!',
-      ]
-    : [
-        'Hi Muskrats,',
-        '',
-        "I'd like to come to a free first practice.",
-        '',
-        'Name:',
-        'Age:',
-        'Position (forward / defence / goalie):',
-        'Hockey experience (how long, where):',
-        'Own equipment (yes/no):',
-        '',
-        'Thanks!',
-      ]
-).join('\n');
 const fee = SITE.membership.feeEur.toLocaleString(de ? 'de-AT' : 'en-CA');
 const season = SITE.membership.season;
 const rink = `${SITE.homeRink}, ${SITE.homeRinkAddress}`;
@@ -96,13 +63,13 @@ const facts = [
 
 const steps = de
   ? [
-      ['Schreib uns', 'Eine kurze E-Mail oder eine Nachricht auf Facebook genügt. Sag uns, wer du bist und wie lange du schon eisläufst oder Eishockey spielst.'],
+      ['Schreib uns', 'Füll das kurze Formular aus oder schick uns eine Nachricht auf Facebook. Sag uns, wer du bist und wie lange du schon eisläufst oder Eishockey spielst.'],
       ['Training ausmachen', 'Wir schicken dir Uhrzeit und Halle. Trainiert wird montagabends in der neuro.io arena.'],
       ['Lern die Muskrats kennen', 'Dein erstes Training ist gratis. Spiel mit und lern das Team kennen.'],
       ['Werde ein Muskrat', 'Wenn es für beide Seiten passt, zahlst du den Saisonbeitrag und holst dir dein Trikot. Die WEHV-Anmeldung erledigt der Verein.'],
     ]
   : [
-      ['Message us', 'A short email or a message on Facebook is enough. Tell us who you are and how long you have been skating or playing hockey.'],
+      ['Message us', 'Fill in the short form or send us a message on Facebook. Tell us who you are and how long you have been skating or playing hockey.'],
       ['Set up a practice', 'We send you the time and the rink. Practice is on Monday evenings at the neuro.io arena.'],
       ['Meet the Muskrats', 'Your first practice is free, so come skate with us and get to know the team.'],
       ['Become a Muskrat', "If it's a good fit for both sides, you pay the season fee and get your jersey. The club handles your WEHV registration."],
@@ -115,7 +82,7 @@ const faq = de
       ['Wie gut muss ich sein?', 'Eislaufen musst du können, das ist die einzige Voraussetzung. Hockey-Erfahrung ist ein Plus, aber kein Muss. Wir spielen in der Einstiegsliga des WEHV, und im Training lernst du dazu und verbesserst deine Skills.'],
       ['Kann ich als Erwachsener in Wien mit Eishockey anfangen?', 'Ja. Bei uns sind auch erwachsene Anfängerinnen und Anfänger willkommen, solange sie eislaufen können. Am besten kommst du zu einem gratis Training vorbei und schaust, ob es dir taugt.'],
       ['Wird mit Bodycheck gespielt?', 'Nein. Die Wiener Landesliga 4 ist eine Non-Contact-Liga. Bodychecks sind also nicht erlaubt, anders als im klassischen Eishockey.'],
-      ['Kann ich zuerst ein Probetraining machen?', 'Ja, das erste Training ist immer gratis. Schreib uns eine E-Mail oder auf Facebook und wir sagen dir, wann und in welcher Halle trainiert wird.'],
+      ['Kann ich zuerst ein Probetraining machen?', 'Ja, das erste Training ist immer gratis. Schick uns das Formular oder schreib uns auf Facebook, und wir sagen dir, wann und in welcher Halle trainiert wird.'],
       ['Welche Ausrüstung brauche ich?', 'Du brauchst deine eigene, komplette Eishockey-Ausrüstung mit Schlittschuhen, Helm, Schützern, Handschuhen und Schläger. Das Teamtrikot kaufst du beim Verein.'],
       ['Was kostet es?', `Der Saisonbeitrag ${season} beträgt EUR ${fee}, inklusive Eiszeit für Training und Ligaspiele und der Anmeldung beim WEHV. Das Trikot kommt extra dazu. Das erste Training ist gratis.`],
       ['Wann und wo ist Training?', `Montagabend in der neuro.io arena (Attemsgasse 1, 1220 Wien, U1 Kagran). Uhrzeit und Halle ändern sich von Woche zu Woche, frag uns nach dem aktuellen Termin.`],
@@ -131,7 +98,7 @@ const faq = de
       ['How good do I need to be?', "Being able to skate is the only requirement. Hockey experience is a plus but not a must. We play in the WEHV's entry-level league, and you'll learn and sharpen your skills in practice."],
       ['Can I start playing ice hockey in Vienna as an adult?', 'Yes. Adult beginners are welcome as long as they can skate. The easiest way to find out if you like it is to come to a free first practice.'],
       ['Is there body checking?', 'No. The Wiener Landesliga 4 is a non-contact league, so body checking is not allowed, unlike in regular ice hockey.'],
-      ['Can I try a practice first?', "Yes, your first practice is always free. Send us an email or a message on Facebook and we'll tell you when and on which rink we practice."],
+      ['Can I try a practice first?', "Yes, your first practice is always free. Send us the form or a message on Facebook and we'll tell you when and on which rink we practice."],
       ['What equipment do I need?', 'You need your own full ice hockey gear, meaning skates, helmet, pads, gloves and a stick. The team jersey is bought from the club.'],
       ['How much does it cost?', `The ${season} season fee is EUR ${fee}, including the ice time for practice and league games and your WEHV league registration. The jersey is extra. Your first practice is free.`],
       ['When and where is practice?', "Monday evenings at the neuro.io arena (Attemsgasse 1, 1220 Vienna, U1 Kagran). Times and rinks change from week to week, so ask us for this week's time."],
@@ -174,20 +141,8 @@ const ld = [faqLd(faq.map(([q, a]) => ({ q, a })))];
         >
         {de ? 'Gratis Probetraining anfragen' : 'Request your free first practice'}
       </a>
-      ) : (
-        <Email class="btn btn-accent btn-block" subject={trialSubject} body={trialBody}>
-        <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
-          ><path d="M3.5 6.5h17v11h-17z" /><path d="M3.5 7l8.5 6.5L20.5 7" /></svg
-        >
-        {de ? 'Gratis Probetraining anfragen' : 'Request your free first practice'}
-      </Email>
-      )}
+      ) : null}
       <a class="btn btn-ghost btn-block" href={TEAM.facebookUrl} rel="noopener">{t('join.facebook')}</a>
-      {email && (
-        <p class="small cta-mail">
-          <Email />
-        </p>
-      )}
     </div>
     <div class="band" aria-hidden="true"></div>
   </section>
@@ -274,27 +229,12 @@ const ld = [faqLd(faq.map(([q, a]) => ({ q, a })))];
           <h2 id="h-anfrage">{de ? 'Anfrage senden' : 'Get in touch'}</h2>
         </div>
         <ContactForm lang={lang} />
-        <p class="small dim alt-contact">
-          {de ? 'Lieber direkt? ' : 'Prefer to write directly? '}
-          <a href={TEAM.facebookUrl} rel="noopener">Facebook</a>
-          {email && (
-            <>
-              {' · '}
-              <Email />
-            </>
-          )}
-        </p>
       </section>
     ) : (
       <section class="contact panel">
         <h2>{t('join.contact')}</h2>
         <p class="muted">{t('join.contactText')}</p>
         <a class="btn btn-brand btn-block" href={TEAM.facebookUrl} rel="noopener">{t('join.facebook')} →</a>
-        {email && (
-          <p class="mail">
-            {t('join.email')}: <Email />
-          </p>
-        )}
       </section>
     )
   }
@@ -331,11 +271,6 @@ const ld = [faqLd(faq.map(([q, a]) => ({ q, a })))];
     margin: 0 auto 1.4rem;
     color: var(--muted);
     font-size: 1.05rem;
-  }
-  .cta-mail {
-    margin: 0.2rem 0 0;
-    color: var(--muted);
-    text-align: center;
   }
   .cta {
     display: grid;
@@ -475,7 +410,7 @@ const ld = [faqLd(faq.map(([q, a]) => ({ q, a })))];
     content: '–';
   }
   .faq summary:focus-visible {
-    outline: 2px solid var(--orange);
+    outline: 2px solid var(--accent-text);
     outline-offset: -2px;
   }
   .faq details p {
@@ -487,9 +422,6 @@ const ld = [faqLd(faq.map(([q, a]) => ({ q, a })))];
   .more {
     margin-top: 0.7rem;
   }
-  .alt-contact {
-    margin-top: 0.7rem;
-  }
   #anfrage {
     scroll-margin-top: 80px;
   }
@@ -498,10 +430,6 @@ const ld = [faqLd(faq.map(([q, a]) => ({ q, a })))];
   }
   .contact h2 {
     margin-bottom: 0.3rem;
-  }
-  .mail {
-    margin: 0.8rem 0 0;
-    text-align: center;
   }
   @media (min-width: 720px) {
     .contact .btn {

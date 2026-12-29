@@ -20,6 +20,7 @@ const L = de
       topics: [
         ['trial', 'Gratis Probetraining'],
         ['question', 'Allgemeine Frage'],
+        ['suggestion', 'Vorschlag oder fehlendes Team'],
         ['sponsor', 'Sponsoring / Partnerschaft'],
       ],
       name: 'Name',
@@ -35,12 +36,13 @@ const L = de
       message: 'Nachricht',
       messageOptional: 'Nachricht (optional)',
       messagePh: 'Erzähl uns kurz etwas über dich.',
+      suggestionPh: 'Was fehlt oder stimmt nicht? Bei einem Team hilft uns der Name und ein Link.',
       choose: 'Bitte wählen',
       send: 'Absenden',
       sending: 'Wird gesendet …',
       ok: 'Danke! Deine Nachricht ist angekommen, wir melden uns bald.',
       err: 'Das hat leider nicht geklappt. Bitte versuch es noch einmal oder schreib uns auf Facebook.',
-      privacy: 'Deine Angaben werden nur zur Beantwortung deiner Anfrage verwendet und per E-Mail an den Verein weitergeleitet. Mehr dazu im',
+      privacy: 'Deine Angaben werden nur zur Beantwortung deiner Anfrage verwendet und über den Dienst Web3Forms per E-Mail an den Verein weitergeleitet. Mehr dazu im',
       privacyLink: 'Datenschutz',
       required: 'Pflichtfeld',
     }
@@ -49,6 +51,7 @@ const L = de
       topics: [
         ['trial', 'Free first practice'],
         ['question', 'General question'],
+        ['suggestion', 'Suggestion or missing team'],
         ['sponsor', 'Sponsoring / partnership'],
       ],
       name: 'Name',
@@ -64,12 +67,13 @@ const L = de
       message: 'Message',
       messageOptional: 'Message (optional)',
       messagePh: 'Tell us a little about yourself.',
+      suggestionPh: "What's missing or wrong? For a team, the name and a link help us most.",
       choose: 'Please choose',
       send: 'Send',
       sending: 'Sending …',
       ok: "Thanks! Your message has arrived, and we'll get back to you soon.",
       err: "Sorry, that didn't work. Please try again or message us on Facebook.",
-      privacy: 'Your details are only used to answer your request and are forwarded to the club by email. More in our',
+      privacy: 'Your details are only used to answer your request and are forwarded to the club by email through the Web3Forms service. More in our',
       privacyLink: 'privacy policy',
       required: 'required',
     };
@@ -156,7 +160,7 @@ const L = de
         <label for="cf-msg" data-msg-label data-opt={L.messageOptional} data-req={L.message}>
           {L.messageOptional}
         </label>
-        <textarea id="cf-msg" name="message" rows="4" placeholder={L.messagePh} />
+        <textarea id="cf-msg" name="message" rows="4" placeholder={L.messagePh} data-ph-trial={L.messagePh} data-ph-suggestion={L.suggestionPh} />
       </div>
 
       <p class="cf-privacy small">
@@ -183,24 +187,28 @@ const L = de
 
     // Trial questions only for trial requests; for everything else the message is required instead.
     const sync = () => {
-      const isTrial = topic.selectedOptions[0]?.dataset.key === 'trial';
+      const picked = topic.selectedOptions[0]?.dataset.key;
+      const isTrial = picked === 'trial';
       trial.hidden = !isTrial;
       trial.disabled = !isTrial;
       msg.required = !isTrial;
       msgLabel.textContent = isTrial ? msgLabel.dataset.opt! : msgLabel.dataset.req!;
+      msg.placeholder = (isTrial ? msg.dataset.phTrial : picked === 'suggestion' ? msg.dataset.phSuggestion : '') ?? '';
     };
     topic.addEventListener('change', sync);
     sync();
 
-    // A link to #anfrage-<topic> preselects the topic (e.g. the "free first practice" button).
-    const pre = location.hash.match(/^#anfrage-(\w+)/)?.[1];
-    if (pre) {
-      const opt = [...topic.options].find((o) => o.dataset.key === pre);
-      if (opt) {
-        topic.value = opt.value;
-        sync();
-      }
-    }
+    // A link to #anfrage-<topic> opens the form with that topic (the guide's "let us know", the "free first practice" button).
+    const preselect = () => {
+      const pre = location.hash.match(/^#anfrage-(\w+)/)?.[1];
+      const opt = pre && [...topic.options].find((o) => o.dataset.key === pre);
+      if (!opt) return;
+      topic.value = opt.value;
+      sync();
+      (form.closest('section') ?? form).scrollIntoView();
+    };
+    preselect();
+    addEventListener('hashchange', preselect);
 
     form.addEventListener('submit', async (e) => {
       e.preventDefault();
@@ -289,7 +297,7 @@ const L = de
   .cf input:focus-visible,
   .cf select:focus-visible,
   .cf textarea:focus-visible {
-    outline: 2px solid var(--orange);
+    outline: 2px solid var(--accent-text);
     outline-offset: 1px;
   }
   .cf-hint,
