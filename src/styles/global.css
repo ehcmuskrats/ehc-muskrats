@@ -201,11 +201,14 @@
   --pill-bg: #f2f2f2;
   --pill-fg: #0e0e0e;
 }
-/* Light mode keeps its blue highlights on the photo, in a lighter blue that is readable on the dark picture. */
+/* Light mode uses the same club blue on the photo as everywhere else (the club's choice). Hover and focus stay white to be seen. */
 :root[data-theme='light'] .on-photo {
-  --accent-text: var(--blue-hi);
-  --accent-ink: var(--blue-hi);
-  --accent-hover: var(--blue-hi);
+  --accent-text: var(--brand-blue);
+  --accent-ink: var(--brand-blue);
+  --accent-hover: var(--link);
+}
+:root[data-theme='light'] .on-photo :focus-visible {
+  outline-color: #fff;
 }
 
 *,
