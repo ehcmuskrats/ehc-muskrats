@@ -1,4 +1,5 @@
 ---
+import { pageCard } from '../../../lib/page-cards.ts';
 import { teamColor, teamStripes } from '../../../lib/team-colors.ts';
 import Triangles from '../../../components/Triangles.astro';
 // Opponent profile (#16): who they are this season (position, record, form, special teams) and our
@@ -37,6 +38,7 @@ const next = ourGames(currentSeasonId)
 ---
 
 <Base
+  ogImage={pageCard(lang, `vs-${o.key}`, `Muskrats vs ${o.name}`)}
   lang={lang}
   title={o.name}
   path={`teams/${o.key}/`}

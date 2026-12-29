@@ -1,4 +1,5 @@
 ---
+import { pageCard } from '../../../lib/page-cards.ts';
 import Base from '../../../layouts/Base.astro';
 import SeasonPicker from '../../../components/SeasonPicker.astro';
 import Abbr from '../../../components/Abbr.astro';
@@ -46,7 +47,7 @@ const groups = (['forwards', 'defense', 'goalies', 'other'] as const)
   .filter((g) => g.list.length);
 ---
 
-<Base lang={lang} title={`${t('roster.title')} ${seasonId.replace('-', '/')}`} path={Astro.params.season ? `roster/${seasonId}/` : 'roster/'} active="nav.roster" leagueData description={lang === 'de'
+<Base ogImage={pageCard(lang, `team-${seasonId}`, `${t('roster.title')} ${seasonId.replace('-', '/')}`)} lang={lang} title={`${t('roster.title')} ${seasonId.replace('-', '/')}`} path={Astro.params.season ? `roster/${seasonId}/` : 'roster/'} active="nav.roster" leagueData description={lang === 'de'
     ? `Kader ${seasonId.replace('-', '/')} der EHC Muskrats (Wiener Landesliga 4) mit allen Spielern, Nummern, Positionen und Statistiken.`
     : `EHC Muskrats roster ${seasonId.replace('-', '/')} (Wiener Landesliga 4), with every player's number, position and stats.`}>
   <header class="page-head">

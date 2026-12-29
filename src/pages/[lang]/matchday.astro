@@ -1,4 +1,5 @@
 ---
+import { pageCard } from '../../lib/page-cards.ts';
 import Triangles from '../../components/Triangles.astro';
 import StripeBar from '../../components/StripeBar.astro';
 // Matchday info (#15): for anyone who has never been to a Muskrats game. Spectators are always welcome and
@@ -39,7 +40,7 @@ const gameMinutes = lengths.length ? Math.round(lengths[Math.floor(lengths.lengt
 const halls = [...new Set(season.map((g) => hallOf(g.venue)).filter((h): h is string => !!h))].sort((a, b) => hallRank(a) - hallRank(b));
 ---
 
-<Base lang={lang} title={de ? 'Spieltag-Infos' : 'Game Day info'} path="matchday/" active="nav.matchday" description={de
+<Base ogImage={pageCard(lang, 'matchday', de ? 'Eintritt frei' : 'Free entry')} lang={lang} title={de ? 'Spieltag-Infos' : 'Game Day info'} path="matchday/" active="nav.matchday" description={de
     ? 'Eishockey live in Wien bei freiem Eintritt. Spieltag-Infos zu den Muskrats in der neuro.io arena mit Hallen, Hallenplan, Anreise und Parken.'
     : 'Watch ice hockey in Vienna for free. Game day info for the Muskrats at the neuro.io arena, with halls, site plan, transport and parking.'}>
   <header class="page-head tri-head">

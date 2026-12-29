@@ -17,7 +17,7 @@ import { recapLink } from '../../../lib/news.ts';
 import { penaltyLabel } from '../../../config/penalties.ts';
 import { isOurTeam } from '../../../config/team.ts';
 import { teamStripes, gameColors } from '../../../lib/team-colors.ts';
-import { gameLd } from '../../../lib/seo.ts';
+import { gameLd, videoLd } from '../../../lib/seo.ts';
 import type { Game, GameSummary, PersonName, Goal, Penalty } from '../../../types/models.ts';
 
 export function getStaticPaths() {
@@ -86,7 +86,7 @@ const metaDesc = hasScore
     : `${teamName(g.home)} vs ${teamName(g.away)} on ${formatDate(lang, g.date, { weekday: true })}${g.time ? `, ${g.time}` : ''} (${venueName}). Preview, directions and calendar. Free entry.`;
 // Page title: with the date, so two games with the same score differ, and written differently in German and English.
 const seoTitle = `${teamName(g.home)} ${lang === 'de' ? '–' : 'vs'} ${teamName(g.away)}${hasScore ? ` ${g.homeScore}${lang === 'de' ? ':' : '–'}${g.awayScore}` : ''} (${formatDate(lang, g.date)})`;
-const ld = [gameLd(g, Astro.site, href(lang, `games/${g.id}/`), href(lang), lang)];
+const ld = [gameLd(g, Astro.site, href(lang, `games/${g.id}/`), href(lang), lang), ...(video ? [videoLd(video.video, Astro.site, lang)] : [])];
 const sections = game
   ? [
       ['goals', t('game.goals')],

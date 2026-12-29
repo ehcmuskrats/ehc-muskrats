@@ -1,4 +1,5 @@
 ---
+import { pageCard } from '../../lib/page-cards.ts';
 import Triangles from '../../components/Triangles.astro';
 // "Mitspielen / Join us": who can play, what it costs, how to start, and an FAQ (also as FAQPage JSON-LD).
 // Every fact here was confirmed by the team; don't add claims that aren't. Fee and season live in src/config/site.ts.
@@ -145,6 +146,7 @@ const ld = [faqLd(faq.map(([q, a]) => ({ q, a })))];
 ---
 
 <Base
+  ogImage={pageCard(lang, 'join', de ? 'Hobby-Eishockey in Wien' : 'Play hockey in Vienna')}
   lang={lang}
   title={de ? 'Hobby-Eishockey in Wien, auch für Anfänger' : 'Join an ice hockey team in Vienna, beginners welcome'}
   description={de

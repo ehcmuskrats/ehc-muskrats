@@ -1,15 +1,18 @@
 ---
 import Base from '../../../layouts/Base.astro';
 import { type Lang, langPaths, useT, href, formatDate } from '../../../i18n/index.ts';
+import { games, gameImage } from '../../../lib/data.ts';
 import { newsItems } from '../../../lib/news.ts';
 
 export const getStaticPaths = langPaths;
 const lang = Astro.params.lang as Lang;
 const t = useT(lang);
 const posts = await newsItems(lang);
+// The page shares the score card of the newest game.
+const latest = games.get(posts.find((p) => p.gameId)?.gameId ?? '');
 ---
 
-<Base lang={lang} title={t('news.title')} path="news/" active="nav.news" description={lang === 'de'
+<Base lang={lang} title={t('news.title')} path="news/" ogImage={latest && gameImage(latest)} active="nav.news" description={lang === 'de'
     ? 'News und Spielberichte der Muskrats, mit einem Bericht zu jedem Spiel in der Wiener Landesliga 4.'
     : 'Muskrats news and game recaps, with a report on every game in the Wiener Landesliga 4.'}>
   <header class="page-head">

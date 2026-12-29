@@ -1,4 +1,5 @@
 ---
+import { pageCard } from '../../../lib/page-cards.ts';
 import Base from '../../../layouts/Base.astro';
 import { roundName } from '../../../i18n/rounds.ts';
 import Team from '../../../components/Team.astro';
@@ -136,6 +137,7 @@ const tabs = [
 ---
 
 <Base
+  ogImage={pageCard(lang, allTime ? 'stats-all' : `stats-${seasonId}`, allTime ? t('stats.allTime') : `${t('stats.title')} ${seasonId.replace('-', '/')}`)}
   lang={lang}
   title={allTime ? t('stats.allTime') : `${t('stats.title')} ${seasonId.replace('-', '/')}${phase !== 'all' ? ` ${phaseLabel[phase]}` : ''}`}
   path={Astro.params.season ? `stats/${Astro.params.season}/` : 'stats/'}

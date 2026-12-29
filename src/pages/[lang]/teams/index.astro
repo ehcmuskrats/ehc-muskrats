@@ -1,4 +1,5 @@
 ---
+import { pageCard } from '../../../lib/page-cards.ts';
 import { teamStripes } from '../../../lib/team-colors.ts';
 // Opponents index (#16, #22 "rivalry records"): every team we have played, with the all-time head-to-head.
 import Base from '../../../layouts/Base.astro';
@@ -24,7 +25,7 @@ const worst = [...rows].filter((x) => x.t.gp >= 4 && x.pct < 0.5).sort((a, b) =>
 const most = [...rows].sort((a, b) => b.t.gp - a.t.gp)[0];
 ---
 
-<Base lang={lang} title={de ? 'Liga-Teams' : 'League teams'} path="teams/" active="nav.teams" leagueData description={de
+<Base ogImage={pageCard(lang, 'teams', de ? 'Die Teams der Wiener Landesliga 4' : 'The teams of the Wiener Landesliga 4')} lang={lang} title={de ? 'Liga-Teams' : 'League teams'} path="teams/" active="nav.teams" leagueData description={de
     ? 'Alle Teams der Wiener Landesliga 4 (4. Liga, WEHV) mit Tabellenplatz, Form und Bilanz gegen die Muskrats.'
     : 'Every team in the Wiener Landesliga 4 (WEHV), with table position, form and record against the Muskrats.'}>
   <header class="page-head">

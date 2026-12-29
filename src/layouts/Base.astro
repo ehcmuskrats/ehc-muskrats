@@ -147,7 +147,8 @@ const moreActive = secondary.some(([, key]) => key === active);
     <link rel="alternate" hreflang={lang} href={canonical} />
     <link rel="alternate" hreflang={other} href={new URL(href(other, canonicalPath), Astro.site).toString()} />
     <link rel="alternate" hreflang="x-default" href={new URL(href('de', canonicalPath), Astro.site).toString()} />
-    {noindex && <meta name="robots" content="noindex, follow" />}
+    {/* Lets Google show our share images large in search results and Discover. */}
+    <meta name="robots" content={noindex ? 'noindex, follow' : 'max-image-preview:large'} />
     <link rel="icon" type="image/svg+xml" href={url('logo.svg')} />
     <link rel="icon" type="image/png" sizes="512x512" href={url('logo.png')} />
     <link rel="apple-touch-icon" href={url('apple-touch-icon.png')} />
@@ -477,6 +478,18 @@ const moreActive = secondary.some(([, key]) => key === active);
     color: var(--text);
     font: 800 0.9rem/1 var(--display);
     letter-spacing: 0.1em;
+  }
+  @media (max-width: 350px) {
+    .bar {
+      gap: 0;
+    }
+    .bar .wordmark {
+      font-size: 1.15rem;
+    }
+    .bar .lang {
+      min-width: 0;
+      padding-inline: 0.5rem;
+    }
   }
   .lang:hover {
     background: rgba(var(--fg-rgb), 0.14);

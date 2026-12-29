@@ -1,5 +1,7 @@
 ---
+import { pageCard } from '../../lib/page-cards.ts';
 import Base from '../../layouts/Base.astro';
+import { videoLd } from '../../lib/seo.ts';
 import VideoEmbed from '../../components/VideoEmbed.astro';
 import Team from '../../components/Team.astro';
 import { type Lang, langPaths, useT, href, formatDate } from '../../i18n/index.ts';
@@ -21,10 +23,11 @@ for (const h of visible) {
 const seasonKeys = [...bySeason.keys()].sort((a, b) => (a === 'other' ? 1 : b === 'other' ? -1 : b.localeCompare(a)));
 const [feature] = visible;
 const creditSlug = playerSlug(TEAM.youtube.creditPlayerId) ?? '';
+const ld = feature ? [videoLd(feature.video, Astro.site, lang)] : [];
 const [introBefore, introAfter = ''] = t('highlights.intro').split('{name}');
 ---
 
-<Base lang={lang} title={t('highlights.title')} path="highlights/" active="nav.highlights" leagueData description={lang === 'de'
+<Base ogImage={pageCard(lang, 'highlights', 'Highlights')} lang={lang} title={t('highlights.title')} path="highlights/" jsonLd={ld} active="nav.highlights" leagueData description={lang === 'de'
     ? 'Video-Highlights der Muskrats aus der Wiener Landesliga 4: Tore und Spielszenen aus jedem Spiel.'
     : 'Muskrats video highlights from the Wiener Landesliga 4: goals and game action from every game.'}>
   <header class="page-head">

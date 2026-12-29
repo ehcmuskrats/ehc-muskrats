@@ -12,9 +12,8 @@ interface Props {
   games: GameSummary[];
   /** Games without a fixed date. */
   noDate?: boolean;
-  filterable?: boolean;
 }
-const { lang, games, noDate = false, filterable = false } = Astro.props;
+const { lang, games, noDate = false } = Astro.props;
 const WD = { de: ['So', 'Mo', 'Di', 'Mi', 'Do', 'Fr', 'Sa'], en: ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'] };
 const MON = {
   de: ['Jän', 'Feb', 'Mär', 'Apr', 'Mai', 'Jun', 'Jul', 'Aug', 'Sep', 'Okt', 'Nov', 'Dez'],
@@ -117,7 +116,6 @@ const parts = (iso: string) => {
   }
 </ol>
 {games.length === 0 && <p class="muted">{t(lang, 'common.noGames')}</p>}
-{filterable && <p class="muted empty-msg" hidden>{t(lang, 'common.noGames')}</p>}
 
 <style>
   .games {

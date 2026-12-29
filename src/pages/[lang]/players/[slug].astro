@@ -1,6 +1,7 @@
 ---
 import '@fontsource/russo-one/latin-400.css';
 import Base from '../../../layouts/Base.astro';
+import { playerLd } from '../../../lib/seo.ts';
 import Team from '../../../components/Team.astro';
 import Abbr from '../../../components/Abbr.astro';
 import CaptainC from '../../../components/CaptainC.astro';
@@ -50,6 +51,7 @@ const situation = (s: string) => {
 // Current number and position (from the most recent game); full history stays in the data.
 const numbers = p.currentNumber != null ? [p.currentNumber] : [];
 const first = p.seasons.at(-1)?.season.replace('-', '/');
+const card = `og/players/${p.slug}.png?v=${p.currentNumber ?? 0}`;
 const lastS = p.seasons[0]?.season.replace('-', '/');
 ---
 
@@ -58,7 +60,8 @@ const lastS = p.seasons[0]?.season.replace('-', '/');
   title={`${p.first} ${p.last}`}
   path={`players/${p.slug}/`}
   active="nav.roster"
-  ogImage={{ path: `og/players/${p.slug}.png?v=${p.currentNumber ?? 0}`, alt: `${p.first} ${p.last}${p.currentNumber != null ? `, #${p.currentNumber}` : ''}` }}
+  jsonLd={[playerLd({ first: p.first, last: p.last, pageUrl: href(lang, `players/${p.slug}/`), image: card }, Astro.site, href(lang), lang)]}
+  ogImage={{ path: card, alt: `${p.first} ${p.last}${p.currentNumber != null ? `, #${p.currentNumber}` : ''}` }}
   leagueData
   description={lang === 'de'
     ? `${p.first} ${p.last} bei den Muskrats (Wiener Landesliga 4)${first ? `, ${first === lastS ? first : `${first} bis ${lastS}`}` : ''}. Spiele, Tore, Assists, Punkte und Strafminuten.`

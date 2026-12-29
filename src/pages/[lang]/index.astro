@@ -1,4 +1,5 @@
 ---
+import { pageCard } from '../../lib/page-cards.ts';
 import Base from '../../layouts/Base.astro';
 import JoinBand from '../../components/JoinBand.astro';
 import { roundName } from '../../i18n/rounds.ts';
@@ -41,6 +42,7 @@ import { rowHref } from '../../lib/teams.ts';
 ---
 
 <Base
+  ogImage={pageCard(lang, 'home', 'EHC Muskrats')}
   lang={lang}
   path=""
   active="nav.home"

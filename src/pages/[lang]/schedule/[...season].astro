@@ -1,13 +1,17 @@
 ---
+import { pageCard } from '../../../lib/page-cards.ts';
 import { roundName } from '../../../i18n/rounds.ts';
 import Base from '../../../layouts/Base.astro';
 import GameList from '../../../components/GameList.astro';
 import SeasonPicker from '../../../components/SeasonPicker.astro';
 import VideoEmbed from '../../../components/VideoEmbed.astro';
 import CalendarButton from '../../../components/CalendarButton.astro';
+import NextMatch from '../../../components/NextMatch.astro';
 import SeasonSummary from '../../../components/SeasonSummary.astro';
-import { type Lang, LANGS, useT } from '../../../i18n/index.ts';
-import { ourSeasons, currentSeasonId, ourGames, sortByDate, highlights, season as getSeason, resultClass, resultCode, teamName } from '../../../lib/data.ts';
+import { type Lang, LANGS, useT, href } from '../../../i18n/index.ts';
+import { ourSeasons, currentSeasonId, ourGames, sortByDate, opponent, gameImage, highlights, season as getSeason, resultClass, resultCode, teamName } from '../../../lib/data.ts';
+import { teamHref } from '../../../lib/teams.ts';
+import { seasonHistory } from '../../../lib/history.ts';
 import { isOurTeam } from '../../../config/team.ts';
 
 export function getStaticPaths() {
@@ -25,10 +29,13 @@ const s = getSeason(seasonId);
 const past = seasonId !== currentSeasonId;
 const heading = past ? `${t('common.season')} ${seasonId.replace('-', '/')}` : t('nav.schedule');
 const games = sortByDate(ourGames(seasonId));
-const dated = games.filter((g) => g.date);
+// The running season shows the next game big, later ones as a list, and the results newest first.
+// A past season lists its games in order.
+const ahead = past ? [] : games.filter((g) => g.date && g.status !== 'final');
+const nextGame = ahead.find((g) => (g.timestamp ?? 0) > Date.now() - 3 * 3_600_000);
+const later = ahead.filter((g) => g !== nextGame);
+const dated = past ? games.filter((g) => g.date) : games.filter((g) => g.date && g.status === 'final').reverse();
 const tbd = games.filter((g) => !g.date && g.status !== 'final');
-// The next game goes on top, so nobody has to scroll past the played ones.
-const nextGame = past ? undefined : dated.find((g) => g.status !== 'final' && (g.timestamp ?? 0) > Date.now() - 3 * 3_600_000);
 const seasonVideos = highlights.items.filter((h) => !h.gameId && h.status === 'not-a-game' && h.season === seasonId);
 // Season record line
 const rec = { W: 0, L: 0, T: 0 };
@@ -37,6 +44,7 @@ for (const g of games) {
   if (r) rec[resultClass(r)]++;
 }
 const played = rec.W + rec.L + rec.T;
+const sum = seasonHistory().find((x) => x.season === seasonId);
 // Phases of the season we actually played in (Grunddurchgang, TOP 4 / LOW 5, Playoffs) for the phase switch.
 const phases: { value: string; label: string }[] = [];
 for (const d of [...(s?.info.divisions ?? [])].sort((a, b) => a.id - b.id)) {
@@ -47,7 +55,8 @@ if (games.some((g) => g.playoff)) phases.push({ value: 'playoffs', label: t('com
 
 // Dated games grouped by phase (one section per phase when the season had more than one).
 const phaseOf = (g: (typeof games)[number]) => (g.playoff ? 'playoffs' : String(g.divisionId));
-const phaseGroups = phases.length > 1 ? phases.map((p) => ({ ...p, games: dated.filter((g) => phaseOf(g) === p.value) })) : [];
+const phaseGroups = phases.length > 1 ? phases.map((p) => ({ ...p, games: dated.filter((g) => phaseOf(g) === p.value) })).filter((p) => p.games.length > 0) : [];
+if (!past) phaseGroups.reverse();
 
 // Playoff series: one block per encounter we played in, in date order, with the series score from our side.
 type Series = { label: string; games: typeof dated; us: number; them: number; decided: 'won' | 'lost' | null; bestOf: number; final: boolean };
@@ -75,41 +84,62 @@ const inSeries = new Set(series.flatMap((x) => x.games.map((g) => g.id)));
 const looseRound = dated.filter((g) => g.playoff && !inSeries.has(g.id));
 ---
 
-<Base lang={lang} title={past ? `${heading} · ${lang === 'de' ? 'Spiele & Ergebnisse' : 'Games & results'}` : `${t('schedule.title')} ${seasonId.replace('-', '/')}`} path={Astro.params.season ? `schedule/${seasonId}/` : 'schedule/'} description={lang === 'de'
+<Base ogImage={nextGame ? gameImage(nextGame) : pageCard(lang, `season-${seasonId}`, `${t('common.season')} ${seasonId.replace('-', '/')}`)} lang={lang} title={past ? `${heading} · ${lang === 'de' ? 'Spiele & Ergebnisse' : 'Games & results'}` : `${t('schedule.title')} ${seasonId.replace('-', '/')}`} path={Astro.params.season ? `schedule/${seasonId}/` : 'schedule/'} description={lang === 'de'
     ? `Spielplan ${seasonId.replace('-', '/')} der EHC Muskrats in der Wiener Landesliga 4: alle Spiele mit Datum, Uhrzeit, Halle und Ergebnis. Eintritt frei.`
     : `EHC Muskrats schedule ${seasonId.replace('-', '/')} in the Wiener Landesliga 4: every game with date, time, rink and result. Free entry.`} active="nav.schedule" leagueData>
-  <header class="page-head">
-    <span class="tag">{past ? (lang === 'de' ? 'Spiele & Ergebnisse' : 'Games & results') : `${t('common.season')} ${seasonId.replace('-', '/')}`}</span>
-    <h1>{heading}</h1>
-    {
-      played > 0 && (
-        <p class="record tnum">
-          <span class="w">{rec.W} W</span>
-          <span class="l">{rec.L} L</span>
-          {rec.T > 0 && <span class="t">{rec.T} T</span>}
-          <span class="dim">· {played} {lang === 'de' ? 'Spiele gespielt' : 'games played'}</span>
+  {past ? (
+    <>
+      <header class="page-head">
+        <span class="tag">{lang === 'de' ? 'Spiele & Ergebnisse' : 'Games & results'}</span>
+        <h1>{heading}</h1>
+        {played > 0 && (
+          <p class="record tnum">
+            <span class="w">{rec.W} W</span>
+            <span class="l">{rec.L} L</span>
+            {rec.T > 0 && <span class="t">{rec.T} T</span>}
+            <span class="dim">· {played} {lang === 'de' ? 'Spiele gespielt' : 'games played'}</span>
+          </p>
+        )}
+      </header>
+      <SeasonPicker lang={lang} section="schedule" seasons={ourSeasons.map((x) => x.info.id)} current={seasonId} />
+      <SeasonSummary lang={lang} season={seasonId} />
+    </>
+  ) : (
+    <>
+      <header class="top">
+        <h1>{heading}</h1>
+        <div class="tools">
+          <SeasonPicker lang={lang} section="schedule" seasons={ourSeasons.map((x) => x.info.id)} current={seasonId} />
+          <CalendarButton lang={lang} feed icon />
+        </div>
+      </header>
+      {sum && played > 0 && (
+        <p class="line tnum">
+          <b>{sum.record.w}–{sum.record.l}{sum.record.t ? `–${sum.record.t}` : ''}</b>
+          {sum.regular && <span>#{sum.regular.rank} {lang === 'de' ? 'in der Tabelle' : 'in the table'}</span>}
+          <span>{sum.record.gf}:{sum.record.ga} {lang === 'de' ? 'Tore' : 'goals'}</span>
         </p>
-      )
-    }
-  </header>
-
-  <SeasonPicker lang={lang} section="schedule" seasons={ourSeasons.map((x) => x.info.id)} current={seasonId} />
-
-  {
-    nextGame && (
-      <section class="next" aria-labelledby="h-next" data-next>
-        <h2 id="h-next" class="eyebrow">{t('home.nextGame')}</h2>
-        <GameList lang={lang} games={[nextGame]} />
-      </section>
-    )
-  }
-
-  <SeasonSummary lang={lang} season={seasonId} />
-
-  {seasonId === currentSeasonId && (
-    <div class="cal-row">
-      <CalendarButton lang={lang} feed />
-    </div>
+      )}
+      {nextGame && <NextMatch lang={lang} game={nextGame} />}
+      {later.length > 0 && (
+        <section aria-labelledby="h-later">
+          <div class="sec-head">
+            <h2 id="h-later">{t('common.upcoming')}</h2>
+          </div>
+          <GameList lang={lang} games={later} />
+        </section>
+      )}
+      {tbd.length > 0 && (
+        <p class="open">
+          {lang === 'de' ? 'Noch ohne Termin' : 'Date to be set'} ·{' '}
+          {tbd.map((g, i) => {
+            const to = teamHref(opponent(g));
+            const name = teamName(opponent(g));
+            return <>{i > 0 && ', '}{to ? <a href={href(lang, to)}>{name}</a> : name}</>;
+          })}
+        </p>
+      )}
+    </>
   )}
 
   {
@@ -117,8 +147,8 @@ const looseRound = dated.filter((g) => g.playoff && !inSeries.has(g.id));
       <p class="muted">{t('common.notPlayed')}</p>
     ) : (
       <>
-        <div class="controls">
-          {phases.length > 1 && (
+        {past && phases.length > 1 && (
+          <div class="controls">
             <div class="seg phase-seg" role="group" aria-label={t('common.season')} data-filter="phase">
               <button type="button" data-value="all" aria-pressed="true">{t('common.all')}</button>
               {phases.map((p) => (
@@ -127,24 +157,22 @@ const looseRound = dated.filter((g) => g.playoff && !inSeries.has(g.id));
                 </button>
               ))}
             </div>
-          )}
-          {!past && (
-            <div class="seg" role="group" aria-label={t('schedule.filterStatus')} data-filter="status">
-              <button type="button" data-value="all" aria-pressed="true">{t('common.all')}</button>
-              <button type="button" data-value="upcoming" aria-pressed="false">{t('common.upcoming')}</button>
-              <button type="button" data-value="played" aria-pressed="false">{t('common.played')}</button>
-            </div>
-          )}
-        </div>
+          </div>
+        )}
 
         {phaseGroups.length === 0 ? (
-          <section aria-label={t('schedule.title')}>
-            <GameList lang={lang} games={dated} filterable />
+          <section aria-label={past ? t('schedule.title') : undefined} aria-labelledby={past ? undefined : 'h-results'}>
+            {!past && (
+              <div class="sec-head">
+                <h2 id="h-results">{lang === 'de' ? 'Ergebnisse' : 'Results'}</h2>
+              </div>
+            )}
+            <GameList lang={lang} games={dated} />
           </section>
         ) : (
           <>
             {phaseGroups.map((pg) => (
-              <section class="phase-sec" data-phase-section={pg.value} aria-labelledby={`h-ph-${pg.value}`}>
+              <section class="phase-sec" id={past ? undefined : pg.value} data-phase-section={pg.value} aria-labelledby={`h-ph-${pg.value}`}>
                 <div class="sec-head">
                   <h2 id={`h-ph-${pg.value}`}>{pg.label}</h2>
                   <span class="count tnum">{pg.games.length}</span>
@@ -191,20 +219,14 @@ const looseRound = dated.filter((g) => g.playoff && !inSeries.has(g.id));
                 )}
               </section>
             ))}
-            <p class="muted empty-msg" hidden>
-              {t('common.noGames')}
-            </p>
           </>
         )}
 
-        {tbd.length > 0 && (
-          <section aria-labelledby="h-tbd" data-tbd>
-            <div class="sec-head">
-              <h2 id="h-tbd">{t('common.dateTbc')}</h2>
-            </div>
-            <p class="muted small">{t('common.dateTbcNote')}</p>
-            <GameList lang={lang} games={tbd} noDate />
-          </section>
+        {!past && (
+          <details class="more">
+            <summary>{lang === 'de' ? 'Saison in Zahlen' : 'Season in numbers'}</summary>
+            <SeasonSummary lang={lang} season={seasonId} />
+          </details>
         )}
       </>
     )
@@ -227,25 +249,16 @@ const looseRound = dated.filter((g) => g.playoff && !inSeries.has(g.id));
 </Base>
 
 <script>
-  const state: Record<string, string> = { status: 'all', phase: 'all' };
+  // Past seasons: show one phase (regular season, TOP 4, playoffs) or all of them.
+  const state: Record<string, string> = { phase: 'all' };
   function apply() {
-    let visible = 0;
     document.querySelectorAll<HTMLElement>('[data-games] > li').forEach((li) => {
-      if (li.closest('[data-next]')) return; // the next game always stays on top
-      const ok =
-        (state.status === 'all' || li.dataset.status === state.status) &&
-        (state.phase === 'all' || li.dataset.phase === state.phase);
-      li.hidden = !ok;
-      if (ok && !li.closest('[data-tbd]')) visible++;
+      li.hidden = state.phase !== 'all' && li.dataset.phase !== state.phase;
     });
     // Hide phase sections / playoff series blocks that have nothing left to show.
     document.querySelectorAll<HTMLElement>('[data-phase-section], .series').forEach((sec) => {
       sec.hidden = !sec.querySelector('[data-games] > li:not([hidden])');
     });
-    const tbd = document.querySelector<HTMLElement>('[data-tbd]');
-    if (tbd) tbd.hidden = state.status === 'played';
-    const empty = document.querySelector<HTMLElement>('.empty-msg');
-    if (empty) empty.hidden = visible > 0;
   }
   document.querySelectorAll<HTMLElement>('[data-filter]').forEach((group) => {
     const key = group.dataset.filter!;
@@ -264,17 +277,72 @@ const looseRound = dated.filter((g) => g.playoff && !inSeries.has(g.id));
 </script>
 
 <style>
-  .next {
-    margin: 1.4rem 0 1.6rem;
+  .top {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.7rem 1rem;
+    padding-top: 1.4rem;
   }
-  .next h2 {
-    margin-bottom: 0.6rem;
+  .top h1 {
+    margin: 0;
   }
-  .next :global([data-games] > li) {
-    border-bottom: 0;
+  .tools {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
   }
-  .cal-row {
-    margin: 0.75rem 0 0.25rem;
+  .tools :global(.season-picker) {
+    margin: 0;
+  }
+  .line {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.2rem 1.1rem;
+    margin: 0.7rem 0 0;
+    color: var(--muted);
+    font-size: 0.95rem;
+  }
+  .line b {
+    color: var(--text);
+  }
+  .open {
+    margin: 1rem 0 0;
+    color: var(--muted);
+    font-size: 0.9rem;
+  }
+  .open a {
+    color: var(--text);
+    text-decoration: underline;
+    text-decoration-color: rgba(var(--fg-rgb), 0.35);
+    text-underline-offset: 3px;
+  }
+  .more {
+    margin-top: 1.6rem;
+  }
+  .more summary {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    min-height: 48px;
+    cursor: pointer;
+    list-style: none;
+    font: 800 1.15rem/1 var(--display);
+    text-transform: uppercase;
+  }
+  .more summary::-webkit-details-marker {
+    display: none;
+  }
+  .more summary::after {
+    content: '+';
+    font-size: 1.5rem;
+  }
+  .more[open] summary::after {
+    content: '–';
+  }
+  .more :global(.summ .eyebrow) {
+    display: none;
   }
   /* Championship moment: only shown above a won final series. */
   .champs {

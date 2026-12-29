@@ -85,3 +85,11 @@ export async function card(drawing: string, pictures: sharp.OverlayOptions[]): P
   const png = await sharp(Buffer.from(svg)).composite(pictures).png({ palette: true, quality: 90 }).toBuffer();
   return new Response(new Uint8Array(png), { headers: { 'Content-Type': 'image/png' } });
 }
+
+/** The same as a JPEG, which stays small with a photo in it. The photo, if any, replaces the dark background. */
+export async function jpg(drawing: string, pictures: sharp.OverlayOptions[], background?: Buffer): Promise<Response> {
+  const svg = Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}">${background ? '' : `<rect width="${W}" height="${H}" fill="#0e0e0e"/>`}${drawing}</svg>`);
+  const layers = background ? [{ input: svg }, ...pictures] : pictures;
+  const out = await sharp(background ?? svg).composite(layers).jpeg({ quality: 86, chromaSubsampling: '4:4:4', mozjpeg: true }).toBuffer();
+  return new Response(new Uint8Array(out), { headers: { 'Content-Type': 'image/jpeg' } });
+}

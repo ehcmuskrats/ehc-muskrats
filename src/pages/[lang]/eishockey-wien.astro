@@ -1,4 +1,5 @@
 ---
+import { pageCard } from '../../lib/page-cards.ts';
 // Guide "Eishockey spielen in Wien / Play ice hockey in Vienna": how to start, leagues, teams, rinks and costs in the city.
 // Facts about other clubs, shops and rinks come from their own websites (linked in the text). Check them before each season,
 // then update CHECKED here and the page's date in astro.config.mjs.
@@ -215,7 +216,7 @@ const ld = [
 ];
 ---
 
-<Base lang={lang} title={title} description={description} path="eishockey-wien/" active="nav.join" jsonLd={ld} ogType="article">
+<Base ogImage={pageCard(lang, 'guide', lang === 'de' ? 'Eishockey in Wien' : 'Hockey in Vienna')} lang={lang} title={title} description={description} path="eishockey-wien/" active="nav.join" jsonLd={ld} ogType="article">
   <header class="intro">
     <h1>{de ? 'Eishockey spielen in Wien' : 'Play ice hockey in Vienna'}</h1>
     <p class="lead">

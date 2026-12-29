@@ -12,8 +12,10 @@ interface Props {
   class?: string;
   /** Open the menu upwards (inside containers that clip overflow, e.g. the home hero). */
   up?: boolean;
+  /** Only the round calendar icon; the text stays for screen readers. */
+  icon?: boolean;
 }
-const { lang, game, feed = false, class: cls, up = false } = Astro.props;
+const { lang, game, feed = false, class: cls, up = false, icon = false } = Astro.props;
 const de = lang === 'de';
 const site = Astro.site;
 const feedHttps = site ? new URL(url(feedPath), site).toString() : url(feedPath);
@@ -24,12 +26,12 @@ const show = feed || (game && game.timestamp != null);
 
 {
   show && (
-    <details class:list={['cal', cls, { up }]}>
-      <summary class="btn btn-ghost">
+    <details class:list={['cal', cls, { up, icon }]}>
+      <summary class="btn btn-ghost" title={icon ? (de ? 'Kalender abonnieren' : 'Subscribe to the calendar') : undefined}>
         <svg viewBox="0 0 24 24" aria-hidden="true">
           <path d="M7 3v3M17 3v3M4 9h16M5 5h14a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1z" />
         </svg>
-        {feed ? (de ? 'Kalender abonnieren' : 'Subscribe') : de ? 'Zum Kalender' : 'Add to calendar'}
+        <span class={icon ? 'visually-hidden' : undefined}>{feed ? (de ? 'Kalender abonnieren' : 'Subscribe') : de ? 'Zum Kalender' : 'Add to calendar'}</span>
       </summary>
       <div class="cal-menu">
         {feed ? (
@@ -83,6 +85,20 @@ const show = feed || (game && game.timestamp != null);
     stroke-width: 1.8;
     stroke-linecap: round;
     stroke-linejoin: round;
+  }
+  .cal.icon summary {
+    width: 48px;
+    padding: 0;
+    gap: 0;
+  }
+  .cal.icon summary svg {
+    width: 20px;
+    height: 20px;
+  }
+  .cal.icon .cal-menu {
+    left: auto;
+    right: 0;
+    transform: none;
   }
   .cal.up .cal-menu {
     top: auto;

@@ -99,6 +99,37 @@ export function articleLd(a: { title: string; summary: string; date: Date; pageU
   };
 }
 
+/** A player page: who it is about, with the share card as the picture. No birthdays or other personal data. */
+export function playerLd(p: { first: string; last: string; pageUrl: string; image: string }, site: URL | undefined, homeUrl: string, lang: Lang): Ld {
+  const page = abs(site, p.pageUrl);
+  return {
+    '@type': 'ProfilePage',
+    url: page,
+    inLanguage: lang === 'de' ? 'de-AT' : 'en',
+    primaryImageOfPage: { '@type': 'ImageObject', url: abs(site, url(p.image)), width: 1200, height: 630 },
+    mainEntity: {
+      '@type': 'Person',
+      '@id': `${page}#player`,
+      name: `${p.first} ${p.last}`,
+      url: page,
+      image: abs(site, url(p.image)),
+      memberOf: { '@id': `${abs(site, homeUrl)}#team` },
+    },
+  };
+}
+
+/** One of our highlight videos on YouTube. */
+export function videoLd(v: { id: string; title: string; publishedAt: string }, site: URL | undefined, lang: Lang): Ld {
+  return {
+    '@type': 'VideoObject',
+    name: v.title,
+    description: lang === 'de' ? `Highlights der Muskrats aus der ${TEAM.leagueName}. ${v.title}` : `Muskrats highlights from the ${TEAM.leagueName}. ${v.title}`,
+    thumbnailUrl: abs(site, url(`thumbs/${v.id}.jpg`)),
+    uploadDate: v.publishedAt,
+    embedUrl: `https://www.youtube-nocookie.com/embed/${v.id}`,
+  };
+}
+
 export function faqLd(items: { q: string; a: string }[]): Ld {
   return {
     '@type': 'FAQPage',

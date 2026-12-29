@@ -1,4 +1,5 @@
 ---
+import { pageCard } from '../../../lib/page-cards.ts';
 // Every player who has ever played for the Muskrats (#2): rank, name, numbers, seasons, GP, G, A, PTS, PIM, PPG.
 // Sortable by any column (?sort=g), Regular season / Playoffs / Combined toggle (?phase=playoffs), tie-aware
 // ranks, search with highlight (last search remembered in this browser). Server-rendered sorted by points so it
@@ -36,7 +37,7 @@ const cols = [
 ] as const;
 ---
 
-<Base lang={lang} title={de ? 'Alle Spieler' : 'All players'} path="stats/players/" active="nav.stats" leagueData description={de ? 'Jeder Muskrats-Spieler aller Zeiten mit Karrierestatistik' : 'Every Muskrats player of all time with career stats'}>
+<Base ogImage={pageCard(lang, 'stats-all', lang === 'de' ? 'Ewige Bestenliste' : 'All-time leaders')} lang={lang} title={de ? 'Alle Spieler' : 'All players'} path="stats/players/" active="nav.stats" leagueData description={de ? 'Jeder Muskrats-Spieler aller Zeiten mit Karrierestatistik' : 'Every Muskrats player of all time with career stats'}>
   <a class="back small" href={href(lang, 'stats/all-time/')}>← {de ? 'Ewige Bestenliste' : 'All-time'}</a>
   <header class="page-head">
     <span class="tag">{de ? `${rows.length} Spieler seit 2015/16` : `${rows.length} players since 2015/16`}</span>
