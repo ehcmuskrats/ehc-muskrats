@@ -8,9 +8,8 @@ import VideoEmbed from '../../../components/VideoEmbed.astro';
 import CalendarButton from '../../../components/CalendarButton.astro';
 import NextMatch from '../../../components/NextMatch.astro';
 import SeasonSummary from '../../../components/SeasonSummary.astro';
-import { type Lang, LANGS, useT, href } from '../../../i18n/index.ts';
-import { ourSeasons, currentSeasonId, ourGames, sortByDate, opponent, gameImage, highlights, season as getSeason, resultClass, resultCode, teamName } from '../../../lib/data.ts';
-import { teamHref } from '../../../lib/teams.ts';
+import { type Lang, LANGS, useT } from '../../../i18n/index.ts';
+import { ourSeasons, currentSeasonId, ourGames, sortByDate, gameImage, highlights, season as getSeason, resultClass, resultCode, teamName } from '../../../lib/data.ts';
 import { seasonHistory } from '../../../lib/history.ts';
 import { isOurTeam } from '../../../config/team.ts';
 
@@ -129,16 +128,6 @@ const looseRound = dated.filter((g) => g.playoff && !inSeries.has(g.id));
           <GameList lang={lang} games={later} />
         </section>
       )}
-      {tbd.length > 0 && (
-        <p class="open">
-          {lang === 'de' ? 'Noch ohne Termin' : 'Date to be set'} ·{' '}
-          {tbd.map((g, i) => {
-            const to = teamHref(opponent(g));
-            const name = teamName(opponent(g));
-            return <>{i > 0 && ', '}{to ? <a href={href(lang, to)}>{name}</a> : name}</>;
-          })}
-        </p>
-      )}
     </>
   )}
 
@@ -222,11 +211,14 @@ const looseRound = dated.filter((g) => g.playoff && !inSeries.has(g.id));
           </>
         )}
 
-        {!past && (
-          <details class="more">
-            <summary>{lang === 'de' ? 'Saison in Zahlen' : 'Season in numbers'}</summary>
-            <SeasonSummary lang={lang} season={seasonId} />
-          </details>
+        {tbd.length > 0 && (
+          <section aria-labelledby="h-tbd">
+            <div class="sec-head">
+              <h2 id="h-tbd">{t('common.dateTbc')}</h2>
+            </div>
+            <p class="muted small">{t('common.dateTbcNote')}</p>
+            <GameList lang={lang} games={tbd} noDate />
+          </section>
         )}
       </>
     )
@@ -306,43 +298,6 @@ const looseRound = dated.filter((g) => g.playoff && !inSeries.has(g.id));
   }
   .line b {
     color: var(--text);
-  }
-  .open {
-    margin: 1rem 0 0;
-    color: var(--muted);
-    font-size: 0.9rem;
-  }
-  .open a {
-    color: var(--text);
-    text-decoration: underline;
-    text-decoration-color: rgba(var(--fg-rgb), 0.35);
-    text-underline-offset: 3px;
-  }
-  .more {
-    margin-top: 1.6rem;
-  }
-  .more summary {
-    display: flex;
-    align-items: center;
-    gap: 0.6rem;
-    min-height: 48px;
-    cursor: pointer;
-    list-style: none;
-    font: 800 1.15rem/1 var(--display);
-    text-transform: uppercase;
-  }
-  .more summary::-webkit-details-marker {
-    display: none;
-  }
-  .more summary::after {
-    content: '+';
-    font-size: 1.5rem;
-  }
-  .more[open] summary::after {
-    content: '–';
-  }
-  .more :global(.summ .eyebrow) {
-    display: none;
   }
   /* Championship moment: only shown above a won final series. */
   .champs {

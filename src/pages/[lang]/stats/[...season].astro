@@ -10,7 +10,8 @@ import RecordCards from '../../../components/RecordCards.astro';
 import AllTimeBoards from '../../../components/AllTimeBoards.astro';
 import { type Lang, LANGS, useT, href, formatNumber, formatDate, mmss } from '../../../i18n/index.ts';
 import { abbr, posCode } from '../../../i18n/abbr.ts';
-import { ourSeasons, currentSeasonId, seasonPath, derived, season as getSeason, columns, ourGames, games } from '../../../lib/data.ts';
+import { ourSeasons, currentSeasonId, seasonPath, derived, season as getSeason, columns, ourGames, games, teamName } from '../../../lib/data.ts';
+import { seasonHistory } from '../../../lib/history.ts';
 import { form, standing, tally } from '../../../lib/teams.ts';
 import { TEAM, isOurTeam } from '../../../config/team.ts';
 import type { LeaderPenalty, TeamSeasonStats } from '../../../types/models.ts';
@@ -127,6 +128,20 @@ const special = reports.reduce(
   },
   { ppg: 0, ppc: 0, pkk: 0, pks: 0 },
 );
+// Most used goalie, biggest win and playoff result of the season.
+const glanceGoalie = derived.players
+  .map((p) => ({ p, l: p.seasons.find((x) => x.season === seasonId) }))
+  .filter((x) => x.l && x.l.goalieGp > 0)
+  .sort((a, b) => b.l!.goalieGp - a.l!.goalieGp)[0];
+const biggestWin = seasonResults.filter((r) => r.gf > r.ga).sort((a, b) => b.gf - b.ga - (a.gf - a.ga) || b.gf - a.gf)[0];
+const playoffRun = seasonHistory().find((x) => x.season === seasonId)?.playoffs;
+const PLAYOFF_RESULT = {
+  champion: ['Meister', 'Champions'],
+  final: ['Finale', 'Final'],
+  semifinal: ['Halbfinale', 'Semifinal'],
+  quarterfinal: ['Viertelfinale', 'Quarterfinal'],
+  cancelled: ['Abgebrochen', 'Cancelled'],
+} as const;
 const pctOf = (a: number, b: number) => (b > 0 ? pct((a / b) * 100) : "–");
 const tabs = [
   ['scorers', t('stats.scorers')],
@@ -185,8 +200,7 @@ const tabs = [
             <div class="glance-grid">
               <div class="gl">
                 <span class="v tnum">
-                  {glance.w}–{glance.l}
-                  {glance.t > 0 ? `–${glance.t}` : ''}
+                  {`${glance.w}–${glance.l}${glance.t > 0 ? `–${glance.t}` : ''}`}
                 </span>
                 <span class="k">{lang === 'de' ? `Bilanz (W–L${glance.t ? '–T' : ''})` : `Record (W–L${glance.t ? '–T' : ''})`}</span>
               </div>
@@ -212,6 +226,39 @@ const tabs = [
                 <div class="gl">
                   <span class="v tnum">{pctOf(special.pkk, special.pks)}</span>
                   <span class="k">Penalty Kill ({special.pkk}/{special.pks})</span>
+                </div>
+              )}
+              <div class="gl">
+                {playoffRun ? (
+                  <>
+                    <span class:list={['v', 'word', { gold: playoffRun === 'champion' }]}>{PLAYOFF_RESULT[playoffRun][lang === 'de' ? 0 : 1]}</span>
+                    <span class="k">Playoffs</span>
+                  </>
+                ) : (
+                  <>
+                    <span class="v tnum">
+                      {glance.gf} : {glance.ga}
+                    </span>
+                    <span class="k">{lang === 'de' ? 'Tore gesamt' : 'Total goals'}</span>
+                  </>
+                )}
+              </div>
+              {glanceGoalie && (
+                <div class="gl">
+                  <span class="v tnum">{formatNumber(lang, glanceGoalie.l!.gaa, 2)}</span>
+                  <span class="k">
+                    GAA · <a href={playerHref(glanceGoalie.p.slug)}>{glanceGoalie.p.first} {glanceGoalie.p.last}</a> ({glanceGoalie.l!.goalieGp} GP)
+                  </span>
+                </div>
+              )}
+              {biggestWin && (
+                <div class="gl">
+                  <span class="v tnum">
+                    {biggestWin.gf} : {biggestWin.ga}
+                  </span>
+                  <span class="k">
+                    {lang === 'de' ? 'Höchster Sieg' : 'Biggest win'} · <a href={href(lang, `games/${biggestWin.game.id}/`)}>{teamName(biggestWin.opponent)}</a>
+                  </span>
                 </div>
               )}
             </div>
@@ -646,7 +693,7 @@ const tabs = [
   }
   @media (min-width: 900px) {
     .glance-grid {
-      grid-template-columns: repeat(5, 1fr);
+      grid-template-columns: repeat(4, 1fr);
     }
   }
   @media (max-width: 899px) {
@@ -662,6 +709,18 @@ const tabs = [
   }
   .gl .v {
     font: 800 1.7rem/1 var(--display);
+  }
+  .gl .word {
+    text-transform: uppercase;
+  }
+  .gl .gold {
+    color: var(--accent-text);
+  }
+  .gl a {
+    color: var(--text);
+    text-decoration: underline;
+    text-decoration-color: rgba(var(--fg-rgb), 0.35);
+    text-underline-offset: 3px;
   }
   .gl .k {
     color: var(--muted);

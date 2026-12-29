@@ -26,7 +26,7 @@ for (const g of ourGames(season)) {
   const home = isOurTeam(g.home);
   const us = home ? g.homeScore : g.awayScore;
   const them = home ? g.awayScore : g.homeScore;
-  if (us > them && (!bestWin || us - them > bestWin.us - bestWin.them)) bestWin = { id: g.id, date: g.date, us, them, opp: teamName(home ? g.away : g.home) };
+  if (us > them && (!bestWin || us - them > bestWin.us - bestWin.them || (us - them === bestWin.us - bestWin.them && us > bestWin.us))) bestWin = { id: g.id, date: g.date, us, them, opp: teamName(home ? g.away : g.home) };
 }
 const outcome: Record<string, [string, string]> = {
   champion: ['Meister', 'Champions'],
@@ -52,8 +52,7 @@ const playerHref = (slug: string) => href(lang, `players/${slug}/`) + (h?.inProg
       <div class="tiles">
         <div class="t">
           <span class="v tnum">
-            {h.record.w}–{h.record.l}
-            {h.record.t ? `–${h.record.t}` : ''}
+            {`${h.record.w}–${h.record.l}${h.record.t ? `–${h.record.t}` : ''}`}
           </span>
           <span class="k">W–L{h.record.t ? '–T' : ''}</span>
         </div>
