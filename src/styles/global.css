@@ -34,6 +34,7 @@
   --fg-rgb: 255, 255, 255;
   --hero-a: #1f1f1f;
   --hero-b: #141414;
+  --hero-bg: var(--panel-2); /* page heroes: a touch lighter than the page in dark mode, the same cream in light mode */
   --pill-bg: #f2f2f2;
   --pill-fg: #0e0e0e;
   --shadow-rgb: 0, 0, 0;
@@ -124,10 +125,11 @@
   --tie: #625e57;
   --hero-a: #fffdf9;
   --hero-b: #f4ede2;
+  --hero-bg: var(--bg); /* one background everywhere, no white bands */
   --pill-bg: #161616;
   --pill-fg: #f7f1e9;
   --bg-rgb: 247, 241, 233;
-  --bar-rgb: 255, 252, 246;
+  --bar-rgb: 247, 241, 233;
   --chip-bg: rgba(255, 253, 249, 0.8);
   --scroll-shadow: rgba(80, 60, 20, 0.16);
   --ours-sticky: #f6ead0;
@@ -160,10 +162,11 @@
     --tie: #625e57;
     --hero-a: #fffdf9;
     --hero-b: #f4ede2;
+    --hero-bg: var(--bg); /* one background everywhere, no white bands */
     --pill-bg: #161616;
     --pill-fg: #f7f1e9;
   --bg-rgb: 247, 241, 233;
-  --bar-rgb: 255, 252, 246;
+  --bar-rgb: 247, 241, 233;
   --chip-bg: rgba(255, 253, 249, 0.8);
   --scroll-shadow: rgba(80, 60, 20, 0.16);
   --ours-sticky: #f6ead0;
@@ -434,7 +437,7 @@ p {
   margin: 0 calc(-1 * var(--gutter)) 1.4rem;
   padding: 1.6rem var(--gutter) 2.2rem;
   overflow: hidden;
-  background: var(--panel-2);
+  background: var(--hero-bg);
 }
 .tri-head > :not(.tri):not(.stripe-bar):not(.duo) {
   position: relative;
