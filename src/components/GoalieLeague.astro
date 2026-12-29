@@ -50,6 +50,28 @@ interface View {
   qualifiedCount: number;
   gpRank: number;
   soRank: number | null;
+  own: boolean; // counted from our game reports, not in the league list
+}
+
+// The league list leaves out goalies with very few games. Then his line comes from our own game reports.
+function ownLine(s: (typeof seasons)[number], divisionId: number): LeaderGoalie | undefined {
+  const ids = new Set(s.games.filter((g) => g.divisionId === divisionId).map((g) => g.id));
+  const log = p.games.filter((g) => ids.has(g.gameId) && g.goalie && g.goalie.toi > 0);
+  if (!log.length) return undefined;
+  const ga = log.reduce((n, g) => n + g.goalie!.ga, 0);
+  return {
+    player: { id: p.id, first: p.first, last: p.last, number: p.currentNumber },
+    teamId: TEAM.leagueTeamId,
+    gp: log.length,
+    ga,
+    gaa: ga / log.length,
+    shotsAgainst: 0,
+    savePct: null,
+    toi: log.reduce((n, g) => n + g.goalie!.toi, 0),
+    shutouts: log.filter((g) => g.goalie!.ga === 0).length,
+    wins: log.filter((g) => g.result === 'W' || g.result === 'OTW').length,
+    losses: log.filter((g) => g.result === 'L' || g.result === 'OTL').length,
+  };
 }
 
 const views: View[] = [];
@@ -60,10 +82,12 @@ for (const s of seasons) {
     teamsById.set(g.away.id, g.away);
   }
   for (const st of s.stats) {
-    const me = st.goalies.find(isMe);
+    const listed = st.goalies.find(isMe);
+    const own = listed || s.info.id !== seasons[0].info.id ? undefined : ownLine(s, st.divisionId);
+    const me = listed ?? own;
     if (!me || me.gp === 0) continue;
     const div = s.info.divisions.find((d) => d.id === st.divisionId);
-    const list = st.goalies.filter((g) => g.gp > 0);
+    const list = [...st.goalies, ...(own ? [own] : [])].filter((g) => g.gp > 0);
     // Qualified for the GAA ranking: at least a third of the most games any goalie played (min. 1).
     const maxGp = Math.max(...list.map((g) => g.gp));
     const minGp = Math.max(1, Math.ceil(maxGp / 3));
@@ -100,6 +124,7 @@ for (const s of seasons) {
       qualifiedCount: r,
       gpRank,
       soRank,
+      own: !!own,
     });
   }
 }
@@ -166,7 +191,7 @@ const of = de ? 'von' : 'of';
               <span class="v tnum">
                 {v.me.g.wins}–{v.me.g.losses}
               </span>
-              <span class="s">{de ? 'laut Ligastatistik' : 'per league stats'}</span>
+              <span class="s">{v.own ? (de ? 'laut Spielberichten' : 'from game reports') : de ? 'laut Ligastatistik' : 'per league stats'}</span>
             </div>
           </div>
 

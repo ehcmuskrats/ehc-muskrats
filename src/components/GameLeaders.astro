@@ -4,7 +4,7 @@
 import { type Lang, href } from '../i18n/index.ts';
 import { posCode } from '../i18n/abbr.ts';
 import { playerSlug } from '../lib/data.ts';
-import { isOurTeam } from '../config/team.ts';
+import { TEAM, isOurTeam } from '../config/team.ts';
 import Jersey from './Jersey.astro';
 import type { Game } from '../types/models.ts';
 
@@ -14,6 +14,7 @@ interface Props {
 }
 const { lang, game } = Astro.props;
 const us = isOurTeam(game.home) ? 'home' : 'away';
+const white = us === 'away' && !(TEAM.blueJerseyAwayGames as readonly string[]).includes(game.id);
 const top = game.skaters[us]
   .filter((s) => s.p > 0)
   .sort((a, b) => b.p - a.p || b.g - a.g || (a.player.number ?? 999) - (b.player.number ?? 999))
@@ -38,7 +39,7 @@ const top = game.skaters[us]
                   <span class="first">{`${s.player.first} ${s.player.last}`}</span>
                   {s.position && <span class="pos">{posCode(s.position)}</span>}
                 </span>
-                <span class="shirt"><Jersey id={`j${i}`} name={s.player.last} number={s.player.number} away={us === 'away'} /></span>
+                <span class="shirt"><Jersey id={`j${i}`} name={s.player.last} number={s.player.number} away={white} /></span>
                 <span class="foot">
                   {(
                     [

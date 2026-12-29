@@ -36,7 +36,8 @@ const parts = (iso: string) => {
       const played = g.status === 'final' || g.status === 'live';
       const linkable = hasGamePage(g);
       const p = g.date && !noDate ? parts(g.date) : null;
-      const oppHref = teamHref(opp);
+      // Rows open the game. Only a game without a page yet links to the opponent instead.
+      const oppHref = linkable ? null : teamHref(opp);
       return (
         <li
           data-status={played ? 'played' : 'upcoming'}
@@ -47,7 +48,7 @@ const parts = (iso: string) => {
           data-gf={played && us != null ? String(us) : undefined}
           data-ga={played && them != null ? String(them) : undefined}
         >
-          {/* Stretched link: the whole row opens the game; the opponent is its own link on top (no nested links). */}
+          {/* Stretched link: the whole row opens the game. */}
           <div class:list={['row', { played, linkable }]}>
             {linkable && (
               <a class="row-link" href={href(lang, `games/${g.id}/`)} aria-label={`${opp.name} · ${g.date ?? ''}`}></a>

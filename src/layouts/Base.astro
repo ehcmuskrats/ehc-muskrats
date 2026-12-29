@@ -166,10 +166,10 @@ const moreActive = secondary.some(([, key]) => key === active);
 
     <header class:list={['topbar', { over: overHero }]}>
       <div class="container bar">
-        <a class="brand" href={href(lang)} aria-label={`${TEAM.displayName} – ${t('nav.home')}`}>
+        <a class="brand" href={href(lang)}>
           <img src={url('logo.svg')} width="40" height="40" alt="" />
           <span class="wordmark">
-            <span class="w1">EHC</span><span class="w2">Muskrats</span>
+            <span class="w1">EHC</span>{' '}<span class="w2">Muskrats</span>
           </span>
         </a>
         <nav class="desk-nav" aria-label={t('nav.menu')}>
@@ -412,7 +412,7 @@ const moreActive = secondary.some(([, key]) => key === active);
     transition: opacity 0.35s ease-out, background-color 0.35s;
   }
   .topbar.over .band {
-    opacity: calc(var(--bar, 1) * 0.9);
+    opacity: var(--bar, 1);
     transition: opacity 0.35s ease-out;
   }
   .topbar.over :is(a, button, .wordmark) {
@@ -432,7 +432,6 @@ const moreActive = secondary.some(([, key]) => key === active);
   .band {
     height: 4px;
     background: var(--stripes-h);
-    opacity: 0.9;
   }
   .brand {
     flex: none; /* never squeezed by the nav */
@@ -836,6 +835,7 @@ const moreActive = secondary.some(([, key]) => key === active);
     gap: 0.4rem 1.1rem;
   }
   .foot-links a {
+    padding: 0.2rem 0; /* easier to tap */
     color: var(--muted);
   }
   @media (min-width: 720px) {

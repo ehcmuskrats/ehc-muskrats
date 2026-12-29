@@ -17,7 +17,7 @@ import '../styles/global.css';
     <main class="container nf">
       <img src={url('logo.svg')} width="120" height="120" alt="EHC Muskrats" />
       <p class="code tnum">404</p>
-      <p lang="de">Diese Seite gibt es nicht.</p>
+      <h1 class="msg">Diese Seite gibt es nicht.</h1>
       <p lang="en" class="muted">This page doesn't exist.</p>
       <div class="btns">
         <a class="btn btn-accent" href={url('de/')}>Startseite</a>
@@ -30,6 +30,12 @@ import '../styles/global.css';
 <style>
   .nf-body {
     padding-bottom: 0;
+  }
+  .msg {
+    margin: 1em 0;
+    font: inherit;
+    letter-spacing: normal;
+    text-transform: none;
   }
   .nf {
     text-align: center;

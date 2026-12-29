@@ -3,6 +3,8 @@ import '@fontsource/russo-one/latin-400.css';
 import Base from '../../../layouts/Base.astro';
 import Team from '../../../components/Team.astro';
 import Abbr from '../../../components/Abbr.astro';
+import CaptainC from '../../../components/CaptainC.astro';
+import { TEAM } from '../../../config/team.ts';
 import PlayerDashboard from '../../../components/PlayerDashboard.astro';
 import GoalieLeague from '../../../components/GoalieLeague.astro';
 import Flag from '../../../components/Flag.astro';
@@ -79,6 +81,7 @@ const lastS = p.seasons[0]?.season.replace('-', '/');
           <span class="ln">{p.last}</span>
         </h1>
         <p class="sub">
+          {p.id === TEAM.captainId && <><CaptainC lang={lang} /> {lang === 'de' ? 'Kapitän' : 'Captain'} · </>}
           {p.currentPosition && t(`pos.${p.currentPosition}`)}
           {first && <> · {first === lastS ? first : `${first} – ${lastS}`}</>} · {p.seasons.length} {t('player.seasons')}
         </p>
@@ -568,7 +571,7 @@ const lastS = p.seasons[0]?.season.replace('-', '/');
     gap: 4px;
   }
   .sit {
-    font: 700 0.66rem/1 var(--display);
+    font: 700 0.7rem/1 var(--display);
     letter-spacing: 0.1em;
     text-transform: uppercase;
     padding: 3px 7px;

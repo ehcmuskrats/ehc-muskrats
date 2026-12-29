@@ -52,7 +52,7 @@ if (currentSeason)
     for (const p of ['roster', 'schedule', 'standings', 'stats']) redirects[`/${l}/${p}/${currentSeason}/`] = `${base.replace(/\/?$/, '/')}${l}/${p}/`;
 for (const l of ['de', 'en']) redirects[`/${l}/teams/ehc-vienna-rangers-2/`] = `${base.replace(/\/?$/, '/')}${l}/teams/ehc-vienna-rangers/`; // merged, see teamFixes in src/lib/data.ts
 
-lastmod.set('eishockey-wien/', Date.parse('2026-12-28T12:00:00Z'));
+lastmod.set('eishockey-wien/', Date.parse('2026-12-29T12:00:00Z'));
 
 export default defineConfig({
   redirects,

@@ -69,8 +69,7 @@ import { rowHref } from '../../lib/teams.ts';
     <div class="hero-scrim" aria-hidden="true"></div>
     <div class="hero-inner" data-hero-text>
       <p class="pill rise"><span id="h-next">{t('home.nextGame')}</span></p>
-      <p class="league rise">{TEAM.leagueName}</p>
-      <p class="season rise">{seasonLabel}</p>
+      <p class="league rise">{TEAM.leagueName} <span class="season">{seasonLabel}</span></p>
 
       {
         upcoming.map((g, i) => (
@@ -487,13 +486,13 @@ import { rowHref } from '../../lib/teams.ts';
     margin: 0 auto;
   }
   .pill {
-    margin: 0 0 0.7rem;
+    margin: 0 0 0.75rem;
     text-align: center;
   }
   .pill span {
     display: inline-block;
-    padding: 0.35rem 0.8rem;
-    font: 800 0.95rem/1 var(--display);
+    padding: 0.3rem 0.6rem;
+    font: 800 0.8rem/1 var(--display);
     letter-spacing: 0.12em;
     text-transform: uppercase;
     background: var(--orange);
@@ -502,15 +501,14 @@ import { rowHref } from '../../lib/teams.ts';
   .league {
     margin: 0;
     text-align: center;
-    font: 800 clamp(1.7rem, 7.5vw, 2.6rem) / 1 var(--display);
-    letter-spacing: 0.02em;
+    font: 700 1.1rem/1.2 var(--display);
+    letter-spacing: 0.14em;
     text-transform: uppercase;
   }
   .season {
-    margin: 0.4rem 0 0;
-    text-align: center;
-    font-size: 0.85rem;
+    margin-left: 0.35em;
     color: var(--muted);
+    white-space: nowrap;
   }
   /* Phones: teams stacked on the left, start time where the score goes on the game page. */
   .matchup {
@@ -564,8 +562,8 @@ import { rowHref } from '../../lib/teams.ts';
   }
   .date {
     margin-top: 0.6rem;
-    font: 700 1.05rem/1.1 var(--display);
-    letter-spacing: 0.03em;
+    font: 700 1rem/1.1 var(--display);
+    letter-spacing: 0.08em;
     text-transform: uppercase;
   }
   .where {
@@ -587,11 +585,12 @@ import { rowHref } from '../../lib/teams.ts';
     gap: 0.25rem;
   }
   .seg-digit .v {
-    font: 800 1.5rem/1 var(--display);
+    font: 700 1.25rem/1 var(--display);
   }
   .seg-digit .k {
-    font: 700 0.85rem/1 var(--display);
-    letter-spacing: 0.04em;
+    font: 700 0.75rem/1 var(--display);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
     color: var(--muted);
   }
   .no-next {
@@ -640,7 +639,7 @@ import { rowHref } from '../../lib/teams.ts';
       font-size: 5.2rem;
     }
     .date {
-      font-size: 1.25rem;
+      font-size: 1.1rem;
     }
     .where {
       font-size: 0.9rem;
@@ -650,9 +649,6 @@ import { rowHref } from '../../lib/teams.ts';
   @media (max-width: 959px) and (max-height: 600px) {
     .hero {
       padding-block: 0.7rem 1rem;
-    }
-    .season {
-      display: none;
     }
     .matchup {
       gap: 0.7rem 0.8rem;
@@ -669,9 +665,6 @@ import { rowHref } from '../../lib/teams.ts';
   @media (max-width: 959px) and (max-height: 480px) {
     .hero {
       padding-block: 0.2rem 0.6rem;
-    }
-    .league {
-      font-size: 1.4rem;
     }
     .matchup {
       margin-top: 0.3rem;
@@ -710,15 +703,14 @@ import { rowHref } from '../../lib/teams.ts';
       max-width: 1080px;
     }
     /* Sizes follow the height of the window too, so everything always fits on one screen. */
-    .league {
-      font-size: clamp(2.2rem, min(4.8vw, 9svh), 6rem);
+    .pill span {
+      font-size: 0.85rem;
     }
-    .season {
-      margin-top: 0.3rem;
-      font-size: 1rem;
+    .league {
+      font-size: 1.4rem;
     }
     .when strong {
-      font-size: clamp(3rem, min(6vw, 12svh), 7rem);
+      font-size: clamp(2.8rem, min(5vw, 10svh), 5.2rem);
     }
     .matchup {
       margin-top: clamp(0.6rem, 3svh, 2.2rem);
@@ -728,7 +720,7 @@ import { rowHref } from '../../lib/teams.ts';
       margin-top: clamp(0.8rem, 2.8svh, 1.8rem);
     }
     .seg-digit .v {
-      font-size: 1.7rem;
+      font-size: 1.4rem;
     }
   }
   @media (min-width: 1180px) {
@@ -901,7 +893,7 @@ import { rowHref } from '../../lib/teams.ts';
       gap: 4px;
     }
     .gtag {
-      font: 700 0.62rem/1 var(--display);
+      font: 700 0.7rem/1 var(--display);
       letter-spacing: 0.1em;
       text-transform: uppercase;
       padding: 3px 6px;

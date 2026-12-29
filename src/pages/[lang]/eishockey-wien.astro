@@ -11,7 +11,7 @@ import { faqLd } from '../../lib/seo.ts';
 import { season as getSeason, currentSeasonId, teamName } from '../../lib/data.ts';
 import { teamHref, slug } from '../../lib/teams.ts';
 
-const CHECKED = '2026-12-28';
+const CHECKED = '2026-12-29';
 
 export const getStaticPaths = langPaths;
 const lang = Astro.params.lang as Lang;
@@ -26,6 +26,7 @@ const L = {
   courses: 'https://neuroarena.at/kurse/',
   wevCourses: 'https://www.wev1867.at/eislaufen/erwachsenenkurse',
   nice: 'https://nicehockey.at/',
+  usi: 'https://musi.usi.at/mod/page/view.php?id=192', // course list of the USI, 105 and 106 are ice hockey
   store: 'https://hockeyshop70.at/shop/',
   rental: 'https://hockeyshop70.at/shop/eishockey-ausruestungsverleih/',
   jakumi: 'https://www.jakumi.at/',
@@ -37,13 +38,13 @@ const L = {
 const steps: [string, string][] = de
   ? [
       ['Lern eislaufen', `Das ist die wichtigste Voraussetzung. Kurse für Erwachsene gibt es zum Beispiel in der [neuro.io arena](${L.courses}) und beim [Wiener Eislauf-Verein](${L.wevCourses}) am Heumarkt.`],
-      ['Probier Eishockey aus', `Wenn du noch nie einen Schläger in der Hand hattest, schau dir [NiceHockey](${L.nice}) an. Die Trainings sind für absolute Anfänger ab 18 und du kannst Ausrüstung ausborgen. Dafür musst du aber aus Wien hinausfahren, sie finden in Krems, St. Pölten und Amstetten statt.`],
+      ['Probier Eishockey aus', `Das Universitätssportinstitut hat im Wintersemester [Eishockeykurse für Anfänger](${L.usi}) am Heumarkt (Kurse 105 und 106), Ausrüstung kannst du dort ausborgen. Die Kurse sind am Vormittag und schnell voll. Eine Alternative ist [NiceHockey](${L.nice}) für absolute Anfänger ab 18, auch mit Leihausrüstung. Dafür musst du aber nach Krems, St. Pölten oder Amstetten fahren.`],
       ['Besorg dir Ausrüstung', `Du brauchst Schlittschuhe, Helm, Schützer, Hose, Handschuhe und Schläger. Alles davon bekommst du im [Hockey Store](${L.store}) in der neuro.io arena, bei [JAKUMI](${L.jakumi}) in der Donaustadt und am Heumarkt oder bei [Icesports Wien](${L.icesports}) im 3. Bezirk. Neu geht das schnell ins Geld, also schau auch auf [willhaben](${L.willhaben}). Dort findest du viel Gebrauchtes.`],
       ['Such dir ein Team', 'Schreib zwei, drei Vereinen und frag nach einem Probetraining. Sag ehrlich, wie gut du eisläufst und ob du schon gespielt hast. Dann findet sich schnell das passende Niveau.'],
     ]
   : [
       ['Learn to skate', `This matters more than anything else. There are courses for adults at the [neuro.io arena](${L.courses}) and at the [Wiener Eislauf-Verein](${L.wevCourses}) on Heumarkt, for example.`],
-      ['Give hockey a try', `If you have never held a stick, have a look at [NiceHockey](${L.nice}). Their sessions are for complete beginners aged 18 and over, and you can borrow gear. You do have to leave Vienna for them, since they run in Krems, St. Pölten and Amstetten.`],
+      ['Give hockey a try', `The university sports institute (USI) runs [ice hockey courses for beginners](${L.usi}) on Heumarkt in the winter semester (courses 105 and 106), and you can rent gear there. They are in the morning and fill up fast. Another option is [NiceHockey](${L.nice}) for complete beginners aged 18 and over, also with rental gear. You do have to travel to Krems, St. Pölten or Amstetten for it.`],
       ['Get your gear', `You need skates, a helmet, pads, pants, gloves and a stick. You can get all of it at the [Hockey Store](${L.store}) in the neuro.io arena, at [JAKUMI](${L.jakumi}) in the 22nd district and on Heumarkt, or at [Icesports Wien](${L.icesports}) in the 3rd district. New gear gets expensive quickly, so check [willhaben](${L.willhaben}) too, Austria's big second-hand marketplace.`],
       ['Find a team', 'Message two or three clubs and ask for a tryout practice. Be honest about how well you skate and whether you have played before, and you will soon find the right level.'],
     ];
@@ -171,7 +172,7 @@ const faq: [string, string][] = de
       ['Wo kann ich in Wien Eishockey spielen?', 'In einem Verein, in einer Hobbyliga oder mit Freunden auf gemietetem Eis. Gespielt wird vor allem in der neuro.io arena in Kagran und am Eisring Süd in Favoriten. Auf der Kunsteisbahn Engelmann kannst du eine Fläche für Eishockey reservieren.'],
       ['Kann ich als Erwachsener noch anfangen?', 'Ja. Du solltest zuerst eislaufen können, alles andere lernst du mit der Zeit. Die Wiener Landesliga 4 ist die Einstiegsliga des Verbands, und bei den EHC Muskrats sind auch Anfängerinnen und Anfänger willkommen.'],
       ['Muss ich Bodychecks einstecken?', 'Nicht in der Wiener Landesliga 4, dort wird ohne Bodycheck gespielt. In den höheren Landesligen gehört Körperkontakt dazu.'],
-      ['Kann ich Ausrüstung ausborgen?', `Zum Teil. Der Hockey Store in der neuro.io arena [verleiht komplette Ausrüstungen](${L.rental}), das Angebot richtet sich aber vor allem an Firmen und Gruppen. Brauchst du nur etwas für dich allein, frag vorher an. Bei [NiceHockey](${L.nice}) kannst du Leihausrüstung zum Training dazubuchen, nur Schlittschuhe musst du selbst mitbringen.`],
+      ['Kann ich Ausrüstung ausborgen?', `Zum Teil. Der Hockey Store in der neuro.io arena [verleiht komplette Ausrüstungen](${L.rental}), das Angebot richtet sich aber vor allem an Firmen und Gruppen. Brauchst du nur etwas für dich allein, frag vorher an. In den [Kursen am USI](${L.usi}) gibt es Leihausrüstung um EUR 100 plus EUR 300 Kaution, solange der Vorrat reicht. Bei [NiceHockey](${L.nice}) kannst du Leihausrüstung zum Training dazubuchen, nur Schlittschuhe musst du selbst mitbringen.`],
       ['Gibt es Eishockey für Frauen in Wien?', 'Ja. Bei den EHC Muskrats spielen alle Geschlechter gemeinsam, und bei den Vienna Capitals gibt es mit den Women Capitals ein eigenes Frauenteam.'],
       ['Wo können Kinder anfangen?', 'Bei den Junior Capitals und beim Nachwuchszentrum ENZ-O in der neuro.io arena oder bei den WEV Kids am Heumarkt. Bei uns kann man ab 15 mitspielen.'],
     ]
@@ -179,7 +180,7 @@ const faq: [string, string][] = de
       ['Where can I play ice hockey in Vienna?', 'With a club, in a recreational league or with friends on rented ice. Most hockey is played at the neuro.io arena in Kagran and at Eisring Süd in Favoriten. At the Engelmann rink you can reserve a section for hockey.'],
       ['Can I still start as an adult?', 'Yes. Learn to skate first, and the rest comes with time. The Wiener Landesliga 4 is the entry-level league of the association, and beginners are welcome at EHC Muskrats.'],
       ['Will I get body checked?', 'Not in the Wiener Landesliga 4, which is played without body checking. In the higher Landesliga levels, contact is part of the game.'],
-      ['Can I borrow equipment?', `To some extent. The Hockey Store in the neuro.io arena [rents out full sets of gear](${L.rental}), but the offer is mainly meant for companies and groups. If you only need something for yourself, ask first. At [NiceHockey](${L.nice}) you can add rental gear when you sign up, you just have to bring your own skates.`],
+      ['Can I borrow equipment?', `To some extent. The Hockey Store in the neuro.io arena [rents out full sets of gear](${L.rental}), but the offer is mainly meant for companies and groups. If you only need something for yourself, ask first. The [USI courses](${L.usi}) rent out gear for EUR 100 plus a EUR 300 deposit, while supplies last. At [NiceHockey](${L.nice}) you can add rental gear when you sign up, you just have to bring your own skates.`],
       ['Is there hockey for women in Vienna?', "Yes. All genders play together at EHC Muskrats, and the Vienna Capitals have their own women's team, the Women Capitals."],
       ['Where can kids start?', 'With the Junior Capitals or the ENZ-O youth centre at the neuro.io arena, or with the WEV Kids on Heumarkt. You can play with us from age 15.'],
     ];

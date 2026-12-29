@@ -85,11 +85,24 @@ const status = g.status === 'final' ? t('common.final') : g.status === 'live' ? 
         rows.map((x) => (
           <div class:list={['tm', x.s, { lost: x.lost, us: isOurTeam(x.team) }]} style={teamStripes(x.team)}>
             <div class="row">
-              <Team team={x.team} logoOnly size={72} />
+              {/* Logo, code and name all open the team page. Only the name is announced, so it is one link for screen readers. */}
+              {x.link ? (
+                <a class="crest" href={href(lang, x.link)} tabindex="-1" aria-hidden="true">
+                  <Team team={x.team} logoOnly size={72} />
+                </a>
+              ) : (
+                <Team team={x.team} logoOnly size={72} />
+              )}
               <div class="id">
-                <span class="code" aria-hidden="true">
-                  {x.team.short || teamName(x.team).slice(0, 3)}
-                </span>
+                {x.link ? (
+                  <a class="code" href={href(lang, x.link)} tabindex="-1" aria-hidden="true">
+                    {x.team.short || teamName(x.team).slice(0, 3)}
+                  </a>
+                ) : (
+                  <span class="code" aria-hidden="true">
+                    {x.team.short || teamName(x.team).slice(0, 3)}
+                  </span>
+                )}
                 {x.link ? (
                   <a class="full" href={href(lang, x.link)}>
                     {teamName(x.team)}
@@ -239,6 +252,19 @@ const status = g.status === 'final' ? t('common.final') : g.status === 'live' ? 
   .code {
     font: 800 2.5rem/0.9 var(--display);
     letter-spacing: 0.01em;
+  }
+  a.code {
+    color: var(--text);
+  }
+  .crest {
+    flex: none;
+    display: flex;
+  }
+  @media (hover: hover) {
+    .row:has(a:hover) a.full {
+      color: var(--text);
+      text-decoration-color: currentColor;
+    }
   }
   .tm.us .code {
     color: var(--accent-text);

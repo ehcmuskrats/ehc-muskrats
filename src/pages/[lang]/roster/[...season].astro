@@ -2,6 +2,8 @@
 import Base from '../../../layouts/Base.astro';
 import SeasonPicker from '../../../components/SeasonPicker.astro';
 import Abbr from '../../../components/Abbr.astro';
+import CaptainC from '../../../components/CaptainC.astro';
+import { TEAM } from '../../../config/team.ts';
 import { type Lang, LANGS, useT, href, formatNumber } from '../../../i18n/index.ts';
 import { ourSeasons, currentSeasonId, derived } from '../../../lib/data.ts';
 import type { PlayerProfile, PlayerSeasonLine } from '../../../types/models.ts';
@@ -20,6 +22,9 @@ const t = useT(lang);
 // Player links carry the season when it isn't the current one, so the profile opens in that season.
 const playerHref = (slug: string) =>
   href(lang, `players/${slug}/${seasonId !== currentSeasonId ? `#${lang === 'de' ? 'saison' : 'season'}=${seasonId}` : ''}`);
+
+// We only know the captain of the running season.
+const isCaptain = (id: number) => seasonId === currentSeasonId && id === TEAM.captainId;
 
 type Row = { p: PlayerProfile; l: PlayerSeasonLine };
 const rows: Row[] = derived.players
@@ -67,7 +72,7 @@ const groups = (['forwards', 'defense', 'goalies', 'other'] as const)
                 <span class="jn tnum">{l.number ?? '–'}</span>
                 <span class="nm">
                   <span class="fn">{p.first}</span>
-                  <span class="ln">{p.last}</span>
+                  <span class="ln">{p.last}{isCaptain(p.id) && <> <CaptainC lang={lang} /></>}</span>
                   <span class="pos">
                     {l.position ? t(`pos.${l.position}`) : ''}
                   </span>

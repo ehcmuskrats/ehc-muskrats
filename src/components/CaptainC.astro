@@ -1,0 +1,25 @@
+---
+// The captain's C, as sewn on the jersey.
+import type { Lang } from '../i18n/index.ts';
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+---
+
+<span class="cap" title={lang === 'de' ? 'Kapitän' : 'Captain'}><span aria-hidden="true">C</span><span class="visually-hidden">{lang === 'de' ? 'Kapitän' : 'Captain'}</span></span>
+
+<style>
+  .cap {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 1.35em;
+    height: 1.35em;
+    border-radius: 3px;
+    background: var(--orange);
+    color: var(--on-accent);
+    font: 800 0.72em/1 var(--display);
+    vertical-align: 0.14em;
+  }
+</style>

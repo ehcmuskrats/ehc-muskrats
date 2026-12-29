@@ -1,7 +1,7 @@
 ---
 // Player performance dashboard: tiles, last-10 / career bar chart, split cards, rotating fun facts.
 import type { PlayerProfile } from '../types/models.ts';
-import { type Lang, t, href } from '../i18n/index.ts';
+import { type Lang, t, href, formatNumber } from '../i18n/index.ts';
 import { playerInsights, type ChartBar, type Metric } from '../lib/player-insights.ts';
 interface Props {
   lang: Lang;
@@ -123,7 +123,7 @@ const iconPaths: Record<string, string> = {
                       : 'per season'}
                 </span>
                 <span class="avg-label">
-                  Ø <b data-avg>{avg(d.bars, defaultMetric).toFixed(1)}</b>
+                  Ø <b data-avg>{formatNumber(lang, avg(d.bars, defaultMetric), 1)}</b>
                 </span>
               </p>
               {d.bars.length === 0 ? (
@@ -141,7 +141,6 @@ const iconPaths: Record<string, string> = {
                         class="bar-col"
                         href={b.href ? href(lang, b.href) : undefined}
                         data-values={JSON.stringify(b.values)}
-                        aria-label={`${b.label} ${b.sub}: ${v}`}
                       >
                         <span class="bar-wrap">
                           <span class={`bar ${v === 0 ? 'zero' : ''}`} style={`height:${height(d.bars, defaultMetric, v)}%`}>
@@ -242,7 +241,7 @@ const iconPaths: Record<string, string> = {
         const line = ds.querySelector<HTMLElement>('[data-avg-line]');
         if (line) line.style.bottom = `${(avg / max) * 100}%`;
         const avgEl = ds.querySelector<HTMLElement>('[data-avg]');
-        if (avgEl) avgEl.textContent = avg.toFixed(1);
+        if (avgEl) avgEl.textContent = avg.toLocaleString(document.documentElement.lang, { minimumFractionDigits: 1, maximumFractionDigits: 1 });
         const title = ds.querySelector<HTMLElement>('[data-chart-title]');
         if (title) title.textContent = title.textContent!.replace(/^[A-Z]+/, labels[metric]);
       });
@@ -297,7 +296,7 @@ const iconPaths: Record<string, string> = {
     min-width: 0;
   }
   .tk {
-    font: 700 0.66rem/1 var(--display);
+    font: 700 0.7rem/1 var(--display);
     letter-spacing: 0.12em;
     color: var(--dim);
     white-space: nowrap;
@@ -311,7 +310,7 @@ const iconPaths: Record<string, string> = {
     color: var(--accent-text);
   }
   .ts {
-    font-size: 0.66rem;
+    font-size: 0.7rem;
     color: var(--dim);
     text-align: center;
     line-height: 1.15;
@@ -462,7 +461,7 @@ const iconPaths: Record<string, string> = {
   }
   .bs {
     margin-top: 3px;
-    font-size: 0.62rem;
+    font-size: 0.7rem;
     color: var(--dim);
     white-space: nowrap;
     overflow: hidden;

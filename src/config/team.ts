@@ -13,6 +13,10 @@ export const TEAM = {
   leagueNames: ['EHC Muscrats', 'EHC Muskrats'],
   /** Display text for "our league" in UI. */
   leagueName: 'Wiener Landesliga 4',
+  /** League player id of the captain (Andreas Isep): gets the C on the roster and on his profile. */
+  captainId: 9296,
+  /** Away games we played in the blue jerseys (white is the usual away jersey). Game ids. */
+  blueJerseyAwayGames: ['31dbe50f-191d-42ec-b8aa-68ca5308945f'], // 18.12.2026 at the Ducks
   leagueOrg: 'WEHV',
   leagueUrl: 'https://www.wehv.at/de/jakumi-leagues/wiener-landesliga-4/',
   facebookUrl: 'https://www.facebook.com/ehcmuskrats/',
