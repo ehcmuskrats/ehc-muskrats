@@ -428,6 +428,31 @@ const moreActive = secondary.some(([, key]) => key === active);
   .topbar.on-photo .theme {
     color: var(--text);
   }
+  /* Light mode: the menu is all white on the photo. Once the bar comes in, the club blue runs through EHC and the line
+     under the current page from left to right, and back out at the top. Dark mode stays orange throughout. */
+  :global(html[data-theme='light']) .topbar.on-photo {
+    --accent-text: var(--text);
+    --accent-ink: var(--text);
+    --accent-hover: var(--text);
+  }
+  :global(html[data-theme='light']) .topbar.over .w1,
+  :global(html[data-theme='light']) .topbar.over .desk-nav a[aria-current='page']::after {
+    background: linear-gradient(90deg, var(--brand-blue) 44%, #f2f2f2 56%) 0 0 / 230% 100% no-repeat;
+    transition: background-position 0.7s cubic-bezier(0.3, 0.1, 0.2, 1);
+  }
+  :global(html[data-theme='light']) .topbar.over .desk-nav a[aria-current='page']::after {
+    box-shadow: none;
+    height: 3px;
+  }
+  :global(html[data-theme='light']) .topbar.over .w1 {
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  :global(html[data-theme='light']) .topbar.on-photo .w1,
+  :global(html[data-theme='light']) .topbar.on-photo .desk-nav a[aria-current='page']::after {
+    background-position: 100% 0;
+  }
   .bar {
     height: var(--topbar-h);
     display: flex;

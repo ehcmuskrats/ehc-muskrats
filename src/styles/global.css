@@ -177,7 +177,8 @@
   }
 }
 
-/* On the home photo everything is light on dark, in both themes. */
+/* On the home photo everything is light on dark, in both themes, so highlights are orange there (orange on dark, blue
+   on light). The menu on the photo is all white in light mode, see .topbar.over in Base.astro. */
 .on-photo {
   color-scheme: dark;
   --blue: #4766c4;
@@ -200,15 +201,6 @@
   --link: #fff;
   --pill-bg: #f2f2f2;
   --pill-fg: #0e0e0e;
-}
-/* Light mode uses the same club blue on the photo as everywhere else (the club's choice). Hover and focus stay white to be seen. */
-:root[data-theme='light'] .on-photo {
-  --accent-text: var(--brand-blue);
-  --accent-ink: var(--brand-blue);
-  --accent-hover: var(--link);
-}
-:root[data-theme='light'] .on-photo :focus-visible {
-  outline-color: #fff;
 }
 
 *,
