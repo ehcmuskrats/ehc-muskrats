@@ -81,15 +81,15 @@ export function buildRecap(game: Game, lang: Lang): Recap | null {
 
   const title = de
     ? won
-      ? `EHC Muskrats schlagen ${opp} ${score}${extra}`
+      ? `Muskrats schlagen ${opp} ${score}${extra}`
       : us === them
-        ? `${score} zwischen den EHC Muskrats und ${opp}`
-        : `EHC Muskrats verlieren gegen ${opp} ${score}${extra}`
+        ? `${score} zwischen den Muskrats und ${opp}`
+        : `Muskrats verlieren gegen ${opp} ${score}${extra}`
     : won
-      ? `EHC Muskrats beat ${opp} ${scoreEn}${extra}`
+      ? `Muskrats beat ${opp} ${scoreEn}${extra}`
       : us === them
-        ? `EHC Muskrats and ${opp} tie ${scoreEn}`
-        : `EHC Muskrats lose ${scoreEn} to ${opp}${extra}`;
+        ? `Muskrats and ${opp} tie ${scoreEn}`
+        : `Muskrats lose ${scoreEn} to ${opp}${extra}`;
 
   // Intro: when, where, what, and the table afterwards.
   const venue = game.venue?.replace(/^Wien - /, '') ?? '';
@@ -102,8 +102,8 @@ export function buildRecap(game: Game, lang: Lang): Recap | null {
         : ` The Muskrats are currently ${ord('en', st.row.rank)} in the table (${st.row.pts} points from ${st.row.gp} games).`
       : '';
   const intro = de
-    ? `Am ${formatDate('de', game.date, { weekday: true })} ${won ? 'gewannen' : us === them ? 'trennten sich' : 'verloren'} die EHC Muskrats ${us === them ? 'und ' + opp : 'gegen ' + opp} in der ${venue} mit ${score}${extra} (${round}).${table}`
-    : `On ${formatDate('en', game.date, { weekday: true })} EHC Muskrats ${won ? 'beat' : us === them ? 'tied' : 'lost to'} ${opp} ${scoreEn}${extra} at ${venue} (${round}).${table}`;
+    ? `Am ${formatDate('de', game.date, { weekday: true })} ${won ? 'gewannen' : us === them ? 'trennten sich' : 'verloren'} die Muskrats ${us === them ? 'und ' + opp : 'gegen ' + opp} in der ${venue} mit ${score}${extra} (${round}).${table}`
+    : `On ${formatDate('en', game.date, { weekday: true })} the Muskrats ${won ? 'beat' : us === them ? 'tied' : 'lost to'} ${opp} ${scoreEn}${extra} at ${venue} (${round}).${table}`;
 
   // Period by period.
   const periods: Recap['periods'] = [];

@@ -110,7 +110,7 @@ const steps = de
 // FAQ: plain answers (also used for the FAQPage structured data).
 const faq = de
   ? [
-      ['Wer kann bei den EHC Muskrats mitspielen?', 'Alle ab 15 Jahren, egal welches Geschlecht, die eislaufen können. Auch Einsteigerinnen und Einsteiger sind willkommen. Wir sind ein Amateur-Eishockeyteam in der Wiener Landesliga 4.'],
+      ['Wer kann bei den Muskrats mitspielen?', 'Alle ab 15 Jahren, egal welches Geschlecht, die eislaufen können. Auch Einsteigerinnen und Einsteiger sind willkommen. Wir sind ein Amateur-Eishockeyteam in der Wiener Landesliga 4.'],
       ['Wie gut muss ich sein?', 'Eislaufen musst du können, das ist die einzige Voraussetzung. Hockey-Erfahrung ist ein Plus, aber kein Muss. Wir spielen in der Einstiegsliga des WEHV, und im Training lernst du dazu und verbesserst deine Skills.'],
       ['Kann ich als Erwachsener in Wien mit Eishockey anfangen?', 'Ja. Bei uns sind auch erwachsene Anfängerinnen und Anfänger willkommen, solange sie eislaufen können. Am besten kommst du zu einem gratis Training vorbei und schaust, ob es dir taugt.'],
       ['Wird mit Bodycheck gespielt?', 'Nein. Die Wiener Landesliga 4 ist eine Non-Contact-Liga. Bodychecks sind also nicht erlaubt, anders als im klassischen Eishockey.'],
@@ -126,7 +126,7 @@ const faq = de
       ['Kann ich auch einfach zuschauen?', 'Ja, Zuschauer sind bei jedem Spiel willkommen und der Eintritt ist frei.'],
     ]
   : [
-      ['Who can play for EHC Muskrats?', 'Anyone aged 15 or over, of any gender, who can skate. Beginners are welcome too. We are an amateur ice hockey team in the Wiener Landesliga 4 in Vienna.'],
+      ['Who can play for the Muskrats?', 'Anyone aged 15 or over, of any gender, who can skate. Beginners are welcome too. We are an amateur ice hockey team in the Wiener Landesliga 4 in Vienna.'],
       ['How good do I need to be?', "Being able to skate is the only requirement. Hockey experience is a plus but not a must. We play in the WEHV's entry-level league, and you'll learn and sharpen your skills in practice."],
       ['Can I start playing ice hockey in Vienna as an adult?', 'Yes. Adult beginners are welcome as long as they can skate. The easiest way to find out if you like it is to come to a free first practice.'],
       ['Is there body checking?', 'No. The Wiener Landesliga 4 is a non-contact league, so body checking is not allowed, unlike in regular ice hockey.'],
@@ -161,8 +161,8 @@ const ld = [faqLd(faq.map(([q, a]) => ({ q, a })))];
     <h1>{de ? 'Hobby-Eishockey in Wien' : 'Join a hockey team in Vienna'}</h1>
     <p class="lead">
       {de
-        ? 'Du willst in Wien Eishockey spielen? Die EHC Muskrats sind ein Hobbyteam in der Wiener Landesliga 4. Erwachsene und Jugendliche ab 15 sind jederzeit willkommen, auch Anfänger. Das erste Training ist gratis.'
-        : 'EHC Muskrats is an amateur ice hockey team from Vienna in the Wiener Landesliga 4. Adults and teens from 15 are welcome any time, beginners too, and your first practice is free.'}
+        ? 'Du willst in Wien Eishockey spielen? Die Muskrats sind ein Hobbyteam in der Wiener Landesliga 4. Erwachsene und Jugendliche ab 15 sind jederzeit willkommen, auch Anfänger. Das erste Training ist gratis.'
+        : 'The Muskrats are an amateur ice hockey team from Vienna in the Wiener Landesliga 4. Adults and teens from 15 are welcome any time, beginners too, and your first practice is free.'}
     </p>
     <div class="cta">
       {hasForm ? (

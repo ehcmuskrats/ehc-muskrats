@@ -25,8 +25,8 @@ const ach = achievements(hist);
 const at = derived.records.allTime;
 // Intro: the first sentence is the lead; on phones the rest sits behind "Weiterlesen" (see script below).
 const introLead = de
-  ? `Die EHC Muskrats sind ein Amateur-Eishockeyteam aus Wien, im aktuellen Kader mit Spielern aus ${nations} Ländern.`
-  : `EHC Muskrats is an amateur ice hockey team from Vienna, with players from ${nations} countries on this season's roster.`;
+  ? `Die Muskrats sind ein Amateur-Eishockeyteam aus Wien, im aktuellen Kader mit Spielern aus ${nations} Ländern.`
+  : `The Muskrats are an amateur ice hockey team from Vienna, with players from ${nations} countries on this season's roster.`;
 const introRest = de
   ? `Angefangen hat alles mit Freunden, die gemeinsam Fußball spielten und Eishockey auf den Teichen rund um Bisamberg, bis im Sommer 2011 eine Facebook-Umfrage fragte, ob man in einer Liga spielen soll. Gesagt, getan, und im September ging es ins erste Trainingslager nach Prag, und in der allerersten Saison wurden die Muskrats gleich Zweiter. Allein seit ${ach.firstSeason}: ${at.gp} Spiele, ${at.w + at.otw} Siege, ${at.l + at.otl} Niederlagen, ${at.ties} Unentschieden und ${at.gf} Tore.`
   : `It started with friends who played soccer together and hockey on the ponds around Bisamberg, until a Facebook poll in the summer of 2011 asked whether they should join a league. Said and done, and that September came the first training camp in Prague, and in their very first season the Muskrats finished second. Since ${ach.firstSeason} alone: ${at.gp} games played, ${at.w + at.otw} wins, ${at.l + at.otl} losses, ${at.ties} ties and ${at.gf} goals.`;
@@ -58,8 +58,8 @@ const cards = [
 ---
 
 <Base lang={lang} title={t('nav.about')} path="about/" active="nav.about" leagueData description={lang === 'de'
-    ? 'Die EHC Muskrats sind ein Amateur-Eishockeyteam aus Wien in der Wiener Landesliga 4. Saisonen, Erfolge und Geschichte.'
-    : 'EHC Muskrats is an amateur ice hockey team from Vienna in the Wiener Landesliga 4. Seasons, achievements and history.'}>
+    ? 'Die Muskrats sind ein Amateur-Eishockeyteam aus Wien in der Wiener Landesliga 4. Saisonen, Erfolge und Geschichte.'
+    : 'The Muskrats are an amateur ice hockey team from Vienna in the Wiener Landesliga 4. Seasons, achievements and history.'}>
   <header class="page-head tri-head">
     <Triangles right="var(--brand-blue)" />
     <StripeBar />

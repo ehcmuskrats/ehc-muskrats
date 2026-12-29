@@ -52,8 +52,8 @@ const summary: string[] = [];
 if (usSideX?.st && oppSideX?.st)
   summary.push(
     de
-      ? `Die EHC Muskrats (${ord(usSideX.st.row.rank)} Platz) treffen auf ${oppName} (${ord(oppSideX.st.row.rank)} Platz).`
-      : `EHC Muskrats (${ord(usSideX.st.row.rank)}) face ${oppName} (${ord(oppSideX.st.row.rank)}).`,
+      ? `Die Muskrats (${ord(usSideX.st.row.rank)} Platz) treffen auf ${oppName} (${ord(oppSideX.st.row.rank)} Platz).`
+      : `The Muskrats (${ord(usSideX.st.row.rank)}) face ${oppName} (${ord(oppSideX.st.row.rank)}).`,
   );
 const recent = usSideX?.form ?? [];
 if (recent.length) {

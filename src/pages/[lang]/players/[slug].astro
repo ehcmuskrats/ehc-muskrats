@@ -58,10 +58,11 @@ const lastS = p.seasons[0]?.season.replace('-', '/');
   title={`${p.first} ${p.last}`}
   path={`players/${p.slug}/`}
   active="nav.roster"
+  ogImage={{ path: `og/players/${p.slug}.png?v=${p.currentNumber ?? 0}`, alt: `${p.first} ${p.last}${p.currentNumber != null ? `, #${p.currentNumber}` : ''}` }}
   leagueData
   description={lang === 'de'
-    ? `${p.first} ${p.last} bei den EHC Muskrats (Wiener Landesliga 4)${first ? `, ${first === lastS ? first : `${first} bis ${lastS}`}` : ''}. Spiele, Tore, Assists, Punkte und Strafminuten.`
-    : `${p.first} ${p.last} for EHC Muskrats (Wiener Landesliga 4)${first ? `, ${first === lastS ? first : `${first} to ${lastS}`}` : ''}. Games, goals, assists, points and penalty minutes.`}
+    ? `${p.first} ${p.last} bei den Muskrats (Wiener Landesliga 4)${first ? `, ${first === lastS ? first : `${first} bis ${lastS}`}` : ''}. Spiele, Tore, Assists, Punkte und Strafminuten.`
+    : `${p.first} ${p.last} for the Muskrats (Wiener Landesliga 4)${first ? `, ${first === lastS ? first : `${first} to ${lastS}`}` : ''}. Games, goals, assists, points and penalty minutes.`}
 >
   <section class="hero">
     <div class="sweep" style={`--tri:url(${url('hero/triangles.svg')})`} aria-hidden="true"></div>
