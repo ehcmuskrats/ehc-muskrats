@@ -80,7 +80,7 @@ const status = g.status === 'final' ? t('common.final') : g.status === 'live' ? 
       {g.venue && <span>{g.venue.replace(/^Wien - /, '')}</span>}
     </p>
 
-    <div class:list={['teams', { played }]}>
+    <div class="teams">
       {
         rows.map((x) => (
           <div class:list={['tm', x.s, { lost: x.lost, us: isOurTeam(x.team) }]} style={teamStripes(x.team)}>
@@ -122,7 +122,8 @@ const status = g.status === 'final' ? t('common.final') : g.status === 'live' ? 
                   </ol>
                 )}
               </div>
-              {x.score != null && <span class="score tnum">{x.score}</span>}
+              {/* Before the game a dash holds the place of each score. */}
+              {x.score != null ? <span class="score tnum">{x.score}</span> : <span class="score none" aria-hidden="true">–</span>}
             </div>
             {x.scorers.length > 0 && (
               <ul class="scorers" aria-label={`${t('game.goals')} ${teamName(x.team)}`}>
@@ -307,6 +308,11 @@ const status = g.status === 'final' ? t('common.final') : g.status === 'live' ? 
     color: var(--soft);
     opacity: 0.6;
   }
+  .score.none {
+    transform: translateY(-0.12em); /* a dash sits low in its line */
+    color: var(--soft);
+    opacity: 0.6;
+  }
   .scorers {
     list-style: none;
     display: flex;
@@ -351,7 +357,7 @@ const status = g.status === 'final' ? t('common.final') : g.status === 'live' ? 
       margin-top: 2rem;
       position: relative;
     }
-    .teams.played::before {
+    .teams::before {
       content: '';
       position: absolute;
       left: 50%;
