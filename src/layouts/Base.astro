@@ -238,7 +238,7 @@ const moreActive = secondary.some(([, key]) => key === active);
           var bar = document.querySelector('.topbar'), root = document.documentElement, wide = matchMedia('(min-width: 960px)');
           function set() {
             // 0 at the top of the page, 1 once the bar is fully there.
-            var p = !wide.matches || root.classList.contains('gameday') ? 1 : Math.min(1, Math.max(0, (scrollY - 20) / 260));
+            var p = !wide.matches || root.classList.contains('gameday') ? 1 : Math.min(1, Math.max(0, (scrollY - 20) / 380));
             bar.style.setProperty('--bar', p.toFixed(3));
             bar.classList.toggle('on-photo', p < 0.55);
           }
@@ -428,8 +428,8 @@ const moreActive = secondary.some(([, key]) => key === active);
   .topbar.on-photo .theme {
     color: var(--text);
   }
-  /* Light mode: the menu is all white on the photo. Once the bar comes in, the club blue runs through EHC and the line
-     under the current page from left to right, and back out at the top. Dark mode stays orange throughout. */
+  /* Light mode: the menu is all white on the photo. As the bar fades in, the club blue fills EHC and the line
+     under the current page from left to right, following the scroll (--bar, 0 to 1) in both directions. It starts at 0.3, when the bar is light enough to read blue. Dark mode stays orange throughout. */
   :global(html[data-theme='light']) .topbar.on-photo {
     --accent-text: var(--text);
     --accent-ink: var(--text);
@@ -437,8 +437,8 @@ const moreActive = secondary.some(([, key]) => key === active);
   }
   :global(html[data-theme='light']) .topbar.over .w1,
   :global(html[data-theme='light']) .topbar.over .desk-nav a[aria-current='page']::after {
-    background: linear-gradient(90deg, var(--brand-blue) 44%, #f2f2f2 56%) 0 0 / 230% 100% no-repeat;
-    transition: background-position 0.7s cubic-bezier(0.3, 0.1, 0.2, 1);
+    background: linear-gradient(90deg, var(--brand-blue) 44%, #f2f2f2 56%) calc((1 - clamp(0, (var(--bar, 1) - 0.3) / 0.7, 1)) * 100%) 0 / 230% 100% no-repeat;
+    transition: background-position 0.12s linear; /* smooths out mouse wheel steps */
   }
   :global(html[data-theme='light']) .topbar.over .desk-nav a[aria-current='page']::after {
     box-shadow: none;
@@ -448,10 +448,6 @@ const moreActive = secondary.some(([, key]) => key === active);
     -webkit-background-clip: text;
     background-clip: text;
     color: transparent;
-  }
-  :global(html[data-theme='light']) .topbar.on-photo .w1,
-  :global(html[data-theme='light']) .topbar.on-photo .desk-nav a[aria-current='page']::after {
-    background-position: 100% 0;
   }
   .bar {
     height: var(--topbar-h);
