@@ -11,7 +11,7 @@
   ],
   "muskratsPlays": true,
   "frozen": false,
-  "lastSynced": "2026-12-29T00:38:33.410Z"
+  "lastSynced": "2026-12-30T01:56:03.349Z"
  },
  "games": [
   {
@@ -1427,11 +1427,11 @@
    "season": "2026-27",
    "divisionId": 22591,
    "divisionName": "Grunddurchgang",
-   "name": null,
-   "date": null,
-   "time": null,
-   "timestamp": null,
-   "venue": null,
+   "name": "Spiel 33",
+   "date": "2027-02-10",
+   "time": "19:35",
+   "timestamp": 1802284500000,
+   "venue": "Wien - neuro.io arena Halle 2",
    "home": {
     "id": 35328,
     "short": "TST",
@@ -1462,95 +1462,7 @@
    ],
    "overtime": false,
    "shootout": false,
-   "status": "tbd",
-   "playoff": null,
-   "hasReport": false
-  },
-  {
-   "id": "f5dfbbaf-1bb1-41c4-9fb8-6040f113ebbf",
-   "season": "2026-27",
-   "divisionId": 22591,
-   "divisionName": "Grunddurchgang",
-   "name": null,
-   "date": null,
-   "time": null,
-   "timestamp": null,
-   "venue": null,
-   "home": {
-    "id": 65662,
-    "short": "DRA",
-    "name": "EHC Donaufeld Dragons",
-    "logo": "logos/65662.png"
-   },
-   "away": {
-    "id": 35319,
-    "short": "DUK",
-    "name": "EHC Vienna Ducks",
-    "logo": "logos/35319.png"
-   },
-   "homeScore": null,
-   "awayScore": null,
-   "periods": [
-    [
-     0,
-     0
-    ],
-    [
-     0,
-     0
-    ],
-    [
-     0,
-     0
-    ]
-   ],
-   "overtime": false,
-   "shootout": false,
-   "status": "tbd",
-   "playoff": null,
-   "hasReport": false
-  },
-  {
-   "id": "c5424d94-d739-4d69-8158-89785b9c6403",
-   "season": "2026-27",
-   "divisionId": 22591,
-   "divisionName": "Grunddurchgang",
-   "name": null,
-   "date": null,
-   "time": null,
-   "timestamp": null,
-   "venue": null,
-   "home": {
-    "id": 35325,
-    "short": "MUS",
-    "name": "EHC Muscrats",
-    "logo": "logos/35325.png"
-   },
-   "away": {
-    "id": 35332,
-    "short": "CSH",
-    "name": "EC Carinthian Seahawks",
-    "logo": "logos/35332.png"
-   },
-   "homeScore": null,
-   "awayScore": null,
-   "periods": [
-    [
-     0,
-     0
-    ],
-    [
-     0,
-     0
-    ],
-    [
-     0,
-     0
-    ]
-   ],
-   "overtime": false,
-   "shootout": false,
-   "status": "tbd",
+   "status": "scheduled",
    "playoff": null,
    "hasReport": false
   },
@@ -1560,10 +1472,10 @@
    "divisionId": 22591,
    "divisionName": "Grunddurchgang",
    "name": null,
-   "date": null,
-   "time": null,
-   "timestamp": null,
-   "venue": null,
+   "date": "2027-02-10",
+   "time": "20:55",
+   "timestamp": 1802289300000,
+   "venue": "Wien - neuro.io arena Halle 2",
    "home": {
     "id": 41233,
     "short": "TFL2",
@@ -1594,7 +1506,95 @@
    ],
    "overtime": false,
    "shootout": false,
-   "status": "tbd",
+   "status": "scheduled",
+   "playoff": null,
+   "hasReport": false
+  },
+  {
+   "id": "f5dfbbaf-1bb1-41c4-9fb8-6040f113ebbf",
+   "season": "2026-27",
+   "divisionId": 22591,
+   "divisionName": "Grunddurchgang",
+   "name": "Spiel 35",
+   "date": "2027-02-14",
+   "time": "15:05",
+   "timestamp": 1802613900000,
+   "venue": "Wien - neuro.io arena Haupthalle",
+   "home": {
+    "id": 65662,
+    "short": "DRA",
+    "name": "EHC Donaufeld Dragons",
+    "logo": "logos/65662.png"
+   },
+   "away": {
+    "id": 35319,
+    "short": "DUK",
+    "name": "EHC Vienna Ducks",
+    "logo": "logos/35319.png"
+   },
+   "homeScore": null,
+   "awayScore": null,
+   "periods": [
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     0
+    ]
+   ],
+   "overtime": false,
+   "shootout": false,
+   "status": "scheduled",
+   "playoff": null,
+   "hasReport": false
+  },
+  {
+   "id": "c5424d94-d739-4d69-8158-89785b9c6403",
+   "season": "2026-27",
+   "divisionId": 22591,
+   "divisionName": "Grunddurchgang",
+   "name": "Spiel 36",
+   "date": "2027-02-14",
+   "time": "16:35",
+   "timestamp": 1802619300000,
+   "venue": "Wien - neuro.io arena Halle 2",
+   "home": {
+    "id": 35332,
+    "short": "CSH",
+    "name": "EC Carinthian Seahawks",
+    "logo": "logos/35332.png"
+   },
+   "away": {
+    "id": 35325,
+    "short": "MUS",
+    "name": "EHC Muscrats",
+    "logo": "logos/35325.png"
+   },
+   "homeScore": null,
+   "awayScore": null,
+   "periods": [
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     0
+    ]
+   ],
+   "overtime": false,
+   "shootout": false,
+   "status": "scheduled",
    "playoff": null,
    "hasReport": false
   }
